@@ -2,6 +2,17 @@
 
 Danışmana yeni tema dosyası gönderilmez. Merkez her değişikliği buraya yazar; danışmanın Claude'u `tema-guncelle` skill'iyle mağazadaki temaya uygular. En üstteki en yenidir. Uygulanan sürüm `musteri/<marka>/DURUM.md` içinde `tema-surumu:` satırında tutulur.
 
+## v3.5 · Kampanya bandı, kutu satırı, marka hikâyesi + 4 söz
+Neden: sayaç/stok/yorum gidince satın alma kutusu ve sayfa boş kaldı; yerine "neden bu ürün, neden bu marka" sorusunu cevaplayan gerçek bilgi.
+1. İki yeni dosyayı beyinden temaya kopyala (içeriğini değiştirmeden): `bilgi/30-web/tema-dosyalari/v3.5/mt-note.liquid` → temada `blocks/mt-note.liquid`; `bilgi/30-web/tema-dosyalari/v3.5/mt-story.liquid` → temada `sections/mt-story.liquid`. Önce bu ikisini yükle (`--only blocks/mt-note.liquid --only sections/mt-story.liquid`); şablonlar bunlar yokken yüklenemez.
+2. `templates/product.json` (ve `product.*.json` varsa hepsi) → `main` > `product-details`:
+   - `blocks` içine `"campaign": {"type": "mt-note", "settings": {"style": "band", "icon": "gift", "text": "<strong>Kış kampanyası:</strong> 2 ve üzeri pakette ücretsiz kargo + hediye kullanım kartı"}}` ekle; `block_order`'da `price`'tan hemen sonra `"campaign"`.
+   - `blocks` içine `"box_note": {"type": "mt-note", "settings": {"style": "line", "icon": "box", "text": "<strong>Kutuda:</strong> <ürün adı>, <kutudaki diğer parçalar>"}}` ekle; `block_order`'da `buy_buttons`'tan hemen önce `"box_note"`.
+   - Kampanya metni danışmanın gerçek teklifidir (paket, kargo eşiği, hediye); teklif yoksa `campaign` bloğunu ekleme. Kutu satırı tedarikçi sayfasındaki gerçek içeriktir.
+3. Aynı şablonun `sections` kısmına `"story": {"type": "mt-story", "settings": {...}, "blocks": {p1..p4: {"type": "promise", ...}}, "block_order": ["p1","p2","p3","p4"]}` ekle; `order` listesinde `faq`'tan hemen önce `"story"`. Ayarlar: `eyebrow` "Neden ürettik", `heading` "Bir dertten <em>doğduk</em>", `text` markanın 2-3 cümlelik gerçek hikâyesi (`musteri/<marka>/DURUM.md`'den; yoksa danışmana sor), `image` bir kullanım fotoğrafı (`shopify://shop_images/<dosya>`), `button_link` "/pages/about".
+4. Sözler (`promise`, ikon: package_check, truck, return, chat, shield, leaf, heart, award): yalnız danışmanın gerçekten yaptığını yaz. Varsayılan dördü: önce biz kullandık · aynı gün kargo · 30 gün iade · WhatsApp'ta gerçek insan. Danışman aynı gün kargo yapmıyorsa onu değiştir; doğru değilse söz koyma.
+5. Kontrol: ürün sayfasında fiyatın altında kesik çizgili kampanya bandı, sepete ekle düğmesinin üstünde "Kutuda:" satırı, SSS'den hemen önce görselli hikâye bölümü görünmeli. Yer tutucu (`[...]`) kalmamalı.
+
 ## v3.4 · Sayaç, stok, canlı ziyaretçi ve örnek yorum kaldırıldı
 Neden: kurucu kararı; bunlar güven kaybettiriyor. Yerlerini gerçek bilgi dolduruyor.
 1. `templates/product.json` ve `templates/product.*.json` (yon-1..5 dahil) içinde şu tipteki blokları sil: `mt-countdown`, `mt-stock-bar`, `mt-live-viewers`, `mt-mini-review`. Hem `blocks` içinden hem `block_order` listesinden sil (yalnız birinden silersen yükleme hata verir).

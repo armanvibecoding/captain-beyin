@@ -1,0 +1,109 @@
+{%- doc -%}
+  mt-story: marka hikâyesi + sözler. Solda görsel, sağda kısa hikâye ve en fazla 4 söz (ikon + başlık + açıklama).
+  "Neden bu markaya güveneyim?" sorusunun cevabıdır; sayı, puan, yorum içermez.
+{%- enddoc -%}
+{%- liquid
+  assign s = section.settings
+-%}
+<div class="mt-story-wrap{% if s.soft_bg %} mt-story-wrap--soft{% endif %}">
+<div class="mt-story section section--page-width" style="--pad-t: {{ s.padding_top }}px; --pad-b: {{ s.padding_bottom }}px;">
+  <div class="mt-story__grid">
+    <div class="mt-story__media">
+      {%- if s.image != blank -%}
+        {{ s.image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 50vw, 100vw', widths: '400, 600, 800, 1200', alt: s.image.alt }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'mt-story__ph' }}
+      {%- endif -%}
+    </div>
+    <div class="mt-story__body">
+      {%- if s.eyebrow != blank -%}<p class="mt-story__eyebrow">{% render 'mt-icon', icon: 'heart', size: 14 %}{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="mt-story__title">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="mt-story__text">{{ s.text }}</div>{%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <ul class="mt-story__list">
+          {%- for b in section.blocks -%}
+            <li {{ b.shopify_attributes }}>
+              <span class="mt-story__ic">{% render 'mt-icon', icon: b.settings.icon, size: 20 %}</span>
+              <div><b>{{ b.settings.title }}</b><small>{{ b.settings.body }}</small></div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if s.button_label != blank and s.button_link != blank -%}
+        <a class="mt-story__btn" href="{{ s.button_link }}">{{ s.button_label }}{% render 'mt-icon', icon: 'arrow_right', size: 18 %}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+</div>
+
+{% stylesheet %}
+  .mt-story-wrap--soft { background: color-mix(in srgb, var(--color-primary, var(--color-foreground)) 7%, var(--color-background)); }
+  .mt-story { padding-block: var(--pad-t, 64px) var(--pad-b, 64px); }
+  .mt-story__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .mt-story__media img, .mt-story__ph { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--style-border-radius-popover, 16px); display: block; }
+  .mt-story__eyebrow { display: flex; gap: 6px; align-items: center; margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-primary, var(--color-foreground)); }
+  .mt-story__title { margin: 0 0 12px; }
+  .mt-story__text { color: color-mix(in srgb, var(--color-foreground) 72%, transparent); font-size: 17px; }
+  .mt-story__text p { margin: 0; }
+  .mt-story__list { list-style: none; margin: 22px 0 24px; padding: 0; display: grid; gap: 14px; }
+  .mt-story__list li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
+  .mt-story__ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--color-background); color: var(--color-primary, var(--color-foreground)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-foreground) 10%, transparent); }
+  .mt-story__list b { display: block; font-size: 15px; }
+  .mt-story__list small { display: block; font-size: 14px; line-height: 1.4; color: color-mix(in srgb, var(--color-foreground) 65%, transparent); }
+  .mt-story__btn { display: inline-flex; gap: 8px; align-items: center; min-height: 48px; padding: 0 24px; border: 1.5px solid currentColor; border-radius: 999px; color: var(--color-foreground); text-decoration: none; font-weight: 600; }
+  @media (max-width: 749px) {
+    .mt-story__grid { grid-template-columns: 1fr; gap: 28px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Marka hikâyesi + sözler",
+  "tag": "section",
+  "class": "section-wrapper",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Görsel (kullanım fotoğrafı)" },
+    { "type": "text", "id": "eyebrow", "label": "Üst başlık", "default": "Neden ürettik" },
+    { "type": "inline_richtext", "id": "heading", "label": "Başlık", "default": "Bir dertten <em>doğduk</em>" },
+    { "type": "richtext", "id": "text", "label": "Hikâye", "default": "<p>[2-3 cümle: hangi sorunu yaşadınız, neden bu ürünü seçtiniz/ürettiniz.]</p>" },
+    { "type": "text", "id": "button_label", "label": "Düğme metni", "default": "Hikâyemizi oku" },
+    { "type": "url", "id": "button_link", "label": "Düğme bağlantısı" },
+    { "type": "checkbox", "id": "soft_bg", "label": "Hafif renkli arka plan", "default": true },
+    { "type": "range", "id": "padding_top", "label": "Üst boşluk", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Alt boşluk", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "promise",
+      "name": "Söz",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "İkon", "options": [
+          { "value": "package_check", "label": "Kutu onay" },
+          { "value": "truck", "label": "Kargo" },
+          { "value": "return", "label": "İade" },
+          { "value": "chat", "label": "Mesaj" },
+          { "value": "shield", "label": "Kalkan" },
+          { "value": "leaf", "label": "Yaprak" },
+          { "value": "heart", "label": "Kalp" },
+          { "value": "award", "label": "Ödül" }
+        ], "default": "shield" },
+        { "type": "text", "id": "title", "label": "Başlık", "default": "Sözümüz" },
+        { "type": "text", "id": "body", "label": "Açıklama", "default": "Tek cümleyle açıkla." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marka hikâyesi + sözler",
+      "blocks": [
+        { "type": "promise", "settings": { "icon": "package_check", "title": "Önce biz kullandık", "body": "Satmadan önce kendi evimizde denedik." } },
+        { "type": "promise", "settings": { "icon": "truck", "title": "Aynı gün kargo", "body": "16:00'ya kadar verilen sipariş aynı gün yolda." } },
+        { "type": "promise", "settings": { "icon": "return", "title": "Beğenmezsen geri al", "body": "30 gün içinde iade, kargo bizden." } },
+        { "type": "promise", "settings": { "icon": "chat", "title": "Gerçek insan, gerçek destek", "body": "WhatsApp'ta karşında bot değil biz varız." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
