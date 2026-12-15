@@ -9,7 +9,6 @@ Kurucunun ölçülmüş kararları ve zevki. Bağlayıcıdır; çelişki olursa 
 - `motion_grafik_olcek_derinlik.md` — Ekran kaydı videosuna motion grafik: kurucunun \"aşırı beğendim\" dediği dil = büyük 3B kahraman grafik + take
 - `kredi_tasarrufu_uretim.md` — Flow/ElevenLabs/ChatGPT kredisi yeniden üretimle yanıyor; önce ücretsiz ffmpeg düzeltmesi, kredi harcayan tekr
 - `senaryo_ana_ajan_yazar.md` — Kreatif senaryo, replik, hook, ekran yazısı ve kreatif araştırma alt ajana verilmez; ana ajan kendisi yazar ve
-- `risk_ustlenme.md` — Kurucu hukuki/uyum risklerini bilerek üstleniyor; yasal/ETBİS/uyum hatırlatması ve kapısı yok. Tek çizgi: saht
 - `keyword_hacmi_geo_dil_olcumu.md` — Keyword hacmi geo+dil belirtilmeden okunursa 50-100x şişer (teklif var hacim yoksa rakam başka hedeflemeden); 
 - `isim_alan_adi_kontrolu.md` — DNS kaydı yokluğu "alan adı boşta" demek değildir; isim seçmeden önce adresi AÇ - rakip orada olabilir
 - `shopify_tema_yukleme_kod_editoru.md` — Shopify'a tema yüklemede zip dosya seçici iframe'de; Chrome aracı ve bilgisayar kontrolü erişemez → kod editör

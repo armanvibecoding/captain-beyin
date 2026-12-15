@@ -42,9 +42,6 @@ METIN = {
         satir=[("Duvarda kalır", "4 güçlü vantuz", "Kayar, düşer"), ("Malzeme", "Gıda sınıfı, BPA yok", "Belirsiz"), ("Temizlik", "Bulaşık makinesi", "Elde ovma"), ("Yüzey", "Oluk + nokta, yavaş yalama", "Düz, 1 dakikada biter")],
         h7="Tek mat, her yere",
         olcu=[("Çap", "20 cm"), ("Ağırlık", "≈150 g"), ("Malzeme", "Gıda sınıfı silikon"), ("Isı", "−40 / +230 °C")],
-        puan="4,8", puan_alt="2.140 değerlendirme",
-        yorum="“İlk defa banyodan ikimiz de kuru çıktık. Fıstık ezmesini görünce kendisi koşuyor.”",
-        yorumcu="Ece K. · İzmir · Golden retriever sahibi",
         # bannerlar
         b1=("Banyo artık", "kavga değil."), b1alt="Duvara yapıştır, fıstık ezmesi sür. O yalarken sen yıka.",
         b2=("Tek mat,", "sakin bir köpek."), b2alt="Tırnak kesimi, veteriner, yalnız kalma. Her stresli anda.",
@@ -67,9 +64,6 @@ METIN = {
         satir=[("Stays on the wall", "4 strong suction cups", "Slides off"), ("Material", "Food-grade, BPA-free", "Unclear"), ("Cleaning", "Dishwasher safe", "Hand scrub"), ("Surface", "Grooves + dots, slow licking", "Flat, gone in 1 min")],
         h7="One mat, anywhere",
         olcu=[("Diameter", "8 in"), ("Weight", "≈5 oz"), ("Material", "Food-grade silicone"), ("Heat", "−40 / +450 °F")],
-        puan="4.8", puan_alt="2,140 reviews",
-        yorum="“First bath where we both came out dry. Now he runs to the tub when he sees the peanut butter.”",
-        yorumcu="Jess M. · Austin, TX · Golden owner",
         b1=("Bath time,", "minus the drama."), b1alt="Stick it to the wall, add peanut butter. They lick, you wash.",
         b2=("One mat.", "One calm pup."), b2alt="Nail trims, vet visits, home alone. Every stressful moment.",
         cta="Shop now · 40% off", fiyat="$24", eski="$40",
@@ -173,16 +167,6 @@ def g7(m):  # ölçü
 <div style="position:absolute;left:700px;right:56px;top:300px">{o}</div>"""
 
 
-def g8(m):  # sosyal kanıt
-    yild = "".join(ik("star", 44, "#F5B83D", 0).replace('fill="none"', 'fill="#F5B83D"') for _ in range(5))
-    return f"""<img class="bg" src="{f('foto-2-kullanim.png')}" style="object-position:60% 30%">
-<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,40,36,0) 30%,rgba(15,40,36,.88) 70%)"></div>
-<div style="position:absolute;left:60px;right:60px;bottom:64px;color:#fff">
-<div style="display:flex;gap:6px">{yild}</div>
-<div style="display:flex;align-items:baseline;gap:18px;margin-top:14px"><span class="hf" style="font-size:120px">{m['puan']}</span><span style="font-weight:800;font-size:26px;opacity:.9">{m['puan_alt']}</span></div>
-<div style="font-weight:700;font-size:34px;line-height:1.3;margin-top:18px;max-width:840px">{m['yorum']}</div>
-<div style="font-weight:800;font-size:24px;margin-top:18px;opacity:.8">{m['yorumcu']}</div></div>"""
-
 
 def banner(m, foto, poz, baslik, alt, yon):
     """Masaüstü 2400x1000 (css 1200x500). Tam boy foto, yazı fotoğrafın boş tarafında."""
@@ -216,7 +200,7 @@ def banner_mobil(m, foto, poz, baslik, alt):
 def isler(dil):
     m = METIN[dil]
     kare = {f"{dil}-{i}-{ad}": (fn(m), 1000, 1000) for i, (ad, fn) in enumerate(
-        [("kahraman", g1), ("fayda", g2), ("adimlar", g3), ("doku", g4), ("alanlar", g5), ("kiyas", g6), ("olcu", g7), ("yorum", g8)], 1)}
+        [("kahraman", g1), ("fayda", g2), ("adimlar", g3), ("doku", g4), ("alanlar", g5), ("kiyas", g6), ("olcu", g7)], 1)}
     kare[f"{dil}-banner-1"] = (banner(m, "foto-3-kullanim-2.png", "50% 35%", m["b1"], m["b1alt"], "sol"), 1200, 500)
     kare[f"{dil}-banner-2"] = (banner(m, "foto-2-kullanim.png", "50% 30%", m["b2"], m["b2alt"], "sag"), 1200, 500)
     kare[f"{dil}-banner-1-mobil"] = (banner_mobil(m, "foto-3-kullanim-2.png", "45% 40%", m["b1"], m["b1alt"]), 540, 675)

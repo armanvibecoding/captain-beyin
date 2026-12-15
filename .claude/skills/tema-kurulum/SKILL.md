@@ -47,4 +47,4 @@ Hedef: ziyaretçiyi alıcıya çeviren ürün sayfası. Tasarım yönü `zevk/si
 - Karşılaştırma tablosundaki marka adı varsayılan olarak mağaza adıdır: `mt-compare` bölümünde `brand_name`'i marka yap.
 - "Bunlar da ilginizi çekebilir" mağazadaki başka ürünleri gösterir; tek ürünlü mağazada `product-recommendations` bölümünü kapat.
 - Menü adları (Home/Catalog/Contact) mağazanın Gezinme ayarıdır; Türkçe değilse danışmana söyle.
-- Bitirmeden önce önizlemeyi `prototip` şablonuyla yan yana kaydırarak karşılaştır: başlık/logo, fiyat + indirim, sayaç, paket, stok, sepet, teslimat, güven kartı, galeri küçük resimleri, alt bölümler.
+- Bitirmeden önce önizlemeyi `prototip` şablonuyla yan yana kaydırarak karşılaştır: başlık/logo, fiyat + indirim, paket, sepet, teslimat, güven kartı, galeri küçük resimleri, alt bölümler.
