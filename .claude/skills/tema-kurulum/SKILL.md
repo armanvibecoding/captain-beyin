@@ -1,15 +1,32 @@
 ---
 name: tema-kurulum
-description: Master Tema'yı danışmanın Shopify mağazasına yayınlanmamış kopya olarak kurar, pazara göre (TR / Global) ayarlar, ürün sayfasını CRO'ya göre doldurur, iletişim bilgisini ve politika şablonlarını yerleştirir. Tema, mağaza kurulumu, ürün sayfası, site tasarımı istendiğinde ya da mağaza açılışının 7. adımında kullan.
+description: Master Tema'yı danışmanın Shopify mağazasına yayınlanmamış kopya olarak kurar, nişin preset'ini seçer, pazara göre (TR / Global) ve ödeme logolarına göre ayarlar, ürün sayfasını CRO'ya göre doldurur, iletişim bilgisini ve politika şablonlarını yerleştirir. Tema, mağaza kurulumu, ürün sayfası, site tasarımı istendiğinde ya da mağaza açılışının 7. adımında kullan.
 ---
 
 # Tema kurulumu
 
-Hedef: ziyaretçiyi alıcıya çeviren ürün sayfası. Tasarım yönü `zevk/site/` ve `bilgi/tema/` altındadır.
+Hedef: ziyaretçiyi alıcıya çeviren ürün sayfası. Tasarım yönü `zevk/site/KURAL.md` ve `bilgi/30-web/` altındadır.
 
 1. Mağaza: önce hangi mağazaya bağlı olduğunu doğrula (mağaza adı + adresini danışmana göster, "bu mu?" de). Yanlış mağazaya asla yazma.
-2. Tema: Master Tema'yı YAYINLANMAMIŞ tema olarak yükle (Shopify MCP; olmazsa Chrome ile Tema > Tema ekle). Canlı temaya dokunma.
-3. Pazar modu: TR → TL, Türkçe metin, kapıda ödeme/taksit rozeti. ABD/AB → USD/EUR, İngilizce, ücretsiz kargo eşiği.
-4. Ürün sayfası bölüm sırası (yukarıdan aşağı): galeri + başlık + fiyat/teklif + sepete ekle · fayda sütunları · kullanım anı (hotspot) · karşılaştırma tablosu · nasıl kullanılır · yorumlar · SSS · öneriler. Banner yazıları tema fontuyla eklenir.
-5. İletişim bilgisi: yalnız temanın iletişim alanına ve `politikalar/<pazar>/` şablonlarının yer tutucularına.
-6. Kontrol: mobil (390px) ve masaüstü (1440px) ekran görüntüsü al, danışmana önizleme adresini ver. Yayına alma danışmanın kararıdır.
+2. Tema: Master Tema'yı YAYINLANMAMIŞ tema olarak yükle (Shopify MCP; olmazsa Chrome ile Online Mağaza > Temalar > Tema ekle). Canlı temaya dokunma.
+3. Niş preset'i (Shopify'da "tema stili"): tema düzenleyicide Tema ayarları içindeki tema stili seçicisinden nişe uyanı seç; orada yoksa Temalar sayfasında kopyanın ⋯ menüsüne bak. MCP ile kuruyorsan `settings_data.json` içinde `current` değerini preset adı yap. Niş, görsellerle aynıdır (`musteri/<marka>/DURUM.md`).
+   | Niş | Preset |
+   |---|---|
+   | mutfak | `Nis Mutfak` |
+   | pet | `Nis Pet` |
+   | guzellik | `Nis Guzellik` |
+   | spor | `Nis Spor` |
+   | bebek | `Nis Bebek` |
+   | arac | `Nis Arac` |
+   | gadget | preset yok: `Yon 4 Premium Minimal` seç, renkleri `zevk/urun-foto/KURAL.md` gadget satırına çek |
+   Listede aradığın ad yoksa (eski tema sürümü) "Bu preset temada yok, doğrulayamadım" yaz, `Default` ile devam et, nişin renk ve fontlarını `zevk/banner/KURAL.md` tablosundan elle gir. Logo rengi preset'le çakışıyorsa yalnız vurgu rengini logoya çek.
+4. Pazar modu (Tema ayarları > Master Tema > Pazar modu): TR → `Türkiye` (TL, Türkçe metin, taksit satırı); ABD/AB → `Global (AB + ABD)` (USD/EUR, İngilizce, ücretsiz kargo eşiği).
+5. Ödeme logoları (aynı grupta "Ödeme altyapısı (logo)"):
+   - TR varsayılan `PayTR`. Danışman iyzico kullanıyorsa `iyzico`. Hangisi olduğunu bilmiyorsan PayTR bırak ve DURUM.md'ye "ödeme altyapısı soruldu" yaz; mağazanın Ayarlar > Ödemeler sayfasında hangisi kuruluysa o seçilir.
+   - Yurt dışı: `Shopify ödeme yöntemleri` (Shopify'da açık olan kart/cüzdan ikonları basılır).
+   - "Taksit yazısı" TR'de `12 taksit`; altyapıda taksit kapalıysa boşalt.
+6. Kapıda ödeme: varsayılan KAPALI ("Kapıda ödeme notunu göster" işaretsiz). Yalnız danışman kapıda ödeme yöntemini Shopify'da açtığını söylerse işaretle; o zaman ücret ve not alanlarını doldur, "Kapıda ödeme ile al" düğmesi ve güven satırındaki kapıda ödeme ifadesi açılır. Kapalıyken sayfada kapıda ödeme sözü geçmez.
+7. Ürün sayfası: bölüm sırası ve satın alma kutusu `zevk/site/KURAL.md`'deki gibidir; nişin imza bölümünü aç (mutfak tezgâh hotspot, pet ırk → beden, guzellik gün gün önce/sonra, spor kas haritası, bebek yaş çizelgesi, arac "Aracım uyumlu mu?", gadget patlatılmış görünüm). Görseller: `musteri/<marka>/gorsel/` (foto-1 galeri başı). Banner başlıkları ve renkler DURUM.md'den.
+8. Font kontrolü: başlıkta "Işık Ğ ş İ" yazan bir metni önizlemede aç; Türkçe harf bozuksa "font Türkçe harfte bozuk" yaz ve gövde fontunu başlıkta da kullan.
+9. İletişim bilgisi: yalnız temanın iletişim alanına ve `politikalar/<pazar>/` şablonlarının yer tutucularına.
+10. Kontrol: mobil (390px) ve masaüstü (1440px) ekran görüntüsü al; ödeme logoları doğru altyapıyı gösteriyor, kapıda ödeme ayara uygun. Danışmana önizleme adresini ver. Yayına alma danışmanın kararıdır.

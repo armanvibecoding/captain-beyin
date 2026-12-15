@@ -1,28 +1,46 @@
 ---
 name: urun-gorselleri
-description: Chrome'da ChatGPT ile ürün fotoğrafı, banner arka planı, logo ve favicon üretir, indirir, ölçer. Ürün fotoğrafı, görsel, banner, logo, favicon istendiğinde ya da mağaza açılışının 6. adımında (alt ajan olarak) kullan.
+description: Chrome'da ChatGPT ile ürün fotoğrafı, banner arka planı, logo ve favicon üretir, indirir, ölçer; banner başlığını araclar/banner.py ile basar. Ürün fotoğrafı, görsel, banner, logo, favicon istendiğinde ya da mağaza açılışının 6. adımında (alt ajan olarak) kullan.
 ---
 
 # Ürün görselleri
 
-Hedef: mağazada kullanılacak, birbirine uyumlu, premium görünen görsel seti. Önce `zevk/urun-foto`, `zevk/banner`, `zevk/logo` klasörlerinin `KURAL.md`'sini ve `iyi/` örneklerini oku.
+Hedef: mağazada kullanılacak, birbirine ve temaya uyan görsel seti; danışman hiçbir şey seçmeden biter.
+Set: 5 ürün fotoğrafı (kare) · 4 banner (16:9) · logo · favicon · `pano.png`. Klasör: `musteri/<marka>/gorsel/`.
+Bağlayıcı kurallar: `zevk/urun-foto/KURAL.md`, `zevk/banner/KURAL.md`, `zevk/logo/KURAL.md` (önce oku, `iyi/` ve `kotu/` örneklere bak).
 
-Set: 5 ürün fotoğrafı (kare) · 4 banner arka planı (16:9; 2 TR, 2 ABD) · logo · favicon. Klasör: `musteri/<marka>/gorsel/`.
+## 0. Girdiler (eksikse kendin çıkar, sorma)
+- Niş: mutfak · pet · guzellik · spor · bebek · arac · gadget. `musteri/<marka>/arastirma.md`'de yazıyorsa onu al; yoksa ürünün kullanıldığı yere göre seç (`zevk/urun-foto/KURAL.md`) ve `musteri/<marka>/DURUM.md`'ye yaz. Tema aynı nişin preset'ini kullanır; ikisi farklı olamaz.
+- Pazar (TR / ABD / AB), marka adı, referans ürün fotoğrafı (`musteri/<marka>/girdi/`).
+- Referans fotoğraf yoksa ürün sayfasındaki en net fotoğrafı indir ve referans yap; o da yoksa "Referans yok, ürün şeklini doğrulayamadım" yaz ve danışmandan 1 fotoğraf iste.
 
-Kurallar:
-- Ürün fotoğraflarında HİÇBİR yazı, harf, logo, etiket, filigran olmaz. Prompta açıkça yaz: "no text, no letters, no logo, no watermark".
-- Fotoğraf dağılımı: 1 saf beyaz zemin stüdyo · 2 gerçekçi kullanım anı · 1 makro detay · 1 ölçek/ambalaj.
-- Banner'lar YAZISIZ arka plan olarak üretilir; bir yan üçte bir sade bırakılır (metin alanı). Yazı sonradan tema fontuyla eklenir — ChatGPT'ye yazı yazdırma.
-- Logo: 3 konsept iste (düz vektör, sembol + kelime markası, beyaz zemin, en fazla 2 renk, gradyan/3B/gölge yok), en iyisini seç. Favicon = aynı sembol, yazısız, kare.
-- Danışmanın gerçek ürün fotoğrafı varsa onu referans olarak yükle; ürünün şekli değişmesin.
+## 1. ChatGPT'yi aç
+Chrome'da yeni sekmede `chatgpt.com`. Oturum kapalıysa danışmana: "ChatGPT'ye giriş yap, sonra 'tamam' yaz." Görsel seti için tek sohbet kullan (ürün tutarlılığı); referans fotoğrafı ilk mesajda yükle.
 
-Her indirmeden sonra:
-1. Dosyayı aç, ölç (`sips -g pixelWidth -g pixelHeight` / Windows'ta PowerShell ile).
-2. Gözle kontrol: yazı var mı, ürün şekli bozuk mu, el/parmak hatası var mı. Varsa aynı prompta düzeltme notuyla yeniden üret.
-3. Anlamlı ad ver: `foto-1-beyaz.png`, `banner-tr-1.png`, `logo.png`, `favicon.png`.
+## 2. Ürün fotoğrafları (5 kare, sırası ve adları `zevk/urun-foto/KURAL.md`'de)
+Her kare için ayrı mesaj, İngilizce prompt, bu kalıp:
+```
+Photorealistic product photo of the exact product in the reference image: <malzeme, renk, şekil, boyut>. Keep its shape, color, parts and pattern identical.
+Scene: <karenin sahnesi>. Light: <nişin ışığı>. Surface: <nişin zemini>. Props: <en fazla N, nişin listesinden>.
+Camera: <nişin açısı>, 50mm, sharp focus on the product. Mood: <nişin ruh hâli>. Colors: <nişin renk dili, kelimeyle>.
+Square 1:1. No text, no letters, no numbers, no logo, no label, no watermark, plain unprinted packaging.
+```
+Kare 1 sahnesi her nişte: "pure white seamless studio background, soft natural shadow, product centered filling 75% of the frame".
 
-Banner yazısı: arka planlar inince başlığı biz basarız:
-`python3 araclar/banner.py ARKA.png banner-tr-1.png --baslik "Kısa vaat." --alt "Tek satır fayda." --dugme "Hemen al" --taraf sol --renk "#marka" --vurgu "#vurgu"`
-Taraf = boş bırakılan üçte bir. Yazı fotoğrafın karışık bir yerine düşüyorsa `--perde 0.85` ile beyaz perdeyi güçlendir. Çıktıyı aç ve oku; harf kesik ya da okunaksızsa düzelt.
+## 3. Banner arka planları (4 adet)
+Prompt kalıbı: kare 2'nin sahnesi + `16:9 wide. Keep the <left|right> third empty and calm (plain wall or soft blur) for text. No text, no letters, no logo.` TR banner sahnesi Türk evi (kilim, balkon, Türk mutfağı), ABD sahnesi Amerikan evi; ikisi de nişin ışık ve renk dilinde. Taraflar: `-1` sol, `-2` sağ.
+Arka plan inince başlığı bas: `zevk/banner/KURAL.md` içindeki nişin hazır komutu + başlık kuralı. Çıktıyı aç, kontrol listesine göre oku.
 
-Bitince: tüm görselleri tek panoda birleştir (`pano.png`) ve danışmana göster.
+## 4. Logo ve favicon
+1. Marka adından 3 konsept fikri yaz (her biri: sembol fikri + "addan nasıl türedi" cümlesi + kelime markası tarifi), `zevk/logo/KURAL.md` yasak listesine ve niş yönüne göre. Yasağa takılanı ChatGPT'ye hiç gönderme.
+2. ChatGPT'ye tek mesajda 3 konsepti yan yana iste: `Flat vector logo, three concepts side by side on white, each: <tarif>. Max 2 colors: <hex>. No gradient, no 3D, no shadow, no mockup.` Kaydet: `logo-konseptleri.png`.
+3. Kontrol listesinden geçen en iyiyi seç; tek başına, beyaz zeminde, büyük üret: `logo.png`. Koyu zemin sürümü: `logo-koyu.png`.
+4. Favicon = logodaki sembolün kendisi, yazısız, kare, kenarda %10 boşluk: `favicon.png`. 32 px'e küçültüp bak; seçilmiyorsa sembolü kalınlaştırarak yeniden üret.
+
+## 5. Her indirmeden sonra
+1. İndirilen dosyayı `~/Downloads` içinde en yeni dosya olarak bul, klasöre doğru adla taşı.
+2. Ölç: `sips -g pixelWidth -g pixelHeight DOSYA` (Windows: PowerShell `Add-Type -AssemblyName System.Drawing; [System.Drawing.Image]::FromFile("DOSYA").Size`).
+3. Dosyayı aç, ilgili KURAL.md kontrol listesinden geçir. Geçmeyeni aynı sohbette düzeltme notuyla yeniden üret ("The product color changed; keep it exactly as reference." gibi). En fazla 3 deneme.
+
+## 6. Bitiş
+Tüm görselleri tek panoda birleştir (`pano.png`: üstte 5 foto, ortada 4 banner, altta logo + favicon), danışmana göster. Raporda her dosya: ad · çözünürlük · geçti / zayıf + neden. Banner başlıklarını ve marka renklerini `musteri/<marka>/DURUM.md`'ye yaz; tema bunları kullanır.
