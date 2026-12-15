@@ -20,7 +20,9 @@ Bu depo Captain'ın beynidir: karakter, kurallar, akışlar ve zevk. Kod değil,
 | `.mcp.json` | Context7 + Shopify Dev MCP (sürüm sabit); `enableAllProjectMcpServers` ile sorusuz açılır | merkez |
 | `.claude/skills/kurulum` | gerekli araç listesi; eksikleri Captain kendisi kurar | merkez |
 | `.claude/skills/i-have-adhd` | DEHB dostu cevap biçimi (MIT, ayghri/i-have-adhd); output style her zaman açık tutar | merkez |
-| `araclar/nabiz.py` | bilgisayar ve beyin durumu (yalnız okur), güncelleme gelince masaüstü bildirimi; oturum başında kanca çalıştırır | merkez |
+| `araclar/nabiz.py` | bilgisayar ve beyin durumu, güncelleme ve `DUYURU.md` duyurusu gelince masaüstü bildirimi, merkeze isimsiz açık-bilgisayar sinyali (ntfy); oturum başında kanca çalıştırır | merkez |
+| `DUYURU.md` | merkezden danışmanlara mesaj; en üste `## <kimlik> · <başlık>` eklenip push edilir | merkez |
+| `bilgi/30-web/tema-guncellemeleri.md` + `tema-guncelle` skill | yeni zip göndermeden temayı sürüm sürüm günceller | merkez |
 | `oneri/` | danışmanın Claude'unun öğrendiği yeni ders önerileri | danışman makinesi (merkeze PR) |
 | `musteri/` | danışmanın marka/mağaza işleri, kişisel bilgi | yalnız danışman makinesi, git'e girmez |
 

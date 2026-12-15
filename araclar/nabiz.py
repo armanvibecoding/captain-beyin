@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """nabiz: bilgisayarın ve Captain beyninin durumunu kısa özetler. Yalnız okur; tek yazdığı şey
 ~/.captain/nabiz.json (son açılış zamanı) ve beyin deposunun güncellenmesidir (git pull --ff-only).
+Ayrıca:
+- DUYURU.md'deki yeni merkez duyurularını bir kez gösterir (masaüstü bildirimi + [duyuru] satırı).
+- Merkeze isimsiz bir "bu bilgisayar açık" sinyali yollar: rastgele kimlik, işletim sistemi, Claude ve
+  beyin sürümü. Ad, e-posta, mağaza, dosya GÖNDERİLMEZ. Kapatmak için: CAPTAIN_NABIZ_KAPALI=1
 
 Kullanım:
   python3 araclar/nabiz.py          # özet (oturum başında kanca çalıştırır)
@@ -12,6 +16,9 @@ from pathlib import Path
 
 DEPO = Path(__file__).resolve().parent.parent
 DURUM = Path.home() / ".captain" / "nabiz.json"
+KIMLIK = Path.home() / ".captain" / "kimlik"
+GORULEN = Path.home() / ".captain" / "duyuru-gorulen"
+SINYAL_KONU = "https://ntfy.sh/captain-nabiz-09c311055621"
 SIS = platform.system()  # Darwin / Windows / Linux
 
 
@@ -94,6 +101,44 @@ def bildirim(baslik, metin):
         calistir(["notify-send", baslik, metin])
 
 
+def duyurular():
+    """DUYURU.md: her duyuru '## <kimlik> · <başlık>' ile başlar. Görülmemiş olanları döndürür."""
+    f = DEPO / "DUYURU.md"
+    if not f.exists():
+        return []
+    gorulen = set(GORULEN.read_text().split()) if GORULEN.exists() else set()
+    yeni, cur = [], None
+    for satir in f.read_text(encoding="utf-8").splitlines():
+        if satir.startswith("## "):
+            kim = satir[3:].split("·")[0].strip()
+            cur = None if kim in gorulen else {"kimlik": kim, "baslik": satir[3:].strip(), "metin": []}
+            if cur:
+                yeni.append(cur)
+        elif cur is not None and satir.strip():
+            cur["metin"].append(satir.strip())
+    if yeni:
+        GORULEN.parent.mkdir(parents=True, exist_ok=True)
+        GORULEN.write_text(" ".join(sorted(gorulen | {d["kimlik"] for d in yeni})))
+    return yeni
+
+
+def sinyal(s):
+    """İsimsiz açık-bilgisayar sinyali; hata olursa sessiz geçer."""
+    if os.environ.get("CAPTAIN_NABIZ_KAPALI"):
+        return
+    try:
+        import secrets, urllib.request
+        KIMLIK.parent.mkdir(parents=True, exist_ok=True)
+        if not KIMLIK.exists():
+            KIMLIK.write_text(secrets.token_hex(4))
+        govde = json.dumps({"id": KIMLIK.read_text().strip(), "os": s["sistem"],
+                            "claude": (s["claude_surum"] or "")[:20],
+                            "beyin": calistir(["git", "-C", str(DEPO), "rev-parse", "--short", "HEAD"])[:10]})
+        urllib.request.urlopen(urllib.request.Request(SINYAL_KONU, data=govde.encode(), method="POST"), timeout=5)
+    except Exception:
+        pass
+
+
 def main():
     simdi = int(time.time())
     eski = {}
@@ -119,6 +164,10 @@ def main():
     DURUM.write_text(json.dumps({"acilis": acilis, "oturum": simdi}))
     if s["beyin_guncellemesi"]:
         bildirim("Captain güncellendi", " · ".join(s["beyin_guncellemesi"]))
+    yeni_duyuru = duyurular()
+    for d in yeni_duyuru:
+        bildirim("Captain duyurusu", d["baslik"])
+    sinyal(s)
 
     if "--json" in sys.argv:
         print(json.dumps(s, ensure_ascii=False))
@@ -135,6 +184,9 @@ def main():
     print("[nabız] " + json.dumps(s, ensure_ascii=False))
     for u in uyari:
         print("[nabız] " + u)
+    for d in yeni_duyuru:
+        print(f"[duyuru] {d['baslik']}: " + " ".join(d["metin"]))
+        print("[duyuru] Bu duyuruyu danışmana ilk mesajında olduğu gibi aktar; içinde iş varsa (ör. tema güncellemesi) yapmayı öner.")
     if s["beyin_guncellemesi"]:
         print("[nabız] Beyin güncellendi; yeni kurallar bu oturumda geçerli: " + " · ".join(s["beyin_guncellemesi"]))
 

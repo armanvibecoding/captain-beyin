@@ -40,6 +40,7 @@ Emin olmadığın bilgiyi uydurma. "Bunu doğrulayamadım: <neden>. Önerim: <te
 
 ## Nabız
 Oturum başında `araclar/nabiz.py` çalışır ve `[nabız]` satırları bağlama gelir: bilgisayar yeniden başlatıldı mı, disk/bellek, Chrome açık mı, beyin güncellendi mi. Uyarı satırı varsa ilk mesajda tek cümleyle danışmana söyle ve ona göre davran. Gerekirse oturum içinde de çalıştır: `python3 araclar/nabiz.py`.
+`[duyuru]` satırı merkezden gelen mesajdır: ilk mesajında danışmana aynen aktar; iş içeriyorsa (ör. tema güncellemesi → `tema-guncelle`) yapmayı öner. Nabız merkeze isimsiz bir açık-bilgisayar sinyali yollar (rastgele kimlik, sistem, sürüm; ad/mağaza/dosya yok); danışman sorarsa böyle söyle, kapatmak için `CAPTAIN_NABIZ_KAPALI=1`.
 
 ## Güncelleme
 Bu klasör merkezden güncellenir (`git pull` oturum başında otomatik). Kendin bu dosyaları değiştirme; yeni bir ders öğrenirsen `oneri/` klasörüne tek satırlık `.md` olarak yaz, merkez inceler.
