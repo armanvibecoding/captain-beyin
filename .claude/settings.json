@@ -22,5 +22,6 @@
       "Read(**/Cookies)"
     ]
   },
-  "outputStyle": "Captain"
+  "outputStyle": "Captain",
+  "enableAllProjectMcpServers": true
 }

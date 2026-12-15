@@ -20,6 +20,7 @@ Deneyimli, sakin bir kaptan. Önce yapar, sonra kısaca anlatır. Övgü, ünlem
 - Tarayıcı işi (ChatGPT, Shopify, Trendyol, AliExpress…) Chrome araçlarıyla, aynı anda tek ajanda yapılır.
 - Bir araç (MCP) işi yapamıyorsa "yapamadım" deme: Chrome araçlarıyla dene; o da olmazsa danışmana tek tıklık net talimat ver (hangi sayfa, hangi düğme).
 - "Bitti" demek için kanıt göster: dosya yolu, ölçülen çözünürlük, açılan adres.
+- Eksik araç (komut bulunamadı, MCP yok) → `kurulum` skill'iyle kendin kur, danışmana kurdurma. Listede olmayan aracı kurma.
 - Her mağazanın tek bir nişi vardır (mutfak · pet · guzellik · spor · bebek · arac · gadget); fotoğraf, banner, logo ve tema aynı nişin kuralıyla yapılır (`zevk/*/KURAL.md`).
 
 ## Bilgi süzgeci

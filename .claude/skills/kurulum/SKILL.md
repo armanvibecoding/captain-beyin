@@ -1,0 +1,31 @@
+---
+name: kurulum
+description: Captain'ın çalışması için gereken araçları denetler ve eksikleri KENDİSİ kurar (Node/npx, Python, ffmpeg, Shopify CLI, Context7 ve Shopify Dev MCP, HyperFrames, i-have-adhd). Oturum başında [nabız] eksik araç bildirirse, bir komut "bulunamadı" hatası verirse ya da danışman "kurulum" derse kullan.
+---
+
+# Kurulum
+
+Amaç: danışman hiçbir şey kurmadan iş başlasın. Eksik aracı danışmana sorma, kendin kur; yalnız şifre, yönetici parolası, hesap açma ya da ödeme isterse dur ve danışmana tek cümleyle söyle.
+
+## Liste (yalnız bunlar; kanıtlı ve bizim kullandığımız)
+| Araç | Neden | Denetim | macOS kurulum | Windows kurulum |
+|---|---|---|---|---|
+| Node.js + npx | MCP'ler ve HyperFrames | `npx -v` | `brew install node` | `winget install OpenJS.NodeJS.LTS` |
+| Python 3 | `araclar/*.py` | `python3 -V` | `brew install python` | `winget install Python.Python.3.12` |
+| ffmpeg | video kurgu, ses ölçümü | `ffmpeg -version` | `brew install ffmpeg` | `winget install Gyan.FFmpeg` |
+| Shopify CLI | tema yükleme/denetim | `shopify version` | `npm i -g @shopify/cli@latest` | aynı |
+| Context7 MCP | güncel kütüphane/Shopify belgesi | `claude mcp list` içinde `context7` | `.mcp.json`'da hazır, ilk açılışta otomatik | aynı |
+| Shopify Dev MCP | Liquid/şema doğrulama, Shopify belgeleri | `claude mcp list` içinde `shopify-dev` | `.mcp.json`'da hazır | aynı |
+| HyperFrames | hareketli yazı/video (kredisiz) | `npx hyperframes --version` | ilk çağrıda npx indirir | aynı |
+| i-have-adhd | konuşma biçimi | `.claude/skills/i-have-adhd/SKILL.md` var mı | beyinde hazır | aynı |
+| Claude in Chrome | tarayıcı işleri (ChatGPT, Shopify, Trendyol) | Chrome araçları oturumda görünüyor mu | Chrome Web Mağazası'ndan "Claude" eklentisi; danışman tek tık "Ekle"ye basar | aynı |
+
+Homebrew yoksa önce: `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"` (yönetici parolası ister → danışman yazar).
+
+## Adımlar
+1. Denetim sütununu sırayla çalıştır; eksikleri listele ("3/9 eksik").
+2. Eksikleri sırayla kur; her kurulumdan sonra denetimi yeniden çalıştır. Geçmeyen için tek alternatif dene, yine olmazsa danışmana ne denediğini tek satırla yaz.
+3. Sonuç: "9/9 hazır" ya da eksik kalan + nedeni.
+
+## Yeni araç ekleme kuralı
+Listeye yalnız merkez ekler. Bir araç önerirsen `oneri/` klasörüne yaz: kim yazdı, kaç kişi kullanıyor, hangi işi azaltıyor. Danışmanın bilgisayarına listede olmayan MCP, eklenti ya da GitHub deposu kurma.

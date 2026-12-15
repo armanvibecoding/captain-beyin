@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "context7": { "type": "stdio", "command": "npx", "args": ["-y", "@upstash/context7-mcp@4.9.10"] },
+    "shopify-dev": { "type": "stdio", "command": "npx", "args": ["-y", "@shopify/dev-mcp@1.19.7"] }
+  }
+}
