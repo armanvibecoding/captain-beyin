@@ -1,0 +1,100 @@
+# Kanca kütüphanesi (96 kanıtlı kart)
+
+Kaynak: hook-kutuphanesi v2026-12-09. Kural: A = yayınlanmış ölçüm + URL; B = ≥3 ayrı viral örnek + izlenme; B-TR = Türkiye Meta Reklam Kütüphanesi'nde ≥3 ayrı reklamcı aynı anda kullanıyor (satış/izlenme ölçümü yok, pazar kanıtı). Diğerleri aday ekinde, üretimde kullanılmaz.
+
+- Y-01 [yazi/A] İki aşamalı açık döngü ("...öyle bir şey yaptım ki")
+- Y-02 [yazi/A] İtiraf ("Kimseye söylemedim ama…")
+- Y-03 [yazi/A] Şok edici ifade
+- Y-04 [yazi/A] Uyarı ("X yapıyorsan dur")
+- Y-05 [yazi/A] Ters köşe / karşıt görüş
+- Y-06 [yazi/A] Efsane yıkma
+- Y-07 [yazi/A] Kitle çağrısı ("40 yaş üstü kadınlar…")
+- Y-08 [yazi/A] Eğer / o zaman
+- Y-09 [yazi/A] Sahici tepki ünlemi ("BU NE YA?!")
+- Y-10 [yazi/A] Mizah / absürt iddia
+- Y-11 [yazi/A] Fiyat çapası
+- Y-12 [yazi/A] Yenilik duyurusu ("Türkiye'de ilk")
+- Y-13 [yazi/A] Teklif önde (Offer-first)
+- Y-14 [yazi/A] Aciliyet / FOMO
+- Y-15 [yazi/A] Hediye / çekiliş
+- Y-16 [yazi/A] Somut sayı / özgüllük
+- Y-17 [yazi/A] Kelime oyunu
+- Y-18 [yazi/A] Ters psikoloji ("Bunu alma")
+- Y-19 [yazi/A] Otorite / uzman
+- Y-20 [yazi/A] Yorum yanıtı ("@… soruyor: işe yarıyor mu?")
+- Y-21 [yazi/A] Mesaj ekranı (WhatsApp/iMessage)
+- Y-23 [yazi/A] Not kâğıdı / el yazısı metin
+- Y-24 [yazi/A] Liste / "3 sebep"
+- Y-25 [yazi/A] Kişisel hikâye anlatımı
+- Y-26 [yazi/A] Karşılaştırma ("Ben vs …")
+- Y-27 [yazi/A] POV metni
+- Y-28 [yazi/A] CTA önde (sıcak kitle)
+- Y-29 [yazi/A] Ayrıcalık ("Sadece …lar için")
+- Y-30 [yazi/A] Etkinlik/özel gün duyurusu
+- Y-31 [yazi/A] Cüretkâr iddia
+- G-01 [gorsel/A] Kırılma anı başta (soğuk açılış)
+- G-02 [gorsel/A] Sonuç ilk karede (önce/sonra)
+- G-03 [gorsel/A] Bölünmüş ekran
+- G-04 [gorsel/A] Kameraya konuşan yüz (4. duvarı yıkma)
+- G-05 [gorsel/A] Orta plan yüz (yüz kadrajın ≤%20'si)
+- G-06 [gorsel/A] Gündelik insan, gündelik iş
+- G-07 [gorsel/A] Canlı demo
+- G-08 [gorsel/B] Stres/yıkım testi
+- G-09 [gorsel/A] Kutu açılışı
+- G-10 [gorsel/A] Tepki videosu
+- G-11 [gorsel/A] Stitch / yeşil ekran arkası yorum
+- G-12 [gorsel/A] Örüntü kırma / sürreal an
+- G-13 [gorsel/B] Dev ölçek / FOOH (sahte dış mekân)
+- G-14 [gorsel/B] Absürt AI/3D karakter sahnesi
+- G-15 [gorsel/A] Ekran kaydı (mesaj/arama/sipariş)
+- G-16 [gorsel/A] Sokak röportajı
+- G-17 [gorsel/A] Kurucu / perde arkası
+- G-18 [gorsel/A] Hızlı kesmeli açılış montajı
+- G-19 [gorsel/A] 0. saniyede fiziksel olay
+- G-20 [gorsel/A] Tam ekran dikey yakın kadraj
+- G-21 [gorsel/A] Lo-fi telefon çekimi görünümü
+- G-22 [gorsel/A] Ürün ilk 3 sn'de, logo değil
+- G-23 [gorsel/A] Yerli öğeler: emoji/sticker
+- G-24 [gorsel/A] Trend formatını ödünç alma
+- G-25 [gorsel/A] Sinematik ürün b-roll
+- G-26 [gorsel/A] Stop motion
+- G-27 [gorsel/A] Mektup / el yazısı not karesi
+- G-28 [gorsel/A] Statik→video hibrit
+- G-29 [gorsel/A] Kolaj / grid değişimi
+- G-30 [gorsel/A] Diyalog çatışmasıyla açılış (AI dizi sahnesi)
+- G-31 [gorsel/A] Eş zamanlı görsel + sesli kanca
+- S-01 [ses/A] İlk kelimeden kameraya konuşma
+- S-02 [ses/A] Ses ve görüntüde aynı anda olay
+- S-03 [ses/B] Bağırarak çatışma repliği
+- S-04 [ses/B] Küçümseyen laf (sosyal aşağılama)
+- S-05 [ses/A] Kimliğe seslenme ('…olanlar dinlesin')
+- S-06 [ses/A] Tempolu ilk cümle (yoğun konuşma)
+- S-07 [ses/A] İkinci ses araya girer
+- S-08 [ses/A] Fısıltı / ASMR açılış
+- S-09 [ses/A] Ürün foley sesi (yakın mikrofon)
+- S-10 [ses/A] Ani sessizlik (ses kesilir, tek cümle)
+- S-11 [ses/A] Yükselen ses (riser/looming) ile kesme
+- S-12 [ses/A] Ani darbe sesi (kapı, masaya vurma)
+- S-13 [ses/A] Bildirim / sipariş sesi
+- S-14 [ses/A] Gerçek kahkaha ile açılış
+- S-15 [ses/A] Gülümseyen ses tonu
+- S-16 [ses/A] Tanınır/trend müzik ilk karede
+- S-17 [ses/A] Yalnız müzik açılışı (konuşmasız)
+- S-18 [ses/A] Konuşma önde, müzik yatağı altta
+- S-19 [ses/B] Müzik dönüşümü / drop ürün anında
+- S-20 [ses/A] Hızlı tempolu müzik + teklif
+- S-21 [ses/A] Marka/ürün adı ilk 3-5 sn'de sesli
+- S-22 [ses/B] Doğal ortam sesi / gerçek kayıt hissi
+- S-23 [ses/A] Duraklamalı, kusursuz olmayan itiraf
+- S-24 [ses/A] Kulak misafiri diyalog (iki karakter)
+- S-25 [ses/A] Sıfır sessiz giriş (ilk kare sesle başlar)
+- Y-32 [yazi/A] Problem önde (sorunu adıyla açma)
+- G-32 [gorsel/A] Düz yazı kartı açılışı (text-only / siyah kare + soru)
+- TR-01 [yazi/B-TR] Kapıda ödeme güvencesi önde
+- TR-02 [yazi/B-TR] Aile üyesi hikâyesi / aile şüphecisi
+- TR-03 [yazi/B-TR] Yıldız + sayılı müşteri başlığı
+- TR-04 [yazi/B-TR] Dakika/gün vaadi
+- TR-05 [yazi/B-TR] Başkasına hediye çerçevesi
+- TR-06 [yazi/B-TR] Denedin-olmadı (başarısız alternatif)
+- TR-07 [yazi/B-TR] Tırnak içinde duyulan söz
+- TR-08 [yazi/B-TR] Ürün kodu + ad + sabit slogan (tesettür şablonu)

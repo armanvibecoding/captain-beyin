@@ -1,0 +1,29 @@
+# Mimari (Claude için)
+
+Bu depo Captain'ın beynidir: karakter, kurallar, akışlar ve zevk. Kod değil, talimat ve örnek içerir. Her dosya Claude okusun diye yazılmıştır.
+
+## Nasıl yüklenir
+- Captain uygulaması `claude`'u danışmanın çalışma klasöründe açar ve bu depoyu `--add-dir` ile ekler; `CLAUDE.md` ve `.claude/skills/` otomatik okunur.
+- Captain olmadan da çalışır: bu klasörde `claude` açmak yeterlidir.
+- Oturum başında `.claude/settings.json` içindeki kanca `git pull` yapar; depo merkezden güncellenir.
+
+## Klasörler
+| Klasör | Ne işe yarar | Kim yazar |
+|---|---|---|
+| `CLAUDE.md` | karakter, konuşma biçimi, değişmez kurallar | merkez |
+| `.claude/skills/<ad>/SKILL.md` | adım adım iş akışları; açıklamasına uyan istekte otomatik açılır | merkez |
+| `.claude/settings.json` | izinler (yasaklar) ve oturum başı güncelleme kancası | merkez |
+| `zevk/<tür>/{iyi,kotu}/` + `KURAL.md` | kurucunun beğendiği/beğenmediği örnek görseller ve kuralı | merkez |
+| `bilgi/` | kanıtlı bilgi: kancalar, video, web, foto, ürün avı, reklam dersleri | merkez |
+| `politikalar/<tr,us,eu>/` | politika şablonları; yalnız `{{…}}` yer tutucuları doldurulur | merkez |
+| `oneri/` | danışmanın Claude'unun öğrendiği yeni ders önerileri | danışman makinesi (merkeze PR) |
+| `musteri/` | danışmanın marka/mağaza işleri, kişisel bilgi | yalnız danışman makinesi, git'e girmez |
+
+## Değişiklik yolu
+1. Kurucu bir görseli beğenir/beğenmez → `zevk/<tür>/iyi|kotu/` altına görsel + bir satır neden.
+2. Tekrar eden ders → `bilgi/` ya da ilgili skill'e kural; `CLAUDE.md` 60 satırı geçmez.
+3. Merkez commit atar → danışmanların bir sonraki oturumu yeni kuralla açılır.
+
+## Sınırlar
+- `claude -p` modunda masaüstü (fare/klavye) kontrolü yoktur; tarayıcı işleri Chrome araçlarıyla yapılır.
+- Aynı anda tek Chrome işi; tek fare.
