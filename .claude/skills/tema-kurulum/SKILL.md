@@ -39,3 +39,12 @@ Hedef: ziyaretçiyi alıcıya çeviren ürün sayfası. Tasarım yönü `zevk/si
 - Görseli admin'e yükleme: dosya seçici Chrome aracıyla tutmazsa görseli temanın `assets/` klasörüne push et, `https://<mağaza>.myshopify.com/cdn/shop/t/<n>/assets/<dosya>` adresini ürün medyasında "URL'den ekle" ile çek.
 - Para birimi mağaza ayarıdır (TRY/USD); danışmana söyle, kendin değiştirme.
 - Ürün sayfasında fiyatın altındaki çerçeveli `step_box` grubu, paket (mt-bundles) ve hediye (mt-gift-unlock) ayarlanmamışsa boş kutu olarak görünür. Paket/hediye yoksa bloğu `product.json`'dan hem `block_order`'dan hem `blocks`'tan sil (yalnız sıradan silmek push hatası verir).
+
+## Şablon gibi görünsün diye (2026-12-15, Tavo karşılaştırması)
+- Paket seçici ancak üründe "Paket" seçeneği varsa çıkar: admin'de ürüne seçenek ekle (1 Mat / 2 Mat / 3 Mat + Spatula gibi), her varyantın fiyatını ve stoğunu gir. Seçenek yoksa paket kutusu boş kalır.
+- Üstü çizili fiyat ürünün "Karşılaştırma fiyatı"ndan gelir; ürüne mutlaka yaz.
+- Logo: logoyu temanın `assets/` klasörüne push et, ürün medyasında "URL'den ekle" ile Files'a al (ürüne eklemeden İptal), sonra `settings_data.json` → `current.logo = shopify://shop_images/<dosya>`. Başlıkta mağaza adı yazıyorsa logo eksik demektir.
+- Karşılaştırma tablosundaki marka adı varsayılan olarak mağaza adıdır: `mt-compare` bölümünde `brand_name`'i marka yap.
+- "Bunlar da ilginizi çekebilir" mağazadaki başka ürünleri gösterir; tek ürünlü mağazada `product-recommendations` bölümünü kapat.
+- Menü adları (Home/Catalog/Contact) mağazanın Gezinme ayarıdır; Türkçe değilse danışmana söyle.
+- Bitirmeden önce önizlemeyi `prototip` şablonuyla yan yana kaydırarak karşılaştır: başlık/logo, fiyat + indirim, sayaç, paket, stok, sepet, teslimat, güven kartı, galeri küçük resimleri, alt bölümler.
