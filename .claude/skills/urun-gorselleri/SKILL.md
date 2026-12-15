@@ -21,4 +21,8 @@ Her indirmeden sonra:
 2. Gözle kontrol: yazı var mı, ürün şekli bozuk mu, el/parmak hatası var mı. Varsa aynı prompta düzeltme notuyla yeniden üret.
 3. Anlamlı ad ver: `foto-1-beyaz.png`, `banner-tr-1.png`, `logo.png`, `favicon.png`.
 
+Banner yazısı: arka planlar inince başlığı biz basarız:
+`python3 araclar/banner.py ARKA.png banner-tr-1.png --baslik "Kısa vaat." --alt "Tek satır fayda." --dugme "Hemen al" --taraf sol --renk "#marka" --vurgu "#vurgu"`
+Taraf = boş bırakılan üçte bir. Yazı fotoğrafın karışık bir yerine düşüyorsa `--perde 0.85` ile beyaz perdeyi güçlendir. Çıktıyı aç ve oku; harf kesik ya da okunaksızsa düzelt.
+
 Bitince: tüm görselleri tek panoda birleştir (`pano.png`) ve danışmana göster.

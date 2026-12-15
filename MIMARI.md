@@ -16,6 +16,7 @@ Bu depo Captain'ın beynidir: karakter, kurallar, akışlar ve zevk. Kod değil,
 | `zevk/<tür>/{iyi,kotu}/` + `KURAL.md` | kurucunun beğendiği/beğenmediği örnek görseller ve kuralı | merkez |
 | `bilgi/` | kanıtlı bilgi: kancalar, video, web, foto, ürün avı, reklam dersleri | merkez |
 | `politikalar/<tr,us,eu>/` | politika şablonları; yalnız `{{…}}` yer tutucuları doldurulur | merkez |
+| `araclar/banner.py` | Yazısız banner arka planına marka tipografisiyle başlık basar (Chrome ile, her işletim sisteminde) | merkez |
 | `araclar/nabiz.py` | bilgisayar ve beyin durumu (yalnız okur), güncelleme gelince masaüstü bildirimi; oturum başında kanca çalıştırır | merkez |
 | `oneri/` | danışmanın Claude'unun öğrendiği yeni ders önerileri | danışman makinesi (merkeze PR) |
 | `musteri/` | danışmanın marka/mağaza işleri, kişisel bilgi | yalnız danışman makinesi, git'e girmez |
