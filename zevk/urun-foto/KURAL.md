@@ -8,12 +8,15 @@ Bu klasördeki `iyi/` örneklere benzet, `kotu/` örneklerden uzak dur. Her gör
 - Genel yön: aydınlık, gerçek ev ortamı, taze renkler; stok fotoğraf ya da 3B render görünümü yok. Kullanım karelerinde nişin renk dili (aşağıdaki tablo, temanın preset renkleriyle aynı) zeminde ve aksesuarda görünür.
 - Aksesuar sayısı tablodaki sınırı geçmez; ürün her karede ilk bakılan şeydir.
 
+## Tek düzen (kurucu kararı, bağlayıcı)
+5 kare tek bir çekim seti gibi görünür: tek mekân, tek zemin rengi, aynı ışık yönü ve sıcaklığı, aynı model/hayvan, aynı renk dili. Farklı mekânlara dağılan set YASAK. Kare 2 üretildikten sonra 3, 4 ve 5 onu da referans alarak üretilir; 4 ve 5 aynı zemin renginde çekilir.
+
 ## 5 karelik set (sıra sabit, dosya adı sabit)
 | # | Dosya | Kare | Ölçüt |
 |---|---|---|---|
 | 1 | `foto-1-beyaz.png` | saf beyaz zemin stüdyo, cepheden ya da 3/4 | ürün ortada, kadrajın %70-85'i; yumuşak gölge; zemin düz beyaz |
 | 2 | `foto-2-kullanim.png` | nişin ana kullanım sahnesi | ürün kullanılırken, kadrajın en az %30'u, net odak |
-| 3 | `foto-3-kullanim-2.png` | ikinci sahne ya da sonuç anı | 2. kareden farklı mekân/açı; aynı ürün |
+| 3 | `foto-3-kullanim-2.png` | sonuç anı | 2. kareyle AYNI mekân ve ışık; yalnız açı/yakınlık farklı; aynı ürün |
 | 4 | `foto-4-makro.png` | makro detay | malzeme/doku/mekanizma; ürün kadrajı doldurur |
 | 5 | `foto-5-olcek.png` | ölçek + ambalaj | el ya da bilinen nesneyle boyut; baskısız kutu |
 
@@ -38,6 +41,6 @@ Ortak yasaklar: marka logolu kıyafet/araç/cihaz, plaka, okunur yazı, doktor �
 3. Tutarlılık: 5 kareyi referans fotoğrafla yan yana panoya koy; renk, şekil, parça sayısı, desen hepsinde aynı. Farklı olan kare yeniden.
 4. Anatomi: el 5 parmak, hayvan/bebek yüzü doğal; bozuksa yeniden.
 5. Kare 1: zemin düz beyaz, köşelerde gölge/doku yok. Ölçebiliyorsan köşe pikseli 245 üstü; ölçemiyorsan "gözle kontrol, ölçemedim" yaz.
-6. Set: 5 karenin ışığı ve renk dili aynı mağazaya ait görünür; biri ayrı düşüyorsa yeniden.
+6. Set: 5 kare yan yana panoda tek çekim gibi durur (aynı mekân, zemin, ışık, renk); biri ayrı düşüyorsa yeniden.
 
 Bir kare 3 denemede geçmezse en iyi deneme kalır, panoda "zayıf: <neden>" diye işaretlenir; danışmana söylenir.
