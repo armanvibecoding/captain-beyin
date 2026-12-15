@@ -38,3 +38,4 @@ Hedef: ziyaretçiyi alıcıya çeviren ürün sayfası. Tasarım yönü `zevk/si
 - İçerik: şablonlardaki `[...]` yer tutucuları ürünün gerçek metniyle doldur (sıralı değiştirme), ürün kartına ürün handle'ını, `mt-image` bloklarına `shopify://shop_images/<dosya>` yaz. Yer tutucu kalan sayfa danışmana gösterilmez.
 - Görseli admin'e yükleme: dosya seçici Chrome aracıyla tutmazsa görseli temanın `assets/` klasörüne push et, `https://<mağaza>.myshopify.com/cdn/shop/t/<n>/assets/<dosya>` adresini ürün medyasında "URL'den ekle" ile çek.
 - Para birimi mağaza ayarıdır (TRY/USD); danışmana söyle, kendin değiştirme.
+- Ürün sayfasında fiyatın altındaki çerçeveli `step_box` grubu, paket (mt-bundles) ve hediye (mt-gift-unlock) ayarlanmamışsa boş kutu olarak görünür. Paket/hediye yoksa bloğu `product.json`'dan hem `block_order`'dan hem `blocks`'tan sil (yalnız sıradan silmek push hatası verir).
