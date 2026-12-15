@@ -14,7 +14,7 @@ Bu klasördeki `iyi/` örneklere benzet, `kotu/` örneklerden uzak dur. Her gör
 ## Ürün sayfası görselleri (kurucu kararı, 2026-12-15)
 - Yöntem: yazısız AI fotoğrafı + üstüne kendi tipografimiz (HTML → PNG). AI'a yazı yazdırılmaz.
 - Fotoğrafın altına beyaz/krem panel koyup yazıyı oraya yazmak YASAK. Yazı fotoğrafın boş alanına (duvar, gökyüzü) ya da koyu geçişin üstüne gelir; tam kadraj.
-- Yazı bilgi verir: rakam, ölçü, adım, karşılaştırma. Süs bilgi ("0 kavga" gibi) yazılmaz. Örnek set: `kreatif-v2/gorsel/gorsel.py` yöntemi.
+- Yazı bilgi verir: rakam, ölçü, adım, karşılaştırma. Süs bilgi ("0 kavga" gibi) yazılmaz. Örnek set: `araclar/kreatif/gorsel.py` (foto üstüne tipografi, HTML → PNG); video kurgu: `araclar/kreatif/kurgu.py`. İkisi Tavo örneğidir: metin ve dosya yollarını ürüne göre değiştir.
 
 ## 5 karelik set (sıra sabit, dosya adı sabit)
 | # | Dosya | Kare | Ölçüt |
