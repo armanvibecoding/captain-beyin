@@ -30,3 +30,11 @@ Hedef: ziyaretçiyi alıcıya çeviren ürün sayfası. Tasarım yönü `zevk/si
 8. Font kontrolü: başlıkta "Işık Ğ ş İ" yazan bir metni önizlemede aç; Türkçe harf bozuksa "font Türkçe harfte bozuk" yaz ve gövde fontunu başlıkta da kullan.
 9. İletişim bilgisi: yalnız temanın iletişim alanına ve `politikalar/<pazar>/` şablonlarının yer tutucularına.
 10. Kontrol: mobil (390px) ve masaüstü (1440px) ekran görüntüsü al; ödeme logoları doğru altyapıyı gösteriyor, kapıda ödeme ayara uygun. Danışmana önizleme adresini ver. Yayına alma danışmanın kararıdır.
+
+## Ölçülmüş tuzaklar (2026-12-15, Tavo testi)
+- Yükleme yolu: Shopify CLI `shopify theme push --unpublished --theme "<ad>" --path theme --store <mağaza>.myshopify.com`. İlk seferde danışman tarayıcıda girişi onaylar; CLI hatalı dosyayı adıyla söyler. Zip yüklemesi yalnız "Liquid can't be parsed" der, dosya adı vermez; `theme check` bu hataları YAKALAMAZ.
+- Shopify'ın reddettikleri: aynı dosyada iki kez `content_for 'blocks'`; range ayarında 101'den fazla adım; şablondaki değerin adıma uymaması (ör. adım 5 iken 33); preset değerinin şema sınırını aşması (köşe yarıçapı > 16). Push "successfully" demeden kurulum bitmiş sayılmaz.
+- Görünüm: `current` siyah-beyaz Horizon varsayılanıysa önizleme "bizim tema"ya benzemez; nişin preset'ini `current`a uygula.
+- İçerik: şablonlardaki `[...]` yer tutucuları ürünün gerçek metniyle doldur (sıralı değiştirme), ürün kartına ürün handle'ını, `mt-image` bloklarına `shopify://shop_images/<dosya>` yaz. Yer tutucu kalan sayfa danışmana gösterilmez.
+- Görseli admin'e yükleme: dosya seçici Chrome aracıyla tutmazsa görseli temanın `assets/` klasörüne push et, `https://<mağaza>.myshopify.com/cdn/shop/t/<n>/assets/<dosya>` adresini ürün medyasında "URL'den ekle" ile çek.
+- Para birimi mağaza ayarıdır (TRY/USD); danışmana söyle, kendin değiştirme.
