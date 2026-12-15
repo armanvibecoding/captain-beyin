@@ -1,7 +1,14 @@
 {
   "hooks": {
     "SessionStart": [
-      { "hooks": [ { "type": "command", "command": "git -C \"$CLAUDE_PROJECT_DIR\" pull --ff-only --quiet 2>/dev/null || true" } ] }
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "git -C \"$CLAUDE_PROJECT_DIR\" pull --ff-only --quiet 2>/dev/null || true"
+          }
+        ]
+      }
     ]
   },
   "permissions": {
@@ -13,5 +20,6 @@
       "Read(**/.ssh/**)",
       "Read(**/Cookies)"
     ]
-  }
+  },
+  "outputStyle": "Captain"
 }
