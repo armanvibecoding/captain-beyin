@@ -6,7 +6,7 @@
 - Karakter çeşitliliği: farklı yüz, mekân, yaş aralığı; seriye en az birkaç erkek karakter. Flow reşit olmayan sahnede ret verir: sahnede çocuk yok.
 - 30 kancanın hiçbiri aynı kalıp cümleyle başlamaz; ilk kelime <=0,3 sn, kanca 0-1 sn içinde ses + hareket + yazı.
 - Şaşırtma anında efekt (kayıt cızırtısı/vuruş/ding) + 0,15 sn flaş veya punch-in + yazı vurgusu.
-- Kurtarma: eski serideki en iyi videoyu (son Gemini puanı en yüksek, eşitse güçlü kanca) seç, sesini onar, efekt/tipografi/kapanışı yenile; kalanlar silinmeden arşive.
+- Kurtarma: eski serideki en iyi videoyu (en güçlü kanca, temiz ses ölçümü) seç, sesini onar, efekt/tipografi/kapanışı yenile; kalanlar silinmeden arşive.
 - Seri üretimde videoya değil SAHNEYE klip üret: özne başına ~5 klip (giriş, önce, aynı kadrajda sonra, başka açı, geniş) + özneden bağımsız ortak klipler (her biri <=4 videoda, ardışık değil).
 - Tek kanca değişimi + aynı set = 'tekrar' diye reddedilir; kazananı yeni sahnelerle tekrar et (aynı kalıp 2.-4. kez milyon aldı).
 - Kapanış tüm videolarda aynı yapı: yorumla/DM ile ürünü gönderme CTA + fiyat/ödeme cümlesi + kapanış kartı 2-3 sn.

@@ -25,7 +25,7 @@ Tartışma, ikna, 'inanmadım ama' kalıbı, anne-kız, berber-müşteri.
 A: "Bu krem [X]'i siliyor diyorlar ama—" B: "Siliyor işte! Benim ellerime bak."
 
 ## uretim_tarifi
-Veo'da her replik ayrı plan (tek görünür konuşmacı/plan). Kurguda B'nin ilk hecesini A'nın son hecesinin 150-250 ms içine bindir (örtüşme) — bu değer kurgu varsayımıdır, Gemini doğallık testiyle ayarla. TTS'de ElevenLabs v3 '[interrupting]' etiketi ve em-dash.
+Veo'da her replik ayrı plan (tek görünür konuşmacı/plan). Kurguda B'nin ilk hecesini A'nın son hecesinin 150-250 ms içine bindir (örtüşme) — bu değer kurgu varsayımıdır, whisper zamanlarıyla ayarla. TTS'de ElevenLabs v3 '[interrupting]' etiketi ve em-dash.
 
 ## birlesim
 Görsel: ters açı/iki plan kesme · Yazı: konuşmacı adıyla altyazı

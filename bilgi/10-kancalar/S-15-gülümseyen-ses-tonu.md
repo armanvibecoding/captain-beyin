@@ -24,7 +24,7 @@ Dert/acı anlatılan açılış (uyumsuzluk).
 (gülümseyerek) "[X] diye bir şey denedim ve [kişi] ilk gün fark etti."
 
 ## uretim_tarifi
-Veo teslimat notu: 'speaks while smiling, warm, light laugh before the line'. ElevenLabs v3: '[laughs] ' ya da '[excited]' etiketi; Gemini Neon'a 'ton samimi mi' sor.
+Veo teslimat notu: 'speaks while smiling, warm, light laugh before the line'. ElevenLabs v3: '[laughs] ' ya da '[excited]' etiketi.
 
 ## birlesim
 Görsel: gülümseyen yüz yakın · Yazı: sonuç cümlesi

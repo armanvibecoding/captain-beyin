@@ -7,7 +7,7 @@ Kurucu kuralı (2026-12-15, "bu genel bir kural, hep böyle yap"): her video
 4. ses efektlerini çok iyi kullanır,
 5. görselle de şaşırtır,
 6. AI olduğu ANLAŞILMAZ.
-Gemini Neon hem referans analizinde hem her taslağın kontrolünde yoğun kullanılır.
+Referans ve her taslak kare kare + whisper dökümü + ses ölçümüyle kontrol edilir.
 
 **Why:** KREATIF-v2'nin 3 videosu "kulaklarım ağrıdı, muazzam kötü" bulundu; ayrıca istenmeyen format (sokak röportajı) yapıldı. İstenen: X referanslarındaki formatlar — 1 UGC + 2 farklı animasyon.
 

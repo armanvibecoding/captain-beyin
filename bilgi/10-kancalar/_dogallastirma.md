@@ -59,7 +59,7 @@
  },
  {
   "adim": "Örtüşme / söz kesme",
-  "nasil": "ElevenLabs: Speaker 1/2 etiketleri, kesilen satır em-dash ile biter, '[interrupting]'. Kurguda ikinci ses 150-250 ms erken (bizim varsayım; Gemini ile ayarla). Çift kanallı örtüşmeli TTS doğallıkta üstün bulundu.",
+  "nasil": "ElevenLabs: Speaker 1/2 etiketleri, kesilen satır em-dash ile biter, '[interrupting]'. Kurguda ikinci ses 150-250 ms erken (bizim varsayım; whisper zamanlarıyla ayarla). Çift kanallı örtüşmeli TTS doğallıkta üstün bulundu.",
   "kanit": [
    "https://elevenlabs.io/docs/best-practices/prompting/eleven-v3",
    "https://arxiv.org/pdf/2609.07200"
@@ -107,8 +107,8 @@
   ]
  },
  {
-  "adim": "QC: döküm + iki hoparlör + Gemini",
-  "nasil": "Dökümü senaryo ile karşılaştır; telefon hoparlörü ve kulaklıkta dinle (kırpılma, maskeleme); teslimden önce Gemini Neon doğallık ≥8.",
+  "adim": "QC: döküm + seviye + kesinti ölçümü",
+  "nasil": "Dökümü senaryo ile karşılaştır; ebur128 ile -15 LUFS / tepe ≤ -1 dBFS, silencedetect ile kesinti yok (zevk/ses/KURAL.md).",
   "kanit": [
    "https://magichour.ai/blog/how-to-prompt-for-speaking-in-veo-3"
   ]

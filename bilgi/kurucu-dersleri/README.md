@@ -8,7 +8,6 @@ Kurucunun ölçülmüş kararları ve zevki. Bağlayıcıdır; çelişki olursa 
 - `altyazi_stili_a.md` — Videolarda altyazı stili hep A (yeşil kutu vurgu, kelime kelime); hook yazısı için seçenek getir
 - `motion_grafik_olcek_derinlik.md` — Ekran kaydı videosuna motion grafik: kurucunun \"aşırı beğendim\" dediği dil = büyük 3B kahraman grafik + take
 - `kredi_tasarrufu_uretim.md` — Flow/ElevenLabs/ChatGPT kredisi yeniden üretimle yanıyor; önce ücretsiz ffmpeg düzeltmesi, kredi harcayan tekr
-- `ses_kontrol_gemini.md` — Ses/video kontrolünde Claude dinleyemez; Mac'teki Gemini uygulamasına (Neon modeli) yükleyip dinlet, düzelt, t
 - `senaryo_ana_ajan_yazar.md` — Kreatif senaryo, replik, hook, ekran yazısı ve kreatif araştırma alt ajana verilmez; ana ajan kendisi yazar ve
 - `risk_ustlenme.md` — Kurucu hukuki/uyum risklerini bilerek üstleniyor; yasal/ETBİS/uyum hatırlatması ve kapısı yok. Tek çizgi: saht
 - `keyword_hacmi_geo_dil_olcumu.md` — Keyword hacmi geo+dil belirtilmeden okunursa 50-100x şişer (teklif var hacim yoksa rakam başka hedeflemeden); 

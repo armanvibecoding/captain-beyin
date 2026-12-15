@@ -6,6 +6,6 @@ Ayrıntı `bilgi/kurucu-dersleri/` içinde (urun_videosu_kalite, video_genel_kur
 - Altyazı stili A: yeşil kutu vurgu, kelime kelime.
 - Motion grafik büyük ve derin (3B kahraman grafik, takeover karartma); küçük süs "fark yok" demektir.
 - AI olduğu belli olmamalı; önce 5 viral örnek izlenir.
-- Kurgu hattı (`araclar/kreatif/kurgu.py`): Flow klipleri → konuşma zamanları whisper ile ölçülür → HyperFrames'te kanca kutusu ilk karede, altyazı A stili (kelime kelime, gruplar üst üste binmez), sonda fiyat + "Hemen al" kartı. Render sonrası kare kare kontrol; ses Gemini'ye dinletilmeden teslim yok.
+- Kurgu hattı (`araclar/kreatif/kurgu.py`): Flow klipleri → konuşma zamanları whisper ile ölçülür → HyperFrames'te kanca kutusu ilk karede, altyazı A stili (kelime kelime, gruplar üst üste binmez), sonda fiyat + "Hemen al" kartı. Render sonrası kare kare kontrol; ses `zevk/ses/KURAL.md` ölçümlerinden geçmeden teslim yok.
 - Ses seviyesi: teslimden önce `ffmpeg -af ebur128` ile ölç; tüm videolar -15 LUFS civarı, tepe ≤ -1 dBFS. Müzikli animasyon genelde -21'de kalır → `loudnorm=I=-15:TP=-1.5`. 0,6 sn'den uzun sessizlik (`silencedetect`) olmaz.
 - Klipte yüz değişiyorsa (farklı kişi) yakın çekime kırp, yüz kadraj dışında kalsın; yeniden üretimden önce bu denenir.
