@@ -25,3 +25,12 @@
 - Danışman Claude'u bu hatalarla 18 video daha üretti: hata üretim yöntemindeyse seri durdurulur, önce mevcutlar taranır.
 
 Görsel örnekler: `zevk/video/kotu/2026-12-18-*.jpg`. Mesajların tam metni: `~/Documents/danisman-video-inceleme-2026-12-18/`.
+
+## Ses (Gemini Neon dökümü, 6 video)
+- Hiçbir videoda konuşma yok; birinde yalnız sakin lo-fi stok müzik, ötekinde ortam sesi tamamen silinip sözlü Türkçe şarkı basılmış ("sessiz film" hissi).
+- Ses efekti yok ya da tutarsız: düğmeye basma, ısınma, kombi, klavye anları sessiz.
+- Müzik duygusu hikâyeye uymuyor (eğlenceli skeçte dramatik/hasret şarkısı); kelimenin ortasından başlayıp kelimenin ortasında kesiliyor.
+- Bilinen şarkı = telif riski (Meta sesi kapatabilir); telifsiz ya da üretilmiş müzik.
+- Gemini puanları: terlik 5,5–6/10, pati 5–7,5/10. En iyisi "Annem kombiyi kısınca" (yerel, herkesin bildiği an).
+- Klon karakter: aynı yüz iki kişide göründü (ofis sahnesi); AI'ın en kolay yakalanan izi.
+- Ekranlı üründe ekran tuşa basılmadan yanıyordu; LED düzeni sahneden sahneye değişti.

@@ -12,3 +12,4 @@ Ayrıntı `bilgi/kurucu-dersleri/` içinde (urun_videosu_kalite, video_genel_kur
 - (2026-12-18) Seride her video ayrı konu + kişi + mekân + klip seti; aynı klipleri farklı kanca yazısıyla yeniden dizmek = tekrar, red. Videolar arası ortak klip 0.
 - (2026-12-18) Ürün kimliği sabit: üretimden önce ürün kartı (renk, şekil, adet, gerçek değer), her karede aynı referans foto; 4 kare/sn panoda ürün şekli/rengi/adedi değişen klip atılır. Örnek: `kotu/2026-12-18-pati-*.jpg`.
 - (2026-12-18) Ekranlı/düğmeli üründe dokunuşun sonucu (sayı/ışık değişimi) görünür; yazıdaki her söz görüntüde karşılık bulur; kapanış ≤ %20 süre; yazı yüzü ve ürünü örtmez. Ayrıntı `bilgi/20-video/danisman-videolari-2026-12-18.md`.
+- (2026-12-18) Ses: ortam sesi silinmez; karakter kısa doğal Türkçe repliklerle konuşur ya da UGC seslendirme; her dokunuşa efekt; müzik telifsiz ve hikâyenin duygusuna uygun, kelime ortasında başlamaz/bitmez. Klon karakter (iki kişide aynı yüz) = red.
