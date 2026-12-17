@@ -30,7 +30,11 @@ Görsel örnekler: `zevk/video/kotu/2026-12-18-*.jpg`. Mesajların tam metni: `~
 - Hiçbir videoda konuşma yok; birinde yalnız sakin lo-fi stok müzik, ötekinde ortam sesi tamamen silinip sözlü Türkçe şarkı basılmış ("sessiz film" hissi).
 - Ses efekti yok ya da tutarsız: düğmeye basma, ısınma, kombi, klavye anları sessiz.
 - Müzik duygusu hikâyeye uymuyor (eğlenceli skeçte dramatik/hasret şarkısı); kelimenin ortasından başlayıp kelimenin ortasında kesiliyor.
-- Bilinen şarkı = telif riski (Meta sesi kapatabilir); telifsiz ya da üretilmiş müzik.
+- Trend şarkı kullanımı kurucunun bilinçli tercihi; eleştiri konusu değil. Asıl sorun kanca ve hikâye (aşağıda).
 - Gemini puanları: terlik 5,5–6/10, pati 5–7,5/10. En iyisi "Annem kombiyi kısınca" (yerel, herkesin bildiği an).
 - Klon karakter: aynı yüz iki kişide göründü (ofis sahnesi); AI'ın en kolay yakalanan izi.
 - Ekranlı üründe ekran tuşa basılmadan yanıyordu; LED düzeni sahneden sahneye değişti.
+
+## Kanca ve hikâye (kurucu: "asıl sorun genel video ve kancalar")
+- Terlik: kancalar ya nedensiz merak ("Bunu ANNENE gösterme…" cevapsız kaldı) ya kalıp cümle ya ürünü tanıtmadan puan sorusu; açılış karesi hareketsiz ayaklar. En güçlü görüntü (karanlıkta kırmızı parlayan terlik) 4. saniyeye gömülmüş. Hikâye yok: kanca → klip slaytı → CTA; ısının hissedildiği an yok.
+- Pati: kanca cümleleri güçlü ve yerel ("Annem kombiyi kısınca", "Kız arkadaşın her kış bunu yapıyorsa", "Ofiste herkes tişörtle, ben Sibirya'dayım") ama açılış karesi donuk; sebep kancadan sonra geliyor; çözüm (eldiven) baştan masada; yazıdaki söz görüntüde yok (çekmece); dönüş vuruşundan sonra aynı poz 4,5 sn sürüyor; 3 video aynı iskelet (skeç → yakın plan 45°C → tepki → CTA).
