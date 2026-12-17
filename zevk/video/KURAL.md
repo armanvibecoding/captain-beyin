@@ -9,3 +9,6 @@ Ayrıntı `bilgi/kurucu-dersleri/` içinde (urun_videosu_kalite, video_genel_kur
 - Kurgu hattı (`araclar/kreatif/kurgu.py`): Flow klipleri → konuşma zamanları whisper ile ölçülür → HyperFrames'te kanca kutusu ilk karede, altyazı A stili (kelime kelime, gruplar üst üste binmez), sonda fiyat + "Hemen al" kartı. Render sonrası kare kare kontrol; ses `zevk/ses/KURAL.md` ölçümlerinden geçmeden teslim yok.
 - Ses seviyesi: teslimden önce `ffmpeg -af ebur128` ile ölç; tüm videolar -15 LUFS civarı, tepe ≤ -1 dBFS. Müzikli animasyon genelde -21'de kalır → `loudnorm=I=-15:TP=-1.5`. 0,6 sn'den uzun sessizlik (`silencedetect`) olmaz.
 - Klipte yüz değişiyorsa (farklı kişi) yakın çekime kırp, yüz kadraj dışında kalsın; yeniden üretimden önce bu denenir.
+- (2026-12-18) Seride her video ayrı konu + kişi + mekân + klip seti; aynı klipleri farklı kanca yazısıyla yeniden dizmek = tekrar, red. Videolar arası ortak klip 0.
+- (2026-12-18) Ürün kimliği sabit: üretimden önce ürün kartı (renk, şekil, adet, gerçek değer), her karede aynı referans foto; 4 kare/sn panoda ürün şekli/rengi/adedi değişen klip atılır. Örnek: `kotu/2026-12-18-pati-*.jpg`.
+- (2026-12-18) Ekranlı/düğmeli üründe dokunuşun sonucu (sayı/ışık değişimi) görünür; yazıdaki her söz görüntüde karşılık bulur; kapanış ≤ %20 süre; yazı yüzü ve ürünü örtmez. Ayrıntı `bilgi/20-video/danisman-videolari-2026-12-18.md`.
