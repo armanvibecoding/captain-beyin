@@ -18,7 +18,7 @@ Amaç: danışman hiçbir şey kurmadan iş başlasın. Eksik aracı danışmana
 | Shopify Dev MCP | Liquid/şema doğrulama, Shopify belgeleri | `claude mcp list` içinde `shopify-dev` | `.mcp.json`'da hazır | aynı |
 | HyperFrames | hareketli yazı/video (kredisiz) | `npx hyperframes --version` | ilk çağrıda npx indirir | aynı |
 | i-have-adhd | konuşma biçimi | `.claude/skills/i-have-adhd/SKILL.md` var mı | beyinde hazır | aynı |
-| ChatGPT · Flow · Gemini toplu indirme izni | ChatGPT, Flow ve Gemini'den art arda dosya indirirken Chrome'un çoklu indirme engeli | `bash araclar/indirme-izni.sh --kontrol` → üç satırda "izin var" | `bash araclar/indirme-izni.sh`, sonra Chrome'u Cmd+Q ile kapatıp aç | `powershell -ExecutionPolicy Bypass -File araclar\indirme-izni.ps1` |
+| ChatGPT · Flow · Gemini toplu indirme izni | ChatGPT, Flow ve Gemini'den art arda dosya indirirken Chrome'un çoklu indirme engeli | `bash araclar/indirme-izni.sh --kontrol` → üç satırda "izin var" | `bash araclar/indirme-izni.sh`, sonra Chrome'u Cmd+Q ile TAMAMEN kapatıp aç (pencereyi kapatmak yetmez; `ps -o lstart= -p $(pgrep -x "Google Chrome")` izin saatinden sonra olmalı) | `powershell -ExecutionPolicy Bypass -File araclar\indirme-izni.ps1` |
 | Claude in Chrome | tarayıcı işleri (ChatGPT, Shopify, Trendyol) | Chrome araçları oturumda görünüyor mu | Chrome Web Mağazası'ndan "Claude" eklentisi; danışman tek tık "Ekle"ye basar | aynı |
 
 Homebrew yoksa önce: `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"` (yönetici parolası ister → danışman yazar).
