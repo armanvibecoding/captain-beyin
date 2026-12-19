@@ -2,6 +2,15 @@
 
 Danışmana yeni tema dosyası gönderilmez. Merkez her değişikliği buraya yazar; danışmanın Claude'u `tema-guncelle` skill'iyle mağazadaki temaya uygular. En üstteki en yenidir. Uygulanan sürüm `musteri/<marka>/DURUM.md` içinde `tema-surumu:` satırında tutulur.
 
+## v3.6 · Kesik çizgili çerçeve varsayılanları düz ince çizgiye çevrildi
+Neden: Nefuly mağazası kötü bulundu; kök neden temanın kesik çizgi (6px dashed) varsayılanıydı, beyin de olduğu gibi kullanıyordu (`bilgi/30-web/magaza-hatalari-nefuly-2026-12-20.md`). Yeni varsayılan: 1px düz çizgi, hafif ton (`color-mix(in srgb, currentColor 15%, transparent)`).
+Değişen dosyalar (master-tema `theme/` altında): `blocks/mt-column.liquid`, `blocks/mt-product-card.liquid`, `blocks/mt-note.liquid`, `blocks/mt-delivery-estimate.liquid`, `templates/index.json`, `templates/product.json`, `templates/product.yon-1..4.json` (yon-5 etkilenmedi), `listings/tr|global/templates/index.json` ve `product.json`. `snippets/swatch-styles.liquid` (tükenmiş varyant) kesik çizgisi bilerek KALDI.
+Elle uygulama (danışman mağazasında `tema-guncelle` skill'i ile):
+1. Mağazadaki `blocks/mt-column.liquid` ve `blocks/mt-product-card.liquid`'de `"default": "dashed"` → `"solid"`; `border_width` varsayılanı → `1`; CSS'te `var(--mt-pc-bs, dashed)` → `solid`, `var(--mt-pc-bw, 6px)` → `1px`, kenar rengi fallback'i `currentColor` → `color-mix(in srgb, currentColor 15%, transparent)` (mt-column'da `--mt-card-bc` fallback'i de aynı).
+2. `blocks/mt-note.liquid` ve `blocks/mt-delivery-estimate.liquid` içinde `1px dashed` → `1px solid`.
+3. `templates/*.json` içinde `"border_style": "dashed"` olan her ayarı `"solid"` yap, yanındaki `"border_width"` değerini `1` yap (hem `blocks` ayarlarında).
+4. Kontrol: `python3 araclar/magaza-denetim.py <adres>` → "Kesik çizgi" maddesi GEÇTİ. Yeni zip: `~/Desktop/master-tema-v3.6.zip` (depoda commit "v3.6").
+
 ## v3.5 · Kampanya bandı, kutu satırı, marka hikâyesi + 4 söz
 Neden: sayaç/stok/yorum gidince satın alma kutusu ve sayfa boş kaldı; yerine "neden bu ürün, neden bu marka" sorusunu cevaplayan gerçek bilgi.
 1. İki yeni dosyayı beyinden temaya kopyala (içeriğini değiştirmeden): `bilgi/30-web/tema-dosyalari/v3.5/mt-note.liquid` → temada `blocks/mt-note.liquid`; `bilgi/30-web/tema-dosyalari/v3.5/mt-story.liquid` → temada `sections/mt-story.liquid`. Önce bu ikisini yükle (`--only blocks/mt-note.liquid --only sections/mt-story.liquid`); şablonlar bunlar yokken yüklenemez.

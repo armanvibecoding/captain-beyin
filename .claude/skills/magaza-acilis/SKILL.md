@@ -21,7 +21,7 @@ Link geldiyse fotoğraf, pazar ya da ödeme sorma; linkten çıkar.
 | 5 | Ürün fotoğrafları + logo (alt ajan) | `urun-gorselleri` skill'i | 5 foto + 4 banner + logo + favicon ölçüldü. Bu sırada danışmandan iletişim iste: ad soyad, telefon, e-posta, açık adres (il + ilçe). |
 | 6 | Web sitesi | `tema-kurulum` skill'i (yayınlanmamış kopya) | Önizleme adresi danışmanda; mobil + masaüstü ekran görüntüsü kontrol edildi, kırık bağlantı yok. |
 | 7 | AI reklam videoları | `reklam-videosu` skill'i (8 kapı); 3'teki reklam planı; `zevk/video/KURAL.md` bağlayıcı. Önce 3 konunun metnini (açılış karesi, sözler, dönüş, kapanış) ve 1 tipografi örneğini danışmana onaylat, sonra üret. | 3 video, her biri farklı konu/kişi/mekân; karakter konuşuyor; Gemini kontrolü eklendi. |
-| 8 | Son kontrol | mobil + masaüstü, sepete ekleme, ödeme sayfası açılıyor | Danışman "Yayınla"ya kendisi basar. |
+| 8 | Son kontrol | mobil + masaüstü, sepete ekleme, ödeme sayfası açılıyor + magaza-denetim.py çıkış 0 | Danışman "Yayınla"ya kendisi basar. |
 
 Sıra kuralları:
 - Tek seferde tek soru. Sorular yalnız 3 (pazar, gerekirse), 4 (marka seçimi), 5 (iletişim) ve 7 (video metni onayı) adımlarında.
