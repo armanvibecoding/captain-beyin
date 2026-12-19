@@ -18,14 +18,15 @@ Amaç: danışman hiçbir şey kurmadan iş başlasın. Eksik aracı danışmana
 | Shopify Dev MCP | Liquid/şema doğrulama, Shopify belgeleri | `claude mcp list` içinde `shopify-dev` | `.mcp.json`'da hazır | aynı |
 | HyperFrames | hareketli yazı/video (kredisiz) | `npx hyperframes --version` | ilk çağrıda npx indirir | aynı |
 | i-have-adhd | konuşma biçimi | `.claude/skills/i-have-adhd/SKILL.md` var mı | beyinde hazır | aynı |
+| ChatGPT toplu indirme izni | ChatGPT'den art arda görsel indirirken Chrome'un çoklu indirme engeli | `bash araclar/indirme-izni.sh --kontrol` → "izin: var" | `bash araclar/indirme-izni.sh`, sonra Chrome'u Cmd+Q ile kapatıp aç | `powershell -ExecutionPolicy Bypass -File araclar\indirme-izni.ps1` |
 | Claude in Chrome | tarayıcı işleri (ChatGPT, Shopify, Trendyol) | Chrome araçları oturumda görünüyor mu | Chrome Web Mağazası'ndan "Claude" eklentisi; danışman tek tık "Ekle"ye basar | aynı |
 
 Homebrew yoksa önce: `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"` (yönetici parolası ister → danışman yazar).
 
 ## Adımlar
-1. Denetim sütununu sırayla çalıştır; eksikleri listele ("3/9 eksik").
+1. Denetim sütununu sırayla çalıştır; eksikleri listele ("3/10 eksik").
 2. Eksikleri sırayla kur; her kurulumdan sonra denetimi yeniden çalıştır. Geçmeyen için tek alternatif dene, yine olmazsa danışmana ne denediğini tek satırla yaz.
-3. Sonuç: "9/9 hazır" ya da eksik kalan + nedeni.
+3. Sonuç: "10/10 hazır" ya da eksik kalan + nedeni.
 
 ## Yeni araç ekleme kuralı
 Listeye yalnız merkez ekler. Bir araç önerirsen `oneri/` klasörüne yaz: kim yazdı, kaç kişi kullanıyor, hangi işi azaltıyor. Danışmanın bilgisayarına listede olmayan MCP, eklenti ya da GitHub deposu kurma.

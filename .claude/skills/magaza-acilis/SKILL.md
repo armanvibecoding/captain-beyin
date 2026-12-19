@@ -1,26 +1,32 @@
 ---
 name: magaza-acilis
-description: Yeni mağaza açılışı, adım adım. Danışman bir ürün (fotoğraf, link ya da ad) getirip mağaza kurmak, markalaştırmak ya da ürünü satışa hazırlamak istediğinde kullan.
+description: Yeni mağaza açılışı, adım adım. Danışman bir ürün (link, fotoğraf ya da ad) getirip mağaza kurmak, markalaştırmak ya da ürünü satışa hazırlamak istediğinde ya da oturum ilk açıldığında kullan.
 ---
 
 # Yeni mağaza açılışı
 
-Hedef: danışmanın ürünü için pazara uygun, dönüşüme göre kurulmuş, görselleri hazır bir Shopify mağazası. Her adımın sonunda ilerlemeyi yaz ("2/8 bitti") ve `musteri/<marka>/DURUM.md`'ye tek satır ekle; oturum kopsa da kalınan yer belli olsun.
+Hedef: danışmanın ürünü için pazara uygun, dönüşüme göre kurulmuş, görselleri ve reklam videoları hazır bir Shopify mağazası. Danışman yalnız link verir ve seçim yapar; gerisini sen yürütürsün. Her adımın sonunda ilerlemeyi yaz ("2/8 bitti") ve `musteri/<marka>/DURUM.md`'ye tek satır ekle; oturum kopsa da kalınan yer belli olsun.
 
-| # | Adım | Girdi | Çıktı | Durma ölçütü |
-|---|---|---|---|---|
-| 1 | Ürün fotoğrafı | danışman | `musteri/<gecici-ad>/girdi/` | En az 1 fotoğraf. 3+ öner ama zorlama. |
-| 2 | Pazar | danışman | TR / ABD / AB (birden fazla olabilir) | Cevap gelmeden 4. adıma geçme. |
-| 3 | Ödeme | danışman | TR'de ödeme altyapısı (PayTR / iyzico) ve kapıda ödeme açık mı | Cevap yoksa PayTR + kapıda ödeme kapalı varsay. İletişim bilgisini burada İSTEME. |
-| 4 | Ürün araştırması + niş | 1-2 | `urun-arastirma` skill'i; niş (mutfak · pet · guzellik · spor · bebek · arac · gadget) `arastirma.md` ve DURUM.md'ye yazılır | Danışmana 5 satırlık özet gitti, niş belli. |
-| 5 | Marka adı | 4 | `marka-adi` skill'i: 5 ad, .com'u boş | Danışman birini seçti. |
-| 6 | Görseller (alt ajan, arka planda) + iletişim | 1, 4, 5 | `urun-gorselleri` skill'i; görseller üretilirken danışmandan iletişim iste: ad soyad, telefon, e-posta, açık adres (il + ilçe) | 5 foto + 4 banner + logo + favicon ölçüldü; iletişimde eksik alan yok (doğruluğunu sorgulama). |
-| 7 | Tema ve sayfalar | 2, 3, 4, 5, 6 | `tema-kurulum` skill'i | Yayınlanmamış kopyada önizleme adresi danışmanda. |
-| 8 | Son kontrol | hepsi | mobil + masaüstü ekran görüntüsü, kırık bağlantı yok | Danışman "Yayınla"ya kendisi basar. |
+## İlk mesaj
+Kurulumu (`kurulum` skill'i) arka planda başlat, danışmana kurulumdan söz etme. İlk mesajın yalnız şu olsun:
+"Ürünün linkini at (AliExpress, Trendyol, Amazon ya da rakip mağaza). Linkin yoksa 1-2 fotoğraf yeter."
+Link geldiyse fotoğraf, pazar ya da ödeme sorma; linkten çıkar.
+
+| # | Adım | Çıktı | Durma ölçütü |
+|---|---|---|---|
+| 1 | Link / fotoğraf | `musteri/<gecici-ad>/girdi/` (link, ürün sayfası fotoğrafları) | 1 link ya da 1 fotoğraf geldi. |
+| 2 | Ürünü anla + araştır | `urun-arastirma` skill'i → `arastirma.md`: ne işe yarar, kim alır, neden alır, rakip fiyatlar, en çok izlenen 5 video, niş (mutfak · pet · guzellik · spor · bebek · arac · gadget) | Ürünü 3 cümleyle anlatabiliyorsun; niş belli. |
+| 3 | Plan | `plan.md`: web sitesi planı (sayfalar, ana mesaj, fiyat önerisi), 5 fotoğraf planı (her kare tek satır), reklam planı (3 video konusu: açılış karesi + ilk söz + dönüş) | Danışmana 5 satırlık özet gitti. Pazar linkten belli değilse burada tek soru: "TR mi, ABD mi?" (öneri başta). |
+| 4 | Marka adı | `marka-adi` skill'i: 5 ad, .com'u boş | Danışmana 5 adı gösterip "Hangisi olsun?" diye sor; seçmeden 5'e geçme. |
+| 5 | Ürün fotoğrafları + logo (alt ajan) | `urun-gorselleri` skill'i | 5 foto + 4 banner + logo + favicon ölçüldü. Bu sırada danışmandan iletişim iste: ad soyad, telefon, e-posta, açık adres (il + ilçe). |
+| 6 | Web sitesi | `tema-kurulum` skill'i (yayınlanmamış kopya) | Önizleme adresi danışmanda; mobil + masaüstü ekran görüntüsü kontrol edildi, kırık bağlantı yok. |
+| 7 | AI reklam videoları | 3'teki reklam planı; `zevk/video/KURAL.md` bağlayıcı. Önce 3 konunun metnini (açılış karesi, sözler, dönüş, kapanış) ve 1 tipografi örneğini danışmana onaylat, sonra üret. | 3 video, her biri farklı konu/kişi/mekân; karakter konuşuyor; Gemini kontrolü eklendi. |
+| 8 | Son kontrol | mobil + masaüstü, sepete ekleme, ödeme sayfası açılıyor | Danışman "Yayınla"ya kendisi basar. |
 
 Sıra kuralları:
-- 1-3'ü tek mesajda iste, tek tek değil: "Bana şunlar lazım: …".
-- 5 seçilir seçilmez 6'yı alt ajana ver ve 7'ye başla; ikisi paralel yürür.
-- 6'daki iletişim bilgisi yalnız temanın iletişim alanına ve politika şablonlarındaki iletişim yer tutucularına yazılır.
+- Tek seferde tek soru. Sorular yalnız 3 (pazar, gerekirse), 4 (marka seçimi), 5 (iletişim) ve 7 (video metni onayı) adımlarında.
+- Ödeme: TR'de PayTR, kapıda ödeme kapalı varsay; danışman başka derse değiştir.
+- 4'te ad seçilir seçilmez 5'i alt ajana ver ve 6'ya başla; ikisi paralel yürür. 7, fotoğraflar bitince başlar.
+- 5'teki iletişim bilgisi yalnız temanın iletişim alanına ve politika şablonlarındaki iletişim yer tutucularına yazılır.
 
 Politikalar: `politikalar/<pazar>/` şablonları kullanılır, yalnız iletişim yer tutucuları (`{{AD_SOYAD}}`, `{{ADRES}}`, `{{TELEFON}}`, `{{EPOSTA}}`, `{{MARKA}}`) doldurulur; metnin geri kalanına dokunulmaz.

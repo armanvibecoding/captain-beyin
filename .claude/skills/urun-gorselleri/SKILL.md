@@ -38,6 +38,7 @@ Arka plan inince başlığı bas: `zevk/banner/KURAL.md` içindeki nişin hazır
 4. Favicon = logodaki sembolün kendisi, yazısız, kare, kenarda %10 boşluk: `favicon.png`. 32 px'e küçültüp bak; seçilmiyorsa sembolü kalınlaştırarak yeniden üret.
 
 ## 5. Her indirmeden sonra
+Başlamadan önce bir kez: `bash araclar/indirme-izni.sh --kontrol` (Windows: `indirme-izni.ps1 -Kontrol`). "izin: yok" ise betiği çalıştır ve Chrome'u yeniden aç; yoksa 2-3 görselden sonra Chrome indirmeleri sessizce engeller. İndirme düğmesine gerçek tıklamayla bas, JS ile tetikleme.
 1. İndirilen dosyayı `~/Downloads` içinde en yeni dosya olarak bul, klasöre doğru adla taşı.
 2. Ölç: `sips -g pixelWidth -g pixelHeight DOSYA` (Windows: PowerShell `Add-Type -AssemblyName System.Drawing; [System.Drawing.Image]::FromFile("DOSYA").Size`).
 3. Dosyayı aç, ilgili KURAL.md kontrol listesinden geçir. Geçmeyeni aynı sohbette düzeltme notuyla yeniden üret ("The product color changed; keep it exactly as reference." gibi). En fazla 3 deneme.
