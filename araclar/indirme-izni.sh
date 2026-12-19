@@ -10,5 +10,6 @@ if [[ "$1" == "--kontrol" ]]; then
   for a in chatgpt.com labs.google gemini.google.com; do echo "$L" | grep -q "$a" && echo "$a: izin var" || echo "$a: izin yok"; done
   exit 0
 fi
-defaults write com.google.Chrome AutomaticDownloadsAllowedForUrls -array "${ALANLAR[@]}"
+Q=(); for a in "${ALANLAR[@]}"; do Q+=("\"$a\""); done  # defaults [*.] ile başlayanı tırnaksız okuyamıyor
+defaults write com.google.Chrome AutomaticDownloadsAllowedForUrls -array "${Q[@]}"
 defaults read com.google.Chrome AutomaticDownloadsAllowedForUrls | grep -q chatgpt && echo "izin yazıldı. Chrome'u tamamen kapatıp aç (Cmd+Q) ya da chrome://policy sayfasında 'Politikaları yeniden yükle'."
