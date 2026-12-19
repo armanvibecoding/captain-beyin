@@ -2,6 +2,7 @@
 
 Kurucunun ölçülmüş kararları ve zevki. Bağlayıcıdır; çelişki olursa `CLAUDE.md` geçerli. Kaynak: merkezin hafızası (kişisel veri ayıklanmış).
 
+- `kurucu-yontemi-is-modeli-ve-urun.md` — Kurucunun yöntemi: iş modeli = marka kurmak, dropshipping = test yöntemi, 100 $ test, 2,5× fiyat, kargo alma, tedarikçi pazarlığı siparişten sonra, ürün avı (TikTok/IG yorum kuralı, Meta yeni marka izleme), şirket/vergi notları
 - `urun_videosu_kalite.md` — Founder'ın ürün videosu kalite çizgisi — önce viral videoları izle, ürün gerçek dursun, kanca ilk karede, müzi
 - `video_genel_kurallari.md` — Video üretiminde bağlayıcı 3 kural (kurucu 2026-11-30): ~60 sn akış, Instagram/TikTok yazı güvenli alanı, ses 
 - `video_izleyici_kurali.md` — Her reklam videosu için kalıcı kalite çizgisi — şaşırtan hook, kusursuz olay örgüsü, Türk izleyiciye doğal dil
