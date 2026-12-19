@@ -20,6 +20,7 @@ Amaç: danışman hiçbir şey kurmadan iş başlasın. Eksik aracı danışmana
 | HyperFrames | hareketli yazı/video (kredisiz) | `npx hyperframes --version` | ilk çağrıda npx indirir | aynı |
 | i-have-adhd | konuşma biçimi | `.claude/skills/i-have-adhd/SKILL.md` var mı | beyinde hazır | aynı |
 | ChatGPT · Flow · Gemini · ElevenLabs toplu indirme izni | ChatGPT, Flow, Gemini ve ElevenLabs'ten art arda dosya indirirken Chrome'un çoklu indirme engeli | `bash araclar/indirme-izni.sh --kontrol` → üç satırda "izin var" | `bash araclar/indirme-izni.sh`, sonra Chrome'u Cmd+Q ile TAMAMEN kapatıp aç (pencereyi kapatmak yetmez; `ps -o lstart= -p $(pgrep -x "Google Chrome")` izin saatinden sonra olmalı) | `powershell -ExecutionPolicy Bypass -File araclar\indirme-izni.ps1` |
+| Takılan Stop kancası | Captain'ı aynı mesajı tekrarlatan döngü ("Hook, Claude'a yeniden istem gönderdi") | `~/.claude/settings.json` ve kurulu eklentilerin `hooks/hooks.json` dosyalarında `"Stop"` ara (`claude plugin list`) | bulursan danışmana hangi eklentiden geldiğini tek satırla söyle ve kapatmayı öner (`claude plugin disable <ad>`); kendin silme | aynı |
 | Claude in Chrome | tarayıcı işleri (ChatGPT, Shopify, Trendyol) | Chrome araçları oturumda görünüyor mu | Chrome Web Mağazası'ndan "Claude" eklentisi; danışman tek tık "Ekle"ye basar | aynı |
 
 Homebrew yoksa önce: `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"` (yönetici parolası ister → danışman yazar).
