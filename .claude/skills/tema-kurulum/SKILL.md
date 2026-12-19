@@ -29,7 +29,8 @@ Hedef: ziyaretçiyi alıcıya çeviren ürün sayfası. Tasarım yönü `zevk/si
 7. Ürün sayfası: bölüm sırası ve satın alma kutusu `zevk/site/KURAL.md`'deki gibidir; nişin imza bölümünü aç (mutfak tezgâh hotspot, pet ırk → beden, guzellik gün gün önce/sonra, spor kas haritası, bebek yaş çizelgesi, arac "Aracım uyumlu mu?", gadget patlatılmış görünüm). Görseller: `musteri/<marka>/gorsel/` (foto-1 galeri başı). Banner başlıkları ve renkler DURUM.md'den.
 8. Font kontrolü: başlıkta "Işık Ğ ş İ" yazan bir metni önizlemede aç; Türkçe harf bozuksa "font Türkçe harfte bozuk" yaz ve gövde fontunu başlıkta da kullan.
 9. İletişim bilgisi: yalnız temanın iletişim alanına ve `politikalar/<pazar>/` şablonlarının yer tutucularına.
-10. Kontrol: mobil (390px) ve masaüstü (1440px) ekran görüntüsü al; ödeme logoları doğru altyapıyı gösteriyor, kapıda ödeme ayara uygun. Danışmana önizleme adresini ver. Yayına alma danışmanın kararıdır.
+10. Menü ve fiyat (kendin yap, danışmana bırakma): Gezinme'de ana menü = Ürün adı · Nasıl kullanılır · Sıkça sorulanlar · Sipariş takibi · İletişim; footer = Yardım + Kurumsal iki ayrı menü ("Katalog", "Ana sayfa", "Arama" yok). Para birimi biçimi `{{amount_no_decimals_with_comma_separator}} TL`. Ayrıntı ve nedenleri: `bilgi/30-web/magaza-hatalari-nefuly-2026-12-20.md`.
+11. Kontrol: mobil (390px) ve masaüstü (1440px) ekran görüntüsü al; ödeme logoları doğru altyapıyı gösteriyor, kapıda ödeme ayara uygun; `bilgi/30-web/magaza-hatalari-nefuly-2026-12-20.md` sonundaki 4 maddelik kontrol geçti (menü, tek fiyat biçimi, ilk ekranda fotoğraf + kesik çizgi/taşma yok, galeri panosu). Danışmana önizleme adresini ver. Yayına alma danışmanın kararıdır.
 
 ## Ölçülmüş tuzaklar (2026-12-15, Tavo testi)
 - Yükleme yolu: Shopify CLI `shopify theme push --unpublished --theme "<ad>" --path theme --store <mağaza>.myshopify.com`. İlk seferde danışman tarayıcıda girişi onaylar; CLI hatalı dosyayı adıyla söyler. Zip yüklemesi yalnız "Liquid can't be parsed" der, dosya adı vermez; `theme check` bu hataları YAKALAMAZ.
@@ -46,5 +47,5 @@ Hedef: ziyaretçiyi alıcıya çeviren ürün sayfası. Tasarım yönü `zevk/si
 - Logo: logoyu temanın `assets/` klasörüne push et, ürün medyasında "URL'den ekle" ile Files'a al (ürüne eklemeden İptal), sonra `settings_data.json` → `current.logo = shopify://shop_images/<dosya>`. Başlıkta mağaza adı yazıyorsa logo eksik demektir.
 - Karşılaştırma tablosundaki marka adı varsayılan olarak mağaza adıdır: `mt-compare` bölümünde `brand_name`'i marka yap.
 - "Bunlar da ilginizi çekebilir" mağazadaki başka ürünleri gösterir; tek ürünlü mağazada `product-recommendations` bölümünü kapat.
-- Menü adları (Home/Catalog/Contact) mağazanın Gezinme ayarıdır; Türkçe değilse danışmana söyle.
+- Menü ve footer'ı 10. adımdaki gibi kendin kur; varsayılan Home/Catalog/Contact menüsü bırakılmaz.
 - Bitirmeden önce önizlemeyi `prototip` şablonuyla yan yana kaydırarak karşılaştır: başlık/logo, fiyat + indirim, paket, sepet, teslimat, güven kartı, galeri küçük resimleri, alt bölümler.

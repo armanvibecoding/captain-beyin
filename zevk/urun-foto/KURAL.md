@@ -49,3 +49,5 @@ Ortak yasaklar: marka logolu kıyafet/araç/cihaz, plaka, okunur yazı, doktor �
 6. Set: 5 kare yan yana panoda tek çekim gibi durur (aynı mekân, zemin, ışık, renk); biri ayrı düşüyorsa yeniden.
 
 Bir kare 3 denemede geçmezse en iyi deneme kalır, panoda "zayıf: <neden>" diye işaretlenir; danışmana söylenir.
+
+- Kurucu (2026-12-20, Nefuly): galeri 'kötü' bulundu. İlk kare beyaz zeminli düz ürün olamaz; kullanım/sonuç karesi gelir. Yayından önce 5 kare yan yana panoya bakılır; bozuk el, ekran simgesi ya da yazı olan kare yeniden üretilir.
