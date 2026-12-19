@@ -19,7 +19,7 @@ Link geldiyse fotoğraf, pazar ya da ödeme sorma; linkten çıkar.
 | 3 | Plan | `plan.md`: web sitesi planı (sayfalar, ana mesaj, fiyat önerisi), 5 fotoğraf planı (her kare tek satır), reklam planı (3 video konusu: açılış karesi + ilk söz + dönüş) | Danışmana 5 satırlık özet gitti. Pazar linkten belli değilse burada tek soru: "TR mi, ABD mi?" (öneri başta). |
 | 4 | Marka adı | `marka-adi` skill'i: 5 ad, .com'u boş | Danışmana 5 adı gösterip "Hangisi olsun?" diye sor; seçmeden 5'e geçme. |
 | 5 | Ürün fotoğrafları + logo (alt ajan) | `urun-gorselleri` skill'i | 5 foto + 4 banner + logo + favicon ölçüldü. Bu sırada danışmandan iletişim iste: ad soyad, telefon, e-posta, açık adres (il + ilçe). |
-| 6 | Web sitesi | `tema-kurulum` skill'i (yayınlanmamış kopya) | Önizleme adresi danışmanda; mobil + masaüstü ekran görüntüsü kontrol edildi, kırık bağlantı yok. |
+| 6 | Web sitesi | önce `magaza-metni` (metin-taslak.md), sonra `tema-kurulum` skill'i (yayınlanmamış kopya) | Önizleme adresi danışmanda; mobil + masaüstü ekran görüntüsü kontrol edildi, kırık bağlantı yok. |
 | 7 | AI reklam videoları | `reklam-videosu` skill'i (8 kapı); 3'teki reklam planı; `zevk/video/KURAL.md` bağlayıcı. Önce 3 konunun metnini (açılış karesi, sözler, dönüş, kapanış) ve 1 tipografi örneğini danışmana onaylat, sonra üret. | 3 video, her biri farklı konu/kişi/mekân; karakter konuşuyor; Gemini kontrolü eklendi. |
 | 8 | Son kontrol | mobil + masaüstü, sepete ekleme, ödeme sayfası açılıyor + magaza-denetim.py çıkış 0 | Danışman "Yayınla"ya kendisi basar. |
 
