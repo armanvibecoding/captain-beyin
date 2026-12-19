@@ -48,3 +48,40 @@ Kurucu yöntemini "şeytanca" diye anlatır; kastı **uyanıklık**. Captain dan
 ## Kurucuya açık sorular
 1. 2,5 kat kuralı toplu getirmede eklenmiş maliyete mi uygulanır (25 $ → 45 $ → en az 112,5 $), yoksa ürün fiyatına mı?
 2. Yurt dışında ürün tutunca dropshipping'le mi devam, yoksa orada da toplu stoka (ABD deposu) mı geçilir?
+
+## Site, alan adı, Shopify paneli (kurucu, 2026-12-19 devam)
+- Shopify panelinde danışmanın elle yaptığı yalnız iki şey: **domain bağlamak** ve **ödeme ayarları**. Ürün ekleme, tema, sayfa vb. her şeyi Captain yapar. Danışmanın günlük panel işi: **analizler** ve **Live View**'den sipariş izlemek.
+- Mağaza Shopify MCP ile Captain'a bağlanır (kurulumda MCP kurulur).
+- Sıra: Captain 5 marka adı önerir → danışman seçer → alan adı **GoDaddy'den 1 yıllık** (sepet çok yıllığa çekebiliyor; ödemeden önce süreyi 1 yıla düşür) → ürün görselleri → site (merkezin teması) → domain bağlama → A'dan Z'ye kontrol → son kontrolü Captain yapar.
+- **Ürün sayfası sitenin en etkileyici yeri.** Önce **mobil**: müşterinin ~%95'i telefondan.
+- **PayTR için:** danışmanın adı, soyadı, açık adresi ve telefonu sitenin iletişim bilgilerine yazılırsa (özellikle TR) PayTR başvurusu doğrudan geçer. Captain siteyi kurarken bunu ister ve yazar. Captain eki: şirket bilgisi ile sitedeki bilgi birebir aynı olmalı (ideasoft.com.tr).
+
+## Video
+- Danışmana önce **neden video** anlatılır: kanca, **hook rate** (ilk 3 sn izleyen / gösterim), **hold rate** (15 sn ya da sonuna kadar izleyen / gösterim).
+- Video kalitesini geliştirme yolu: **reklam izlemek** (Meta Reklam Kütüphanesi, TikTok). Ürün avında arz aradığımız gibi video avında iyi videoyu ararız: e-ticaret videosu, **1 milyon+** (en az **100 bin+**) izlenme, iyi yorumlar. Sonra sor: neyi iyi — kancası mı, hold rate'i mi, kurgusu mu?
+- AI videoda ses çoğu zaman gerekmez; gerekirse ElevenLabs. Görüntü Flow, kurgu, Gemini ile ses kontrolü.
+- Danışmandan karmaşık prompt beklenmez: bilgi beyindedir, danışman tek cümle söyler.
+- En az 5 tarz bilinmeli: UGC, animasyon + 3 tarz daha.
+
+## Organik
+- Hesap adı: marka adı ya da marka adı + .tr / .eu / .us / .de.
+- Yeni hesap: **1. gün hiçbir şey yapma**; 2. ve 3. gün nişindeki (ör. pet) e-ticaret videolarını bol bol izle.
+- Sonra: ilk 3 gün **günde 1**, sonra **günde 2** video; ayda **en az 30**. İyi videolarla patlama genelde **50–60 videodan sonra**.
+- Organik videoların hepsi reklamda da kullanılır. Yorum/DM ve paylaşım için otomasyon kullanılır.
+
+## Meta reklam
+- Pixel: normal piksel oluştur, kendine yetki ver, Shopify'a bağla; yeterli. **UTM her reklamda.**
+- **ABO** ile aç, **her kreatife bütçe yedir**; ABO/CBO farkı abartılmaz.
+- Meta mantığı: reklam seti başına **son 7 günde en az 50 sipariş** (öğrenme aşaması; Captain eki: Meta'nın "50 optimizasyon olayı / 7 gün" eşiği, jonloomer.com). Bundan sonra ölçekleme / marka büyütme.
+- **Ölçekleme:** her hafta yeni kreatif + bütçeyi **%15–20** artışlarla; yürüyen ve yeni açılan reklamlarla toplamda %30–40'a kadar.
+- Meta'da hiçbir şey kesin değil: bütçe artınca satış artar beklentisi yanlış.
+
+## Sipariş sonrası
+- Yurt dışı: **CJ Dropshipping** ya da Çinli tedarikçi bağlantıyı kurar, siparişi gönderir. CJ'de ödeme **her siparişte** (bakiye/otomatik ödeme); çok çalışılan tedarikçide **7 ya da 30 günde bir** olabilir.
+- Müşteri sorunu ve **chargeback her zaman olacak**. İletişim çok iyi olmalı. E-ticarette önemli olan **her sorunu çözebilmek**.
+
+## Danışmana kapanış mesajı
+Eğitimden eğitime koşma; öğrendiğini geliştir, **asla aynı yerde kalma**. Ürüne duygusal bağ kurma.
+
+## Ders çekim notu (yalnız merkez)
+Derslerde terminal çalışması gerçekçi canlandırılır, gerçekten çalıştırılmaz (abonelik limiti). Vergi/ceza bilgileri derste korkutmadan, "uzmanına bırakıyoruz" diliyle verilir.
