@@ -20,7 +20,7 @@ Link geldiyse fotoğraf, pazar ya da ödeme sorma; linkten çıkar.
 | 4 | Marka adı | `marka-adi` skill'i: 5 ad, .com'u boş | Danışmana 5 adı gösterip "Hangisi olsun?" diye sor; seçmeden 5'e geçme. |
 | 5 | Ürün fotoğrafları + logo (alt ajan) | `urun-gorselleri` skill'i | 5 foto + 4 banner + logo + favicon ölçüldü. Bu sırada danışmandan iletişim iste: ad soyad, telefon, e-posta, açık adres (il + ilçe). |
 | 6 | Web sitesi | `tema-kurulum` skill'i (yayınlanmamış kopya) | Önizleme adresi danışmanda; mobil + masaüstü ekran görüntüsü kontrol edildi, kırık bağlantı yok. |
-| 7 | AI reklam videoları | 3'teki reklam planı; `zevk/video/KURAL.md` bağlayıcı. Önce 3 konunun metnini (açılış karesi, sözler, dönüş, kapanış) ve 1 tipografi örneğini danışmana onaylat, sonra üret. | 3 video, her biri farklı konu/kişi/mekân; karakter konuşuyor; Gemini kontrolü eklendi. |
+| 7 | AI reklam videoları | `reklam-videosu` skill'i (8 kapı); 3'teki reklam planı; `zevk/video/KURAL.md` bağlayıcı. Önce 3 konunun metnini (açılış karesi, sözler, dönüş, kapanış) ve 1 tipografi örneğini danışmana onaylat, sonra üret. | 3 video, her biri farklı konu/kişi/mekân; karakter konuşuyor; Gemini kontrolü eklendi. |
 | 8 | Son kontrol | mobil + masaüstü, sepete ekleme, ödeme sayfası açılıyor | Danışman "Yayınla"ya kendisi basar. |
 
 Sıra kuralları:
