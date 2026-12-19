@@ -1,12 +1,13 @@
 #!/bin/bash
-# ChatGPT'den art arda görsel indirirken Chrome'un "birden fazla dosya indirme" engelini kaldırır.
-# Yalnız ChatGPT alan adlarına izin verir. Bir kez çalıştırılır; Chrome yeniden açılınca geçerli olur.
+# ChatGPT, Google Flow ve Gemini'den art arda dosya indirirken Chrome'un "birden fazla dosya indirme" engelini kaldırır.
+# Yalnız bu üç aracın alan adlarına izin verir. Bir kez çalıştırılır; Chrome yeniden açılınca geçerli olur.
 # Kullanım: bash araclar/indirme-izni.sh        → izni yazar
 #           bash araclar/indirme-izni.sh --kontrol → yazılı mı bakar
 set -e
-ALANLAR=('https://chatgpt.com' '[*.]chatgpt.com' '[*.]openai.com' '[*.]oaiusercontent.com')
+ALANLAR=('https://chatgpt.com' '[*.]chatgpt.com' '[*.]openai.com' '[*.]oaiusercontent.com' 'https://labs.google' '[*.]labs.google' 'https://gemini.google.com')
 if [[ "$1" == "--kontrol" ]]; then
-  defaults read com.google.Chrome AutomaticDownloadsAllowedForUrls 2>/dev/null | grep -q chatgpt && echo "izin: var" || echo "izin: yok"
+  L=$(defaults read com.google.Chrome AutomaticDownloadsAllowedForUrls 2>/dev/null)
+  for a in chatgpt.com labs.google gemini.google.com; do echo "$L" | grep -q "$a" && echo "$a: izin var" || echo "$a: izin yok"; done
   exit 0
 fi
 defaults write com.google.Chrome AutomaticDownloadsAllowedForUrls -array "${ALANLAR[@]}"
