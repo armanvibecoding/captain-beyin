@@ -34,3 +34,17 @@ Kural: her bölüm metni önce alıcının yaşadığı anı anlatır, sonra ür
 3. 390 px ekran görüntüsünde: ilk ekranda fotoğraf görünüyor, taşan öğe yok, kesik çizgili çerçeve yok, yalnız kalan ızgara öğesi yok.
 4. Galeri panosu bakıldı, bozuk kare yok.
 5. Metinler yukarıdaki 'Yazılar' kuralına uyuyor: her fayda 2-3 cümle, açıklama 120-200 kelime, empatiyle açılıyor.
+6. Tam sayfa kaydırma görüntüsü (390 px, her ekran) bakıldı: boş blok, arka plansız sticky, tekrar eden fotoğraf, taşan kayan şerit yok; fiyatın yanında kazanç, pakette tasarruf, teslim tarihi var.
+
+## 2. tur (danışman düzeltti → kurucu: "kötü değil ama iyi de değil")
+Düzelenler: ilk ekranda fotoğraf, empatili hero ve fayda metinleri, tek fiyat biçimi, 4'lü güven ızgarası, kapalı açıklama akordiyonu, "Diğerleri" sütunlu karşılaştırma.
+
+| Kalan hata | Kural |
+|---|---|
+| Ürün sayfasında ~400 px boş gri blok (görseli seçilmemiş görsel bölümü). | Görseli boş kalan bölüm silinir ya da gizlenir. |
+| Yapışkan "Sepete ekle" çubuğu arka plansız, alttaki metinle üst üste biniyor. | Yapışkan çubuğun düz arka planı ve üst gölgesi olur; kaydırarak test edilir. |
+| Kayan duyuru şeridinde duraklat düğmesi yazının üstüne biniyor, yazı kesik. | Tek mesaj varsa kayan şerit yerine sabit tek satır. |
+| "Nasıl kullanılır" 3 dev kart; hero fotoğrafı 2. adımda tekrar ediyor. | Aynı fotoğraf sayfada iki kez kullanılmaz; adımlar mobilde küçük görsel + metin satırı ya da yatay kaydırma. |
+| Karşılaştırmada vurgulu sütun tablonun altına taşıyor, rakip etiketi tablonun dışında asılı. | Rakip sütun başlığı tablonun içinde; vurgulu sütun tablo yüksekliğini aşmaz. |
+| Üstü çizili fiyat/kazanç yok, 2'li sette tasarruf yazmıyor. | Ürüne karşılaştırma fiyatı yazılır ("₺X kazancın var"); pakette tasarruf rozeti olur. |
+| Teslim tarihi yok; tek ürünlü mağazada arama ve hesap ikonları duruyor. | Satın alma kutusunda teslim tarihi bloğu açılır; header'da yalnız menü, logo, sepet. |
