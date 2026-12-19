@@ -18,8 +18,19 @@ Kurucu: "Alt menü ve normal menüde sorun var, anasayfa ve ürün sayfası köt
 | Ürün sayfası: SSS hem açıklamanın içinde hem akordiyonda. Açıklama varsayılan açık ve çok uzun. | SSS tek yerde, sayfa altındaki SSS bölümünde. Açıklama akordiyonu kapalı başlar; satın alma kutusundan sonra en fazla 3 akordiyon. |
 | Galeri ilk görsel beyaz zeminli düz ürün fotoğrafı, küçük ve boş. Yaşam fotoğrafları AI plastikliğinde, kare dışı oranlar. | Galeri 1. kare: ürün **kullanılırken** ya da sonucu gösteren gerçekçi kare (`zevk/urun-foto/KURAL.md`). Beyaz zeminli kare 2. ya da 3. sırada. 5 kare aynı mekân/ışık. Fotoğrafı yayımlamadan önce 5'ini yan yana pano yapıp bak: el/parmak, yazı, ekran simgesi bozuk olan kare atılır ve yeniden üretilir. |
 
+## Yazılar (kurucu: "aşırı basit, çok kısa, empati yok")
+Nefuly metinleri kısa slogan ve özellik listesiydi ("Tek elle, birkaç saniyede", "3 kademe emiş"). Alıcı kendini görmedi.
+Kural: her bölüm metni önce alıcının yaşadığı anı anlatır, sonra ürünün onu nasıl çözdüğünü, en son özelliği.
+- Hero: tek başlık + 1-2 cümlelik alt metin, alıcının gerçek anı ("Gece 3'te bebeğin burnu tıkalı, uyuyamıyor, sen de uyuyamıyorsun.").
+- Her fayda: başlık (sonuç) + 2-3 cümle (o anın hissi → ürünün yaptığı → neden önemli). Tek kelimelik ya da 3-4 kelimelik madde yetmez.
+- Ürün açıklaması: 3 paragraf (sorun anı · çözüm · kullanım/güven) + madde listesi. Toplam 120-200 kelime.
+- "Neden biz": alıcının eski yöntemle yaşadığı zahmet + bizimle farkı, satır başına bir cümle.
+- SSS: alıcının gerçek kaygısı (bebeğe zarar verir mi, ses yapar mı, temizliği zor mu) sıcak ve net cevapla.
+- Dil: "sen" diye, sakin, anlayışlı; abartı ve ünlem yok. Yazdıktan sonra kendine sor: alıcı "bu benim" der mi?
+
 ## Kurulum bitmeden zorunlu kontrol (tema-kurulum 10. adımına eklendi)
 1. Header ve footer linklerini listele: hiçbiri "Katalog"/"Ana sayfa"/"Arama" değil, aynı adrese giden iki ad yok.
 2. Sayfadaki her fiyat aynı biçimde (1.449 TL).
 3. 390 px ekran görüntüsünde: ilk ekranda fotoğraf görünüyor, taşan öğe yok, kesik çizgili çerçeve yok, yalnız kalan ızgara öğesi yok.
 4. Galeri panosu bakıldı, bozuk kare yok.
+5. Metinler yukarıdaki 'Yazılar' kuralına uyuyor: her fayda 2-3 cümle, açıklama 120-200 kelime, empatiyle açılıyor.
