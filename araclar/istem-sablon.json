@@ -1,0 +1,17 @@
+{
+  "sabit": {
+    "image_type": "Ultra-photorealistic lifestyle photograph, natural consumer camera aesthetic",
+    "brand_palette": ["#______", "#______"],
+    "model": {"identity": "same woman as image 1: identical face, features, hair", "skin": "visible pores, natural skin texture, subtle tonal variation", "makeup": ""},
+    "environment": {"location": "", "walls": "", "details": [], "background": "natural detail, no portrait blur"},
+    "lighting": {"source": "", "direction": "", "color_temperature": "", "shadows": ""},
+    "camera": {"device": "", "lens": "28-35mm", "aperture": "f/2.8-4", "flash": "", "height_distance": "", "processing": "restrained sharpening, minimal HDR, small natural imperfections"},
+    "avoid": ["CGI sheen", "stock-photo posing", "text or logos", "extra fingers"]
+  },
+  "degisken": {
+    "product": {"name": "", "references": ["image 2: product front"], "keep": ["exact color", "pattern", "hardware"], "details": ""},
+    "pose": {"body": "", "hands": "", "gaze": "", "expression": ""},
+    "framing": {"crop": "", "subject_position": "", "empty_space_for_text": ""},
+    "aspect_ratio": "2:3"
+  }
+}

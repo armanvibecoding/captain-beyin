@@ -18,7 +18,7 @@ Bağlayıcı kurallar: `zevk/urun-foto/KURAL.md`, `zevk/banner/KURAL.md`, `zevk/
 Chrome'da yeni sekmede `chatgpt.com`. Oturum kapalıysa danışmana: "ChatGPT'ye giriş yap, sonra 'tamam' yaz." Görsel seti için tek sohbet kullan (ürün tutarlılığı); referans fotoğrafı ilk mesajda yükle.
 
 ## 2. Ürün fotoğrafları (5 kare, sırası ve adları `zevk/urun-foto/KURAL.md`'de)
-Her kare için ayrı mesaj, İngilizce prompt, bu kalıp:
+Önce `bilgi/40-foto/detayli-istem.md` oku. Mağaza için bir kez `sabit.json` doldur (şablon `araclar/istem-sablon.json`), her kare için küçük `degisken.json` yaz, `python3 araclar/istem.py sabit.json degisken.json` çıktısını yapıştır. Modelli/iç giyim karesi Gemini'de. Hızlı tek kare gerekiyorsa eski kalıp:
 ```
 Photorealistic product photo of the exact product in the reference image: <malzeme, renk, şekil, boyut>. Keep its shape, color, parts and pattern identical.
 Scene: <karenin sahnesi>. Light: <nişin ışığı>. Surface: <nişin zemini>. Props: <en fazla N, nişin listesinden>.
