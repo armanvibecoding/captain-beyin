@@ -7,6 +7,7 @@
 - Ölçüm 3: whisper kelime zamanlarını kareyle eşle: konuştuğu görülüp sesin gelmediği/kesildiği/üst üste bindiği an var mı?
 - Kapıyı önce bilinen kötü dosyayla kır: eski hatalı video KALDI vermeli, düzeltilmiş sürüm GEÇTİ. Kırma testi tutmayan kapı geçerli değildir.
 - Kesik hece/ses sonu için klibin ses enerjisini ölç (kelimenin bittiği an) ve kesimi o ana taşı; bir sonraki kelimenin başladığı yere girmemeye dikkat.
-- Konuşmalı videoda müzik 0. saniyeden başlar, konuşmada ~-20 dB ducking (müzik kısılır, ses değil); her videoda >=5 efekt sesi (görünür her eyleme).
+- Konuşmanın altında müzik YOK (2026-12-18 kurucu, eski 'ducking' kuralını ezer); müzik son sözden sonra girer. Her videoda >=5 efekt sesi (görünür her eyleme).
+- Kesim noktası sözden ≥120 ms sonra; son 300 ms sessiz; ölçen betik: `araclar/video-kontrol/teslim_kontrol.py`.
 
 Kaynak: ~/Documents/dermana-kreatif-alper/seri30/SPEC-30.md ; ~/Documents/dermana-kreatif-alper/seri30/QC-30.md

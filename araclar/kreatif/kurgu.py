@@ -9,7 +9,7 @@ KLIP = KOK.parent / "klip"
 YM = KOK.parent.parent  # yalama-mati
 MUZIK = pathlib.Path.home() / "Downloads/mixkit-know-better-220.mp3"
 INK, AC, CREAM, GREEN = "#1F4D45", "#E8774A", "#F6EFE6", "#2fbf71"
-SON = 4.0  # kapanış kartı süresi
+SON = 2.5  # kapanış kartı süresi (≤ %20)
 
 # Kelime zamanları (whisper) varsa: kurgu/kelimeler.json {klip: [[kelime, bas, bit], ...]}
 KEL = json.loads((KOK / "kelimeler.json").read_text()) if (KOK / "kelimeler.json").exists() else {}
@@ -114,7 +114,8 @@ def proje(ad, cfg, seg):
     for i in range(len(gj) - 1):
         gj[i]['e'] = min(gj[i]['e'], gj[i + 1]['s'] - 0.06)
     cap_html = "".join(f'<div class="g" id="g{i}">' + "".join(f'<span class="w{" k" if w["k"] else ""}"><b></b>{w["t"]}</span>' for w in g["w"]) + "</div>" for i, g in enumerate(gj))
-    son = dict(tr=("Tavo Yalama Matı", "Bugün %40 indirim", "₺329", "₺549", "Hemen al"), us=("Tavo Lick Mat", "40% off today", "$24", "$40", "Shop now"))[dil]
+    # 2026-12-20 kurucu: videoda fiyat/indirim YAZILMAZ (teslim_kontrol.py FIYAT kapısı). Kapanış = ürün + ad + CTA.
+    son = dict(tr=("Tavo Yalama Matı", "Hemen al"), us=("Tavo Lick Mat", "Shop now"))[dil]
     html = f"""<!doctype html>
 <html lang="{'tr' if dil=='tr' else 'en'}"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
@@ -132,9 +133,6 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#000}}
 #son .urun{{position:absolute;left:150px;top:340px;width:740px;height:740px;object-fit:contain;mix-blend-mode:multiply}}
 #son .logo{{position:absolute;left:360px;top:150px;width:300px;height:150px;object-fit:contain;mix-blend-mode:multiply}}
 #son h1{{position:absolute;left:70px;right:150px;top:1150px;font:900 76px/1.05 Montserrat;letter-spacing:-.02em}}
-#son .ind{{position:absolute;left:70px;right:150px;top:1265px;font:800 54px Montserrat;color:{AC}}}
-#son .fiyat{{position:absolute;left:70px;right:150px;top:1345px;font:900 96px Montserrat}}
-#son .fiyat s{{font:700 54px Montserrat;opacity:.45;margin-left:24px}}
 #son .cta{{position:absolute;left:150px;width:700px;top:1500px;height:150px;border-radius:80px;background:{AC};color:#fff;font:900 66px/150px Montserrat;box-shadow:0 20px 50px rgba(232,119,74,.45)}}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOP:.3f}" data-width="1080" data-height="1920">
@@ -143,7 +141,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#000}}
 <div id="caps" class="clip" data-start="0" data-duration="{t:.3f}" data-track-index="6" data-track-kind="captions" style="position:absolute;inset:0;z-index:25">{cap_html}</div>
 <div id="son" class="clip" data-start="{t:.3f}" data-duration="{SON}" data-track-index="7">
 <img class="logo" src="assets/logo.png" alt=""><img class="urun" src="assets/urun.png" alt="">
-<h1>{son[0]}</h1><div class="ind">{son[1]}</div><div class="fiyat">{son[2]}<s>{son[3]}</s></div><div class="cta" id="cta">{son[4]} →</div></div>
+<h1>{son[0]}</h1><div class="cta" id="cta">{son[1]} →</div></div>
 {'<audio id="muzik" class="clip" src="assets/muzik.mp3" data-start="0" data-duration="%.3f" data-track-index="9" data-volume="0.22" data-fade-in="0.3" data-fade-out="1.2"></audio>' % TOP if MUZIK.exists() else ''}
 </div>
 <script>
@@ -159,8 +157,6 @@ G.forEach((g,i)=>{{const el=document.getElementById('g'+i);tl.set(el,{{opacity:1
 tl.fromTo('#son',{{opacity:0}},{{opacity:1,duration:.25}},{t:.3f});
 tl.fromTo('#son .urun',{{scale:.7,rotation:-12,opacity:0}},{{scale:1,rotation:0,opacity:1,duration:.6,ease:'back.out(1.6)'}},{t+0.1:.3f});
 tl.fromTo('#son h1',{{y:40,opacity:0}},{{y:0,opacity:1,duration:.35,ease:'power3.out'}},{t+0.35:.3f});
-tl.fromTo('#son .ind',{{y:30,opacity:0}},{{y:0,opacity:1,duration:.3}},{t+0.55:.3f});
-tl.fromTo('#son .fiyat',{{scale:1.4,opacity:0}},{{scale:1,opacity:1,duration:.35,ease:'back.out(2)'}},{t+0.75:.3f});
 tl.fromTo('#cta',{{y:60,opacity:0}},{{y:0,opacity:1,duration:.35,ease:'back.out(2)'}},{t+1.0:.3f});
 tl.fromTo('#cta',{{scale:1}},{{scale:1.06,duration:.35,yoyo:true,repeat:5,ease:'sine.inOut'}},{t+1.4:.3f});
 window.__timelines["main"]=tl;

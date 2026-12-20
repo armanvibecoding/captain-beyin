@@ -18,8 +18,25 @@ Bağlayıcı kurallar: `zevk/video/KURAL.md`. Kancalar: `bilgi/10-kancalar/` (ö
 | 4 | Ses örneği | Konuşan her karakter için 2 ses örneği (aynı cümle). TTS gibi duyulan ses elenir. | Danışman sesi seçti. |
 | 5 | Yazı örneği | Kanca yazısı için 3 stil, ilk karenin üstünde tek kare. Siyah kutu + sarı kelime şablonu önerilmez. Altyazı stili A. | Danışman stili seçti (ya da "sen seç" dedi). |
 | 6 | Klip | Google Flow, tek kare = tek klip; ürün kartındaki fotoğraf her klipte başlangıç/referans. Kredi tavanını `DURUM.md`'ye yaz, bakiyeyi önce/sonra ölç. Yüz tutarsızsa el/omuz arkası kadraj. | Her klip 4 kare/sn panoda: ürün aynı, yazı/logo yok, el bozuk değil, sıçrama yok. |
-| 7 | Kurgu | `araclar/kreatif/kurgu.py` (HyperFrames): konuşma zamanı whisper ile; konuşmanın altında müzik yok; ortam/efekt sesi var; kapanış ≤ %20, fiyat görünür. | Ses -15 LUFS, tepe ≤ -1 dBFS; 0,6 sn'den uzun sessizlik yok. |
-| 8 | Kontrol | Gemini (Neon) videoyu dinler: döküm, doğallık, AI belli mi, nerede sıkılır. Bulgu ölçümle çapraz doğrulanır, düzeltilir, tekrar dinletilir. | Danışmana video + tek kare panel gider. |
+| 7 | Kurgu | HyperFrames (örnek kalıp `araclar/kreatif/kurgu.py`, başka ürüne ait; tablolarını kopyalama): konuşma zamanı whisper ile; kesim kelime bitişinden ≥120 ms sonra; konuşmanın altında müzik yok, müzik son sözden sonra; ortam/efekt sesi var; kapanış ≤ %20, fiyat YOK. | Aşağıdaki YAPMA listesi. |
+| 8 | Kontrol | Önce `python3 araclar/video-kontrol/teslim_kontrol.py <video>` (çıkış 0 olmalı), sonra Gemini (Neon): döküm, doğallık, AI belli mi, nerede sıkılır. Bulgu ölçümle çapraz doğrulanır, düzeltilir, ikisi de tekrar koşulur. | Betik GEÇTİ + Gemini temiz → danışmana video + tek kare panel gider. KALDI varsa gönderilmez. |
+
+## YAPMA (2026-12-20 kurucu reddi, 3 terlik videosu; örnek `zevk/video/kotu/ornek-2026-12-20/`)
+Her madde ölçülür; [ETİKET] = `teslim_kontrol.py` kapısı, (göz) = 4 kare/sn panoda elle.
+1. Fiyat yazma, söyleme: ekranda/altyazıda/kapanışta para birimi + rakam (TL, lira, dolar, euro) ve "% indirim" yok. [FIYAT]
+2. Sözü kesme: her klip kesiminden önceki 120 ms sessiz olur (< -30 dBFS). Flow klibini kısaltırken kesim = whisper kelime bitişi + ≥120 ms. [KESIM]
+3. Videoyu sözün ya da gülüşün ortasında bitirme: son 300 ms < -30 dBFS; son sözden sonra ≥1 sn kapanış (müzik/efekt). [SON]
+4. 0,6 sn'den uzun sessizlik bırakma: eylem anı (terliği giyme, düğmeye basma) efekt ya da ortam sesiyle dolar. [SESSIZ]
+5. Kesimde ses deliği bırakma: altta kesintisiz oda tonu; kesim iki yanında ortam sesi farkı < 12 dB, dijital sessizlik yok. [DELIK/ORTAM]
+6. Söylenmeyen yazı koyma: kanca başlığı hariç ekrandaki her satır o an söylenir; CTA da karakterin ağzından. Yazı repliği kısaltmaz/uzatmaz ("Anne… terlik!" yazıp yalnız "Anne!" dedirtme). [SOZ]
+7. Güvenli alan dışına yazı koyma: tüm yazı y 270–1250, x 65–920 (1080×1920); kanca dahil. [ALAN]
+8. Ses seviyesi: -15 ±1,5 LUFS, tepe ≤ -1 dBTP. [SEVIYE]
+9. Çarpıcı anı gömme: ürünün en güçlü görüntüsü (parlama, ısınma, sonuç) 0–1,5 sn içinde; ilk kare ayakta duran/oturan insanlar + yerde duran ürün = KALDI. (göz, 0–3 sn panosu)
+10. Ürün yakın planı olmadan teslim etme: her videoda ürün ≥1,5 sn yakın plan (kadrajın ≥%30'u); tek sabit geniş kadraj yok. (göz)
+11. Gerekçesiz sıçrama yapma: kesim öncesi/sonrası karede kişinin yeri, saçı, kıyafeti, ürünü kimin giydiği aynı; değişiyorsa geçiş görünür. (göz, kesim kareleri yan yana)
+12. Altyazı stili A dışına çıkma: beyaz serif + kırmızı kelime değil; Montserrat 900, kelime kelime, yeşil kutu. (göz)
+13. Seri içinde aynı kapanışı, aynı repliği ("Ohh…") ve aynı CTA kartını kullanma. (göz, 3 videonun son karesi yan yana)
+14. Müziksiz kapanış teslim etme; müzik (danışman onaylı) son sözden sonra girer, konuşmanın altında olmaz. [MUZIK uyarısı]
 
 ## Asla
 - Onaylanmamış konu/metin/ses için kredi harcama.
