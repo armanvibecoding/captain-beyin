@@ -1,0 +1,2 @@
+# İyi: Vellum v2 reklam videoları (2026-12-21, kurucu "güzel olmuş, kalsın")
+Book nook kitleri, 12–16 sn dikey. Kazandıranlar: ilk kare karanlık + soru/itiraz hook'u ("My bookshelf has a secret."), ışık anı ≤5 sn'de karanlıktan doğuyor, müzik kutusu vals yalnız konuşma yokken, konuşma altında oda tonu/ASMR, -14 LUFS ve 1 sn dalga ≤4,5 dB, sarı vurgulu hook yazısı. Kaynak: ~/Documents/abd-magaza/vellum/video/METINLER-v2.md, TESHIS-v2.md; çıktı cikti/v2.
