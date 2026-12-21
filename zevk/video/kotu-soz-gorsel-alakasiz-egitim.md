@@ -1,0 +1,2 @@
+# Kötü: söylenen kavramla görsel alakasız (2026-12-21, kurucu, eğitim Ders 1 A3)
+"Dropshipping" denirken ürün (lamba) fotoğrafı gösterildi → "ne alaka". Doğrusu: Shopify → Shopify logosu/paneli; dropshipping → tedarikçi → kargo → müşteri akışı. Her cümle için önce söz→görsel eşleme tablosu; görsel kavramı anlatmıyorsa kare kalır. Ayrıca büyük grafiğe ek olarak mikro detay (imleç, bildirim, rozet, sayaç) ve çeşitli geçişler istendi; tüm videolar için.
