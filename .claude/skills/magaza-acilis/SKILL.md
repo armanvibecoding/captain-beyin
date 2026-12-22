@@ -19,15 +19,16 @@ Danışman bunların birkaçını tek mesajda verdiyse o soruları atla, sırada
 
 ## Maliyet ve fiyat (3. adım)
 - Maliyeti linkten oku: danışmanın seçeneği + kargo, danışmanın para birimi. Okuyamıyorsan uydurma: "Ürün sana kaça geliyor?" diye sor.
-- Varsayılan satış fiyatı = maliyet × 2,5. Danışman sormadan bunu bil ve hesabı göster.
-- Rakip fiyatlarla karşılaştır; 2,5 kat pazarın belirgin üstünde ya da altında kalıyorsa söyle ve kendi önerini yaz.
+- Önerdiğin fiyat her zaman maliyet × 2,5'tir; ilk bunu söyle ve hesabı göster. Danışman sormadan bunu bil.
+- Rakip fiyatı ikinci cümlede bilgi olarak ver; kendi başına daha düşük fiyat önerme. 2,5 kat rakiplerin belirgin üstündeyse bunu söyle ve farkı neyin taşıyacağını yaz (kutu içeriği, set, sunum). Kararı danışman verir.
 - Tek mesaj, tek soru: "Maliyeti 1.000 TL görünüyor. 2,5 katı 2.500 TL. Benzerleri 2.200-2.900 TL. Maliyet doğru mu, 2.500 TL ile gidelim mi?" (rakamlar örnektir, kendi bulduğunu yaz)
 
 ## Shopify bağlantısı (4. adım)
 - Neden: ürünü, sayfaları ve temayı danışman yerine sen koyacaksın.
 - Önce danışmana aynen söyle: "Shopify panelini bağlayacağım. Açılan sayfada kendi mağazanı seçip onayla. Her mağaza için ayrı bağlantı yapılır."
-- Komutları SEN çalıştır, danışmana komut yapıştırtma: `claude mcp add --transport http shopify-<marka> https://setup.shopify.com/mcp`, ardından `claude mcp login shopify-<marka>`. Tarayıcıda giriş sayfası açılır; girişi ve onayı danışman yapar.
-- Yeni bağlantı açık oturumda görünmez. Onaydan sonra tek cümle de: "Claude'u kapat, `claude --continue --chrome` yazıp aç, 'devam' de." Açılınca kaldığın yerden yürü.
+- `claude mcp add --transport http shopify-<marka> https://setup.shopify.com/mcp` komutunu SEN çalıştır. `claude mcp login` Claude'un içinden çalışmaz (etkileşimli terminal ister), deneme.
+- Sonra danışmana tek mesajda şu adımları ver: Claude'u kapat, `claude --continue --chrome` ile aç · `/mcp` yaz · `shopify-<marka>` satırını seç, Authenticate'e bas · açılan sayfada mağazanı seçip onayla (sayfa yaklaşık 5 dakikada kapanır) · dön, "devam" yaz.
+- "connected" yazısı giriş yapıldığını göstermez; `Auth` satırına bak ya da mağaza adını oku. Okuyamıyorsan giriş tamamlanmamıştır.
 - Her mağaza için ayrı bağlantı kurulur. Bir bağlantıyı başka mağazaya çevirme; ikinci mağazada yeni ad ver.
 - Bağlanınca mağaza adını ve adresini oku, "Bu mağaza mı?" diye sor. Yanıt gelmeden yazma.
 - Bağlantı kurulamazsa Shopify CLI (`shopify store auth`), o da olmazsa Chrome.
