@@ -1,6 +1,6 @@
 ---
 name: marka-adi
-description: Ürünle ilgisi olmak zorunda olmayan, kısa, akılda kalan 5 marka adı üretir ve .com alan adının gerçekten boş olduğunu doğrular. Marka adı, isim, domain istendiğinde ya da mağaza açılışının 5. adımında kullan.
+description: Ürünle ilgisi olmak zorunda olmayan, kısa, akılda kalan 5 marka adı üretir ve .com alan adının gerçekten boş olduğunu doğrular. Marka adı, isim, domain istendiğinde ya da mağaza açılışının 2. adımında kullan.
 ---
 
 # Marka adı

@@ -1,6 +1,6 @@
 ---
 name: urun-arastirma
-description: Ürünü pazarlarda arar, fotoğrafları görsel olarak karşılaştırır (aynı ürün mü), fiyat ve rakip çıkarır. Danışman bir ürünü araştırmak, "satılıyor mu", "nerede var", "tedarikçi" sorduğunda ya da mağaza açılışının 4. adımında kullan.
+description: Ürünü pazarlarda arar, fotoğrafları görsel olarak karşılaştırır (aynı ürün mü), fiyat ve rakip çıkarır. Danışman bir ürünü araştırmak, "satılıyor mu", "nerede var", "tedarikçi" sorduğunda ya da mağaza açılışının 3. adımında kullan.
 ---
 
 # Ürün araştırması
@@ -16,6 +16,7 @@ Hedef: danışman 30 saniyede "bu ürün nerede, kaça, kim satıyor, biz nasıl
 Danışmana giden özet (en fazla 5 satır):
 - Nerede var: "Trendyol ✓ (3 satıcı, 249-399 TL) · AliExpress ✓ ($3-5) · Amazon US ✓ ($19-24)"
 - Tedarikçi: en iyi aday + birim fiyat
+- Fiyat: maliyet × 2,5 = önerilen satış fiyatı, rakiplere göre yeri
 - Fırsat: tek cümle (ör. "TR'de premium sunan yok")
 - Risk: tek cümle, varsa
 - Sonraki adım
