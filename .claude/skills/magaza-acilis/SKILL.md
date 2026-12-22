@@ -12,6 +12,9 @@ Kurulumu (`kurulum` skill'i) arka planda başlat, danışmana kurulumdan söz et
 "Ürünün linkini at (AliExpress, Trendyol, Amazon ya da rakip mağaza). Linkin yoksa 1-2 fotoğraf yeter."
 Link geldiyse fotoğraf, pazar ya da ödeme sorma; linkten çıkar.
 
+## Her şey tek mesajda geldiyse
+Danışman ilk mesajda ürünü, pazarı, fiyatı, iletişim bilgisini ve mağaza adresini yazdıysa ilk mesaj kalıbını atla. Yazılanı `musteri/<marka>/DURUM.md`'ye işle ve hiçbirini bir daha sorma; 3. ve 5. adımdaki soruları da geç. Eksik kalan varsa hepsini tek mesajda iste. "Aldım, başlıyorum" de, tek satır plan yaz ve 2. adımdan yürü. Yalnız marka adında (4), video metninde (7), şifre, ödeme ve yayında dur.
+
 | # | Adım | Çıktı | Durma ölçütü |
 |---|---|---|---|
 | 1 | Link / fotoğraf | `musteri/<gecici-ad>/girdi/` (link, ürün sayfası fotoğrafları) | 1 link ya da 1 fotoğraf geldi. |
@@ -20,6 +23,7 @@ Link geldiyse fotoğraf, pazar ya da ödeme sorma; linkten çıkar.
 | 4 | Marka adı | `marka-adi` skill'i: 5 ad, .com'u boş | Danışmana 5 adı gösterip "Hangisi olsun?" diye sor; seçmeden 5'e geçme. |
 | 5 | Ürün fotoğrafları + logo (alt ajan) | `urun-gorselleri` skill'i | 5 foto + 4 banner + logo + favicon ölçüldü. Bu sırada danışmandan iletişim iste: ad soyad, telefon, e-posta, açık adres (il + ilçe). |
 | 6 | Web sitesi | önce `magaza-metni` (metin-taslak.md), sonra `tema-kurulum` skill'i (yayınlanmamış kopya) | Önizleme adresi danışmanda; mobil + masaüstü ekran görüntüsü kontrol edildi, kırık bağlantı yok. |
+| 6b | Kargo | Ayarlar > Kargo ve teslimat: hedef ülke için ücretsiz ya da danışmanın söylediği ücret | Ödeme sayfasında kargo satırı danışmanın dediğiyle aynı görünüyor. |
 | 7 | AI reklam videoları | `reklam-videosu` skill'i (8 kapı); 3'teki reklam planı; `zevk/video/KURAL.md` bağlayıcı. Önce 3 konunun metnini (açılış karesi, sözler, dönüş, kapanış) ve 1 tipografi örneğini danışmana onaylat, sonra üret. | 3 video, her biri farklı konu/kişi/mekân; karakter konuşuyor; Gemini kontrolü eklendi. |
 | 8 | Son kontrol | mobil + masaüstü, sepete ekleme, ödeme sayfası açılıyor + magaza-denetim.py çıkış 0 | Danışman "Yayınla"ya kendisi basar. |
 
