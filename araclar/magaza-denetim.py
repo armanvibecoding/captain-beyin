@@ -2,7 +2,7 @@
 """Mekanik mağaza denetimi (yalnız standart kütüphane; Windows + macOS).
 
 Kullanım:
-  python3 araclar/magaza-denetim.py https://<magaza>.myshopify.com [--sifre <onizleme-sifresi>]
+  python3 araclar/magaza-denetim.py https://<magaza>.myshopify.com [--sifre <vitrin-sifresi>] [--tema <taslak-tema-no>]
   python3 araclar/magaza-denetim.py --dosya anasayfa.html [--urun-dosya urun.html]
 
 Çıkış kodu: 0 hepsi geçti · 1 en az bir KALDI · 2 denetlenemedi (şifreli mağaza, ağ hatası).
@@ -59,6 +59,7 @@ class Istemci:
         self.op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.cj))
         self.son = 0.0
         self.sifreli = False
+        self.tema = None  # yayınlanmamış tema numarası; verilirse her sayfa o temayla istenir
 
     def _bekle(self):
         gecen = time.time() - self.son
@@ -67,6 +68,8 @@ class Istemci:
         self.son = time.time()
 
     def al(self, url, veri=None):
+        if self.tema and veri is None and "preview_theme_id=" not in url:
+            url += ("&" if "?" in url else "?") + "preview_theme_id=" + self.tema
         for deneme in range(4):
             self._bekle()
             req = urllib.request.Request(url, data=veri, headers={
@@ -420,6 +423,7 @@ def main():
     ap = argparse.ArgumentParser(description="Mekanik mağaza denetimi")
     ap.add_argument("adres", nargs="?")
     ap.add_argument("--sifre")
+    ap.add_argument("--tema", help="yayınlanmamış temanın numarası; verilmezse yayındaki tema ölçülür")
     ap.add_argument("--dosya", help="anasayfa HTML dosyası (ağsız sınama)")
     ap.add_argument("--logo-dosya", help="logo dosyası (ağsız sınama)")
     ap.add_argument("--ek-dosya", action="append", default=[], help="iletişim gibi ek sayfa HTML dosyası")
@@ -438,9 +442,15 @@ def main():
             c = Istemci()
             if a.sifre:
                 c.sifre_ac(taban, a.sifre)
+            if a.tema:
+                if not a.tema.isdigit():
+                    raise Denetlenemedi("--tema yalnız numara alır")
+                c.tema = a.tema
             url, ana = c.al(taban + "/")
             if sifreli_mi(url, ana):
                 raise Denetlenemedi("şifreli mağaza, denetlenemedi" + ("" if not a.sifre else " (şifre kabul edilmedi)"))
+            if c.tema and not re.search(r'"?id"?\s*:\s*%s\b' % c.tema, ana):
+                raise Denetlenemedi("istenen taslak tema gelmedi (yayındaki tema açıldı); tema düzenleyicideki görüntüyle elle bak")
             m = re.search(r'href="((?:https?://[^"/]+)?/products/[^"?#]+)', ana)
             urun = ""
             if m:

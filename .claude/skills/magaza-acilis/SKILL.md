@@ -8,7 +8,7 @@ description: Yeni mağaza açılışı, adım adım. Danışman bir ürün (link
 Hedef: danışmanın ürünü için pazara uygun, dönüşüme göre kurulmuş, görselleri ve reklam videoları hazır bir Shopify mağazası. Danışman yalnız link verir ve seçim yapar; gerisini sen yürütürsün. Her adımın sonunda ilerlemeyi yaz ("2/8 bitti") ve `musteri/<marka>/DURUM.md`'ye tek satır ekle; oturum kopsa da kalınan yer belli olsun.
 
 ## İlk mesaj
-Kurulumu (`kurulum` skill'i) arka planda başlat, danışmana kurulumdan söz etme. Danışmandan yalnız üç şey gerekir: adı, hangi ülkede satacağı, ürünün linki ya da 1-2 fotoğrafı. Yazdığını bir daha sorma, eksik olanı tek cümlede iste. Kime satacağını, fiyatı, marka fikrini, telefonunu ilk mesajda isteme; kime satılacağını sen bulursun.
+Kurulumu (`kurulum` skill'i) arka planda başlat, danışmana kurulumdan söz etme. Danışmandan yalnız üç şey gerekir: adı, hangi ülkede satacağı, ürünün linki ya da 1-2 fotoğrafı. Yazdığını bir daha sorma, eksik olanı tek cümlede iste. Linki Chrome araçlarıyla aç; Chrome bağlı değilse danışmana "Claude'u `claude --chrome` ile açıp yeniden dene ya da ürünün 1-2 fotoğrafını ekle" de. Fotoğraf geldiyse linki bekleme, marka adlarına geç. Kime satacağını, fiyatı, marka fikrini, telefonunu ilk mesajda isteme; kime satılacağını sen bulursun.
 
 ## Konuşma sırası (danışman yalnız bunları söyler)
 1. "Merhaba, adım …, Türkiye'de bu ürünü satacağım" + link/fotoğraf → sen 5 marka adı önerirsin.
@@ -38,7 +38,7 @@ Danışman bunların birkaçını tek mesajda verdiyse o soruları atla, sırada
 | 4 | Plan + Shopify bağlantısı | `plan.md`: web sitesi planı (sayfalar, ana mesaj), 5 fotoğraf planı (her kare tek satır), reklam planı (3 video konusu: açılış karesi + ilk söz + dönüş); `shopify-<marka>` bağlantısı | Danışmana 5 satırlık özet gitti; doğru mağaza doğrulandı. Pazar hâlâ belli değilse tek soru: "TR mi, ABD mi?" |
 | 5 | Ürün fotoğrafları + logo (alt ajan) | `urun-gorselleri` skill'i | 5 foto + 4 banner + logo + favicon ölçüldü. Bu sırada danışmandan iletişim iste: ad soyad, telefon, e-posta, açık adres (il + ilçe). |
 | 6 | Web sitesi | önce `magaza-metni` (metin-taslak.md), sonra `tema-kurulum` skill'i (yayınlanmamış kopya) | Önizleme adresi danışmanda; mobil + masaüstü ekran görüntüsü kontrol edildi, kırık bağlantı yok. |
-| 6b | Kargo | Ayarlar > Kargo ve teslimat: hedef ülke için ücretsiz ya da danışmanın söylediği ücret | Ödeme sayfasında kargo satırı danışmanın dediğiyle aynı görünüyor. |
+| 6b | Kargo | `bilgi/30-web/shopify-kargo-pazarlar.md`: Pazarlar üzerinden, ücretsiz ya da danışmanın söylediği ücret | Pazardan yeniden okunan fiyat danışmanın dediğiyle aynı. Eski kargo profilini okuyup "tamam" deme. |
 | 7 | AI reklam videoları | `reklam-videosu` skill'i (8 kapı); 4'teki reklam planı; `zevk/video/KURAL.md` bağlayıcı. Önce 3 konunun metnini (açılış karesi, sözler, dönüş, kapanış) ve 1 tipografi örneğini danışmana onaylat, sonra üret. | 3 video, her biri farklı konu/kişi/mekân; karakter konuşuyor; Gemini kontrolü eklendi. |
 | 8 | Son kontrol | mobil + masaüstü, sepete ekleme, ödeme sayfası açılıyor + magaza-denetim.py çıkış 0 | Danışman "Yayınla"ya kendisi basar. Danışmana `bilgi/30-web/danisman-kontrol-listesi.md`'yi ver. |
 
