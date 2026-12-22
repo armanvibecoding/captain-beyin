@@ -391,12 +391,28 @@ def k_serit(ev, _):
     return True, "kayan şerit yok"
 
 
+def k_dolu_ana(ev, _):
+    """Hatasız ama 3 bölümlük ana sayfa satmaz (Doodvia ikinci sürüm)."""
+    b = bolumler(ev["ham"][0])
+    if not b:
+        return None, "[göz kontrolü] bölüm adı okunamadı"
+    foto = set(re.findall(r'<img[^>]*?\bsrc="[^"]*?/files/([^"?]+)', "".join(x for _, x in b)))
+    sorun = []
+    if len(b) < 6:
+        sorun.append("ana sayfada %d bölüm (en az 6)" % len(b))
+    if len(foto) < 5:
+        sorun.append("ana sayfada %d farklı fotoğraf (en az 5)" % len(foto))
+    if not re.search(r'href="[^"]*/(?:products|collections)/|/cart/add', "".join(x for _, x in b[-2:])):
+        sorun.append("sayfa satın alma düğmesiyle bitmiyor")
+    return (not sorun), "; ".join(sorun) or "%d bölüm, %d fotoğraf, sonda satın alma yolu var" % (len(b), len(foto))
+
+
 KONTROLLER = [("Menü", k_menu), ("Footer", k_footer), ("Fiyat biçimi", k_fiyat),
               ("Kesik çizgi", k_kesik), ("Metin uzunluğu", k_metin),
               ("Yer tutucu", k_yertutucu), ("Galeri ilk görsel", k_gorsel),
               ("Mağaza adı", k_ad), ("Dil karışması", k_dil), ("Karşılaştırma", k_karsilastirma),
               ("Tekrar eden fotoğraf", k_tekrar_foto), ("Tekrar eden bölüm", k_tekrar_bolum),
-              ("Logo", k_logo), ("Kayan şerit", k_serit)]
+              ("Logo", k_logo), ("Kayan şerit", k_serit), ("Dolu ana sayfa", k_dolu_ana)]
 
 
 def linkle(h):

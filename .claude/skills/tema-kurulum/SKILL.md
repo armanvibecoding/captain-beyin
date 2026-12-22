@@ -5,7 +5,7 @@ description: Master Tema'yı danışmanın Shopify mağazasına yayınlanmamış
 
 # Tema kurulumu
 
-Hedef: ziyaretçiyi alıcıya çeviren ürün sayfası. Tasarım yönü `zevk/site/KURAL.md` ve `bilgi/30-web/` altındadır; en son reddedilen mağaza: `bilgi/30-web/magaza-hatalari-doodvia-2026-12-22.md` (başlamadan oku).
+Hedef: ziyaretçiyi alıcıya çeviren ürün sayfası. Tasarım yönü `zevk/site/KURAL.md` ve `bilgi/30-web/` altındadır; en son reddedilen mağaza: `bilgi/30-web/magaza-hatalari-doodvia-2026-12-22.md` (başlamadan oku). Sayfayı doldururken `bilgi/30-web/magaza-ikna-kurallari.md` uygulanır.
 
 1. Mağaza: önce hangi mağazaya bağlı olduğunu doğrula (mağaza adı + adresini danışmana göster, "bu mu?" de). Yanlış mağazaya asla yazma.
 2. Tema: Master Tema'yı YAYINLANMAMIŞ tema olarak yükle (Shopify MCP; olmazsa Chrome ile Online Mağaza > Temalar > Tema ekle). Canlı temaya dokunma.
