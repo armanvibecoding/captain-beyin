@@ -5,7 +5,7 @@ description: Master Tema'yı danışmanın Shopify mağazasına yayınlanmamış
 
 # Tema kurulumu
 
-Hedef: ziyaretçiyi alıcıya çeviren ürün sayfası. Tasarım yönü `zevk/site/KURAL.md` ve `bilgi/30-web/` altındadır.
+Hedef: ziyaretçiyi alıcıya çeviren ürün sayfası. Tasarım yönü `zevk/site/KURAL.md` ve `bilgi/30-web/` altındadır; en son reddedilen mağaza: `bilgi/30-web/magaza-hatalari-doodvia-2026-12-22.md` (başlamadan oku).
 
 1. Mağaza: önce hangi mağazaya bağlı olduğunu doğrula (mağaza adı + adresini danışmana göster, "bu mu?" de). Yanlış mağazaya asla yazma.
 2. Tema: Master Tema'yı YAYINLANMAMIŞ tema olarak yükle (Shopify MCP; olmazsa Chrome ile Online Mağaza > Temalar > Tema ekle). Canlı temaya dokunma.
@@ -31,7 +31,8 @@ Hedef: ziyaretçiyi alıcıya çeviren ürün sayfası. Tasarım yönü `zevk/si
 9. İletişim bilgisi: yalnız temanın iletişim alanına ve `politikalar/<pazar>/` şablonlarının yer tutucularına.
 10. Menü ve fiyat (kendin yap, danışmana bırakma): Gezinme'de ana menü = Ürün adı · Nasıl kullanılır · Sıkça sorulanlar · Sipariş takibi · İletişim; footer = Yardım + Kurumsal iki ayrı menü ("Katalog", "Ana sayfa", "Arama" yok). Para birimi biçimi `{{amount_no_decimals_with_comma_separator}} TL`. Ayrıntı ve nedenleri: `bilgi/30-web/magaza-hatalari-nefuly-2026-12-20.md`.
 Mağaza şifreli ise (Online Mağaza > Tercihler > Şifre koruması): bu, hesap şifresi değil vitrin şifresidir. Danışmana bir kez "Online Mağaza > Tercihler'deki vitrin şifresini buraya yapıştır" de, `magaza-denetim.py --sifre` ile kullan; Chrome'a kendisinin girmesini bekleyip döngüye girme.
-11. Kontrol: Önce `python3 araclar/magaza-denetim.py <adres>` çalıştır; çıkış kodu 0 olmadan danışmana önizleme verme. Sonra mobil (390px) ve masaüstü (1440px) ekran görüntüsü al; ödeme logoları doğru altyapıyı gösteriyor, kapıda ödeme ayara uygun; `bilgi/30-web/magaza-hatalari-nefuly-2026-12-20.md` sonundaki 6 maddelik kontrol geçti (menü, tek fiyat biçimi, ilk ekranda fotoğraf + kesik çizgi/taşma yok, galeri panosu). Danışmana önizleme adresini ver. Yayına alma danışmanın kararıdır.
+11. Sayfa iskeleti: temanın hazır bölüm sırasını bırakma. `bilgi/30-web/magaza-hatalari-doodvia-2026-12-22.md` sonundaki tablodan ürüne uyanı seç, bölümleri ona göre sırala, kullanılmayanı sil. Ana sayfa ile ürün sayfasında aynı bölüm olmaz. Mağaza adını marka yap.
+12. Kontrol: Önce `python3 araclar/magaza-denetim.py <adres>` çalıştır; çıkış kodu 0 olmadan danışmana önizleme verme. KALDI satırını "önemsiz" diye geçme: düzelt; ölçüm yanlışsa `oneri/`ye yaz ve danışmana söyle. Sonra siteyi kurmamış ayrı bir alt ajana yalnız ekran görüntülerini ver: "Bu markayı tanımıyorsun, almaktan seni ne vazgeçirir?" En ağır 5 maddeyi düzeltmeden bitti deme. Sonra mobil (390px) ve masaüstü (1440px) ekran görüntüsü al; ödeme logoları doğru altyapıyı gösteriyor, kapıda ödeme ayara uygun; `bilgi/30-web/magaza-hatalari-nefuly-2026-12-20.md` sonundaki 6 maddelik kontrol geçti (menü, tek fiyat biçimi, ilk ekranda fotoğraf + kesik çizgi/taşma yok, galeri panosu). Danışmana önizleme adresini ver. Yayına alma danışmanın kararıdır.
 
 ## Ölçülmüş tuzaklar (2026-12-15, Tavo testi)
 - Yükleme yolu: Shopify CLI `shopify theme push --unpublished --theme "<ad>" --path theme --store <mağaza>.myshopify.com`. İlk seferde danışman tarayıcıda girişi onaylar; CLI hatalı dosyayı adıyla söyler. Zip yüklemesi yalnız "Liquid can't be parsed" der, dosya adı vermez; `theme check` bu hataları YAKALAMAZ.

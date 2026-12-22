@@ -6,6 +6,10 @@ Video üretmeden önce Captain'a "video kurallarını oku" de; seri ürettiysen 
 
 ## <kimlik> · <başlık>` ve altında 1-3 satır. Nabız her bilgisayarda yeni duyuruyu bir kez gösterir.
 
+## 2026-12-22-magaza · Mağaza kontrolü sıkılaştı
+Kurucu bir mağazayı reddetti: varsayılan mağaza adı, beyaz kutulu logo, rakipsiz karşılaştırma, tekrar eden fotoğraf, hep aynı sayfa düzeni. Denetim artık bunları yakalıyor, sayfa düzeni ürüne göre seçiliyor.
+Mağazan varsa Captain'a "mağazamı yeni kurallarla denetle ve düzelt" de.
+
 ## 2026-12-16-tema35 · Tema güncellemesi v3.5: güven bölümleri
 Ürün sayfasına kampanya bandı, "Kutuda:" satırı ve marka hikâyesi + 4 söz bölümü eklendi; "neden bu ürün, neden bu marka" sorusunu cevaplıyor.
 "Tema güncellemesini uygula" de; Captain v3.4 ve v3.5'i sırayla temanın kopyasına uygular, hikâye ve sözler için sana 2-3 soru sorar.

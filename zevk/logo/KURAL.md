@@ -34,4 +34,5 @@ Kötü bulunanlar (`kotu/`): gülen yüz dairesi, daire içinde dalga, pati, dam
 4. 32 px ve 16 px küçültmede sembol seçiliyor (`sips -Z 32 logo.png --out k32.png` ile küçült, aç, bak).
 5. Renk sayısı ≤ 2, gradyan/gölge yok, arka plan düz.
 6. Türkçe ve İngilizce okunuşta kötü çağrışım yok.
+7. Dosya saydam PNG ya da SVG (`file logo.png` "JPEG" diyorsa saydam değildir) ve sitenin kendi zemininde, telefonda en az 110 px genişlikte okunuyor (Doodvia reddi, 2026-12-22: beyaz kutulu, 87 px).
 Hiçbir konsept geçmezse yeni tur; 3 turdan sonra en iyisini "zayıf: <neden>" notuyla danışmana göster.

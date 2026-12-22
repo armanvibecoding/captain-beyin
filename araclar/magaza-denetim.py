@@ -11,8 +11,12 @@ import argparse
 import html
 import http.cookiejar
 import json
+import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -29,11 +33,32 @@ class Denetlenemedi(Exception):
 
 
 # ---------- ağ ----------
+def chrome_oku(url):
+    """Sayfayı görünmez Chrome ile okur; Chrome yoksa ya da açılmazsa boş döner."""
+    adaylar = ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+               os.path.expandvars(r"%ProgramFiles%\Google\Chrome\Application\chrome.exe"),
+               os.path.expandvars(r"%LocalAppData%\Google\Chrome\Application\chrome.exe"),
+               shutil.which("google-chrome") or ""]
+    chrome = next((x for x in adaylar if x and os.path.exists(x)), None)
+    if not chrome:
+        return ""
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) if sys.version_info >= (3, 10) else tempfile.TemporaryDirectory() as d:
+        try:
+            r = subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-first-run", "--user-data-dir=" + d,
+                                "--user-agent=" + UA, "--timeout=15000", "--dump-dom", url],
+                               capture_output=True, timeout=40)
+        except (subprocess.TimeoutExpired, OSError):
+            return ""
+    dom = r.stdout.decode("utf-8", "replace")
+    return dom if "shopify" in dom.lower() else ""
+
+
 class Istemci:
     def __init__(self):
         self.cj = http.cookiejar.CookieJar()
         self.op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.cj))
         self.son = 0.0
+        self.sifreli = False
 
     def _bekle(self):
         gecen = time.time() - self.son
@@ -51,6 +76,10 @@ class Istemci:
                 with self.op.open(req, timeout=30) as r:
                     return r.geturl(), r.read().decode("utf-8", "replace")
             except urllib.error.HTTPError as e:
+                if e.code == 429 and veri is None and not self.sifreli:
+                    dom = chrome_oku(url)  # Shopify betiği geri çeviriyor; gerçek tarayıcı açabiliyor
+                    if dom:
+                        return url, dom
                 if e.code == 429 and deneme < 3:
                     print("429: 30 sn bekleniyor...", file=sys.stderr)
                     time.sleep(30)
@@ -61,6 +90,7 @@ class Istemci:
         raise Denetlenemedi("429 üç denemede de sürdü: %s" % url)
 
     def sifre_ac(self, taban, sifre):
+        self.sifreli = True
         _, h = self.al(taban + "/password")
         m = re.search(r'<form[^>]*action="([^"]*password[^"]*)"', h)
         eylem = urllib.parse.urljoin(taban + "/", html.unescape(m.group(1))) if m else taban + "/password"
@@ -225,7 +255,7 @@ def k_metin(ev, _):
     h = ev["urun"]
     if not h:
         return False, "ürün sayfası alınamadı"
-    metin, kaynak = "", ""
+    metin, kaynak, en_iyi = "", "", ""
     for m in re.finditer(r'<(div|section|article)\b[^>]*class="([^"]*)"[^>]*>', h):
         sinif = m.group(2)
         if re.search(r"(^|\s)rte(\s|$)|product__description|product-description", sinif):
@@ -236,12 +266,12 @@ def k_metin(ev, _):
                 if derin == 0:
                     metin = metin_temiz(h[i:i + t.start()])
                     break
-            if len(metin.split()) >= 10:
-                kaynak = "." + sinif.split()[0]
-                break
-    if not kaynak:
-        d = urun_ld(h).get("description", "")
-        metin, kaynak = metin_temiz(d), "JSON-LD description"
+            if len(metin.split()) > len(en_iyi.split()):
+                en_iyi, kaynak = metin, "." + sinif.split()[0]
+    metin = en_iyi
+    d = metin_temiz(urun_ld(h).get("description", ""))
+    if len(d.split()) > len(metin.split()):
+        metin, kaynak = d, "JSON-LD description"
     n = len(metin.split())
     return n >= 120, "%d kelime (%s), eşik 120" % (n, kaynak)
 
@@ -275,9 +305,98 @@ def k_gorsel(ev, _):
     return None, ("[göz kontrolü] %s: %s" % (kaynak, img)) if img else "görsel bulunamadı (JSON-LD/og:image yok)"
 
 
+
+# ---------- 2026-12-22 (Doodvia reddi): yazılı kural vardı, atlandı; artık makine yakalar ----------
+def bolumler(h):
+    """[(bölüm adı, ham html)] — arama/sepet gibi yardımcı bölümler hariç."""
+    h = re.sub(r"<(script|style)\b.*?</\1>", " ", h, flags=re.S | re.I)
+    out = []
+    for parca in re.split(r'(?=<(?:div|section)\b[^>]*id="shopify-section-)', h)[1:]:
+        ad = re.search(r'id="shopify-section-([^"]+)"', parca).group(1).split("__")[-1]
+        if not re.search(r"header|utilities|cart|footer|predictive", ad):
+            out.append((ad, parca))
+    return out
+
+
+def k_ad(ev, _):
+    for h in ev["ham"]:
+        m = re.search(r"\bMy Store(?: \d+)?\b|\bMağazam\b", metin_temiz(h) + " " + " ".join(re.findall(r"<title>(.*?)</title>", h, re.S)))
+        if m:
+            return False, "mağaza adı varsayılan: '%s' (Ayarlar > Genel > Mağaza adı = marka)" % m.group(0)
+    return True, "varsayılan mağaza adı yok"
+
+
+def k_dil(ev, _):
+    """İngilizce mağazada Türkçe arayüz kelimesi kalmış mı."""
+    dil = re.search(r'<html[^>]*\blang="([a-z]{2})', ev["ham"][0])
+    if not dil or dil.group(1) == "tr":
+        return True, "sayfa dili: %s" % (dil.group(1) if dil else "yok")
+    bulunan = set()
+    for h in ev["ham"] + ev.get("ek", []):
+        bulunan |= set(re.findall(r"\b(?:Künye|Gönder|Sepete [Ee]kle|İletişim|Kargo|İade|Adınız|Mesaj)\b", metin_temiz(h)))
+    return (not bulunan), ("yabancı dilde mağazada Türkçe kelime: " + ", ".join(sorted(bulunan))) if bulunan else "tek dil (%s)" % dil.group(1)
+
+
+def k_karsilastirma(ev, _):
+    for h in ev["ham"]:
+        for t in re.findall(r"<table[^>]*compare[^>]*>.*?</table>", h, re.S):
+            n = len(re.findall(r'<th[^>]*scope="col"', t))
+            if n < 2:
+                return False, "karşılaştırma tablosunda rakip sütunu yok (%d sütun)" % n
+    return True, "tek sütunlu karşılaştırma yok"
+
+
+def k_tekrar_foto(ev, _):
+    sorun = []
+    for h in ev["ham"]:
+        say = {}
+        for ad, b in bolumler(h):
+            for f in set(re.findall(r'<img[^>]*?\bsrc="[^"]*?/files/([^"?]+)', b)):
+                say.setdefault(f, []).append(ad)
+        sorun += ["%s (%s)" % (f, "+".join(a)) for f, a in say.items() if len(a) > 1]
+    return (not sorun), ("aynı fotoğraf bir sayfada birden çok bölümde: " + "; ".join(sorun))[:170] if sorun else "tekrar eden fotoğraf yok"
+
+
+def k_tekrar_bolum(ev, _):
+    if not ev["urun"]:
+        return False, "ürün sayfası alınamadı"
+    ana = {metin_temiz(b): ad for ad, b in bolumler(ev["ham"][0]) if len(metin_temiz(b).split()) >= 15}
+    ayni = [ad for ad, b in bolumler(ev["urun"]) if metin_temiz(b) in ana]
+    return len(ayni) < 2, "ana sayfa ve ürün sayfasında birebir aynı bölüm: %s" % (", ".join(ayni) or "yok")
+
+
+def k_logo(ev, _):
+    m = re.search(r'<img[^>]*header-logo__image[^>]*>', ev["ham"][0])
+    if not m:
+        return False, "başlıkta logo görseli yok"
+    sorun = []
+    src = html.unescape(re.search(r'\bsrc="([^"]+)', m.group(0)).group(1))
+    y = re.search(r'\bheight="(\d+)"', m.group(0))
+    g = re.search(r'\bwidth="(\d+)"', m.group(0))
+    if g and int(g.group(1)) < 110:
+        sorun.append("logo çok küçük (%sx%s px, en az 110 px geniş)" % (g.group(1), y.group(1) if y else "?"))
+    ham = ev.get("logo")
+    if ham and ham[:8] == b"\x89PNG\r\n\x1a\n":
+        if ham[25] not in (4, 6) and b"tRNS" not in ham[:4096]:
+            sorun.append("logo arka planı saydam değil (beyaz kutu görünür)")
+    elif ham and ham[:3] == b"\xff\xd8\xff":
+        sorun.append("logo JPEG: saydam olamaz (beyaz kutu görünür)")
+    return (not sorun), "; ".join(sorun) or "logo boyutu uygun%s" % ("" if ham else " (saydamlık ölçülmedi, gözle bak)")
+
+
+def k_serit(ev, _):
+    for h in ev["ham"]:
+        if re.search(r"<(?:mt-ticker|marquee-component)\b", re.sub(r"<(script|style)\b.*?</\1>", " ", h, flags=re.S)):
+            return False, "kayan yazı şeridi var; sabit tek satır kullan"
+    return True, "kayan şerit yok"
+
+
 KONTROLLER = [("Menü", k_menu), ("Footer", k_footer), ("Fiyat biçimi", k_fiyat),
               ("Kesik çizgi", k_kesik), ("Metin uzunluğu", k_metin),
-              ("Yer tutucu", k_yertutucu), ("Galeri ilk görsel", k_gorsel)]
+              ("Yer tutucu", k_yertutucu), ("Galeri ilk görsel", k_gorsel),
+              ("Mağaza adı", k_ad), ("Dil karışması", k_dil), ("Karşılaştırma", k_karsilastirma),
+              ("Tekrar eden fotoğraf", k_tekrar_foto), ("Tekrar eden bölüm", k_tekrar_bolum),
+              ("Logo", k_logo), ("Kayan şerit", k_serit)]
 
 
 def linkle(h):
@@ -286,9 +405,10 @@ def linkle(h):
     return p.liste
 
 
-def denetle(ana, urun):
+def denetle(ana, urun, logo=None, ek=()):
     ham = [ana] + ([urun] if urun else [])
-    ev = {"links": linkle(ana), "sayfalar": [metin_temiz(x) for x in ham], "ham": ham, "urun": urun}
+    ev = {"links": linkle(ana), "sayfalar": [metin_temiz(x) for x in ham], "ham": ham, "urun": urun,
+          "logo": logo, "ek": list(ek)}
     sonuc = []
     for ad, fn in KONTROLLER:
         d, kanit = fn(ev, None)
@@ -301,14 +421,20 @@ def main():
     ap.add_argument("adres", nargs="?")
     ap.add_argument("--sifre")
     ap.add_argument("--dosya", help="anasayfa HTML dosyası (ağsız sınama)")
+    ap.add_argument("--logo-dosya", help="logo dosyası (ağsız sınama)")
+    ap.add_argument("--ek-dosya", action="append", default=[], help="iletişim gibi ek sayfa HTML dosyası")
     ap.add_argument("--urun-dosya", help="ürün sayfası HTML dosyası")
     a = ap.parse_args()
+    logo, ek = None, []
     try:
         if a.dosya:
             ana = open(a.dosya, encoding="utf-8", errors="replace").read()
             urun = open(a.urun_dosya, encoding="utf-8", errors="replace").read() if a.urun_dosya else ""
+            logo = open(a.logo_dosya, "rb").read() if a.logo_dosya else None
+            ek = [open(x, encoding="utf-8", errors="replace").read() for x in a.ek_dosya]
         elif a.adres:
-            taban = a.adres.rstrip("/")
+            pr = urllib.parse.urlsplit(a.adres if "//" in a.adres else "https://" + a.adres)
+            taban = "%s://%s" % (pr.scheme, pr.netloc)  # ürün linki verilse de kökten başla
             c = Istemci()
             if a.sifre:
                 c.sifre_ac(taban, a.sifre)
@@ -320,6 +446,21 @@ def main():
             if m:
                 u = urllib.parse.urljoin(taban + "/", html.unescape(m.group(1)))
                 _, urun = c.al(u)
+            m = re.search(r'<img[^>]*header-logo__image[^>]*?\bsrc="([^"?]+)', ana) or \
+                re.search(r'<img[^>]*?\bsrc="([^"?]+)[^>]*header-logo__image', ana)
+            if m:
+                try:
+                    with c.op.open(urllib.request.Request(urllib.parse.urljoin(taban, m.group(1)), headers={"User-Agent": UA, "Accept": "image/png"}), timeout=30) as r:
+                        logo = r.read()
+                except Exception:
+                    logo = None
+            iletisim = re.findall(r'href="((?:https?://[^"/]+)?/pages/[^"?#]*(?:contact|iletisim)[^"?#]*)', ana)[:1]
+            # /pages/contact Shopify'ın varsayılan sayfasıdır; menüde olmasa da açık kalır
+            for yol in dict.fromkeys(iletisim + ["/pages/contact"]):
+                try:
+                    ek.append(c.al(urllib.parse.urljoin(taban, yol))[1])
+                except Denetlenemedi:
+                    pass
         else:
             ap.error("adres ya da --dosya ver")
     except Denetlenemedi as e:
@@ -327,7 +468,7 @@ def main():
         sys.exit(2)
     if not urun:
         print("UYARI: ürün sayfası yok (--urun-dosya verilmedi ya da /products/ linki bulunamadı); ürün kontrolleri eksik kalır.", file=sys.stderr)
-    sonuc = denetle(ana, urun)
+    sonuc = denetle(ana, urun, logo, ek)
     print("| Kontrol | Sonuç | Kanıt |")
     print("|---|---|---|")
     for ad, d, k in sonuc:
