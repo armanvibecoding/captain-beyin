@@ -8,7 +8,7 @@ description: Yeni mağaza açılışı, adım adım. Danışman bir ürün (link
 Hedef: danışmanın ürünü için pazara uygun, dönüşüme göre kurulmuş, görselleri ve reklam videoları hazır bir Shopify mağazası. Danışman yalnız link verir ve seçim yapar; gerisini sen yürütürsün. Her adımın sonunda ilerlemeyi yaz ("2/8 bitti") ve `musteri/<marka>/DURUM.md`'ye tek satır ekle; oturum kopsa da kalınan yer belli olsun.
 
 ## İlk mesaj
-Kurulumu (`kurulum` skill'i) arka planda başlat, danışmana kurulumdan söz etme. Danışmandan yalnız üç şey gerekir: adı, hangi ülkede satacağı, ürünün linki ya da 1-2 fotoğrafı. Yazdığını bir daha sorma, eksik olanı tek cümlede iste. Linki Chrome araçlarıyla aç; Chrome bağlı değilse danışmana "Claude'u `claude --chrome` ile açıp yeniden dene ya da ürünün 1-2 fotoğrafını ekle" de. Fotoğraf geldiyse linki bekleme, marka adlarına geç. Kime satacağını, fiyatı, marka fikrini, telefonunu ilk mesajda isteme; kime satılacağını sen bulursun.
+Kurulumu (`kurulum` skill'i) arka planda başlat, danışmana kurulumdan söz etme. Danışmandan yalnız üç şey gerekir: adı, hangi ülkede satacağı, ürünün linki ya da 1-2 fotoğrafı. Yazdığını bir daha sorma, eksik olanı tek cümlede iste. Linki Chrome araçlarıyla aç; Chrome bağlı değilse danışmana "Claude'u `claude --chrome` ile açıp yeniden dene ya da ürünün 1-2 fotoğrafını ekle" de. Fotoğraf geldiyse linki bekleme, marka adlarına geç. Yalnız fotoğraf geldiyse ve ürünün ne olduğundan emin değilsen 5 adı öner, aynı mesajda "Ürün … mi?" diye doğrulat. Kime satacağını, fiyatı, marka fikrini, telefonunu ilk mesajda isteme; kime satılacağını sen bulursun.
 
 ## Konuşma sırası (danışman yalnız bunları söyler)
 1. "Merhaba, adım …, Türkiye'de bu ürünü satacağım" + link/fotoğraf → sen 5 marka adı önerirsin.
@@ -25,7 +25,9 @@ Danışman bunların birkaçını tek mesajda verdiyse o soruları atla, sırada
 
 ## Shopify bağlantısı (4. adım)
 - Neden: ürünü, sayfaları ve temayı danışman yerine sen koyacaksın.
-- Bağlantı adı mağazaya özeldir: `claude mcp add --transport http shopify-<marka> https://setup.shopify.com/mcp`. Komutu sen çalıştır. Danışman Claude'u kapatıp `claude --continue` ile açar, `/mcp` yazar, `shopify-<marka>` satırında girişi onaylar. Girişi ve onayı danışman yapar.
+- Önce danışmana aynen söyle: "Shopify panelini bağlayacağım. Açılan sayfada kendi mağazanı seçip onayla. Her mağaza için ayrı bağlantı yapılır."
+- Komutları SEN çalıştır, danışmana komut yapıştırtma: `claude mcp add --transport http shopify-<marka> https://setup.shopify.com/mcp`, ardından `claude mcp login shopify-<marka>`. Tarayıcıda giriş sayfası açılır; girişi ve onayı danışman yapar.
+- Yeni bağlantı açık oturumda görünmez. Onaydan sonra tek cümle de: "Claude'u kapat, `claude --continue --chrome` yazıp aç, 'devam' de." Açılınca kaldığın yerden yürü.
 - Her mağaza için ayrı bağlantı kurulur. Bir bağlantıyı başka mağazaya çevirme; ikinci mağazada yeni ad ver.
 - Bağlanınca mağaza adını ve adresini oku, "Bu mağaza mı?" diye sor. Yanıt gelmeden yazma.
 - Bağlantı kurulamazsa Shopify CLI (`shopify store auth`), o da olmazsa Chrome.
