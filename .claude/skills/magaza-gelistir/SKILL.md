@@ -9,7 +9,8 @@ Hedef: tanımadığı bir siteye reklamdan gelen kişi, telefonda birkaç saniye
 
 1. Bağlı mağazayı doğrula, yayınlanmamış kopyada çalış. Değişmeden önce ana sayfa ve ürün sayfasının 390 px görüntüsünü al (`musteri/<marka>/gelistir/once/`).
 2. Sayfayı müşteri gibi baştan sona gez, ödeme sayfasına kadar git, ödeme yapma. Her ekranda sor: Bu ne? Benim hangi derdimi çözüyor? Neden buradan alayım? Beğenmezsem ne olacak, ne zaman gelir? Şimdi neye basacağım?
-3. Takıldığın yerleri yaz, satış kaybettirme sırasına koy, ilk 5'ini seç. Danışman belirli bir yer söylediyse o başta gelir. Dayanak: `bilgi/30-web/danisman-kontrol-listesi.md`, `zevk/site/KURAL.md`, `bilgi/30-web/`.
+3. Takıldığın yerleri yaz, satış kaybettirme sırasına koy, ilk 5'ini seç. Danışman belirli bir yer söylediyse o başta gelir. Dayanak: `bilgi/30-web/magaza-ikna-kurallari.md` (önce bunu oku), `bilgi/30-web/danisman-kontrol-listesi.md`, `zevk/site/KURAL.md`.
+   Boş duran mağaza hatadır, hatasız görünse bile: ana sayfada 6'dan az dolu bölüm ya da 5'ten az fotoğraf varsa ilk düzeltilecek budur ve 5 sınırına sayılmaz. `musteri/<marka>/gorsel/` içinde hazır olup sitede kullanılmayan her fotoğraf ve banner'a yer bul.
 4. Düzelt. Metin `magaza-metni`, fotoğraf `urun-gorselleri` becerisiyle. Üründe ya da mağazada olmayan özellik, yorum, stok, süre yazma; bilmiyorsan sor.
 5. Aynı ekranların yeni görüntüsünü al (`sonra/`), `magaza-denetim.py` çıkış 0 olsun.
 6. Danışmana önce/sonra yan yana + 5 satır: ne değişti, neden. Önizleme adresini ver; yayına danışman alır.
