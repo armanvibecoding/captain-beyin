@@ -3,12 +3,21 @@ name: magaza-acilis
 description: Yeni mağaza açılışı, adım adım. Danışman bir ürün (link, fotoğraf ya da ad) getirip mağaza kurmak, markalaştırmak ya da ürünü satışa hazırlamak istediğinde ya da oturum ilk açıldığında kullan.
 ---
 
+<!-- beyin-koku -->
+> **Beyin kökü:** `${CLAUDE_PLUGIN_ROOT}`
+> - Yukarıda gerçek bir klasör yolu yazıyorsa Captain eklenti olarak kuruludur: `bilgi/`, `zevk/`, `araclar/`, `politikalar/`, `.claude/skills/` ile başlayan her yolun önüne o yolu ekle ve komutta tırnak içine al (`python3 "<beyin kökü>/araclar/banner.py"`). Okuduğun dosyaların içindeki yollar için de aynısı geçerli.
+> - Dolar işaretiyle başlayan değişken adı yazıyorsa Captain klasör olarak kuruludur: yollar beyin klasörüne göredir, olduğu gibi kullan.
+> - `musteri/` ve `oneri/` her zaman kullanıcının çalışma klasöründedir; beyin köküne yazma.
+> - Windows'ta `python3` yoksa `python` kullan.
+> - Eklenti kurulumunda önce `captain` becerisini oku (oturumda bir kez): değişmez kurallar oradadır.
+<!-- /beyin-koku -->
+
 # Yeni mağaza açılışı
 
 Hedef: danışmanın ürünü için pazara uygun, dönüşüme göre kurulmuş, görselleri ve reklam videoları hazır bir Shopify mağazası. Danışman yalnız link verir ve seçim yapar; gerisini sen yürütürsün. Her adımın sonunda ilerlemeyi yaz ("2/8 bitti") ve `musteri/<marka>/DURUM.md`'ye tek satır ekle; oturum kopsa da kalınan yer belli olsun.
 
 ## İlk mesaj
-Kurulumu (`kurulum` skill'i) arka planda başlat, danışmana kurulumdan söz etme. Danışmandan yalnız üç şey gerekir: adı, hangi ülkede satacağı, ürünün linki ya da 1-2 fotoğrafı. Yazdığını bir daha sorma, eksik olanı tek cümlede iste. Linki Chrome araçlarıyla aç; Chrome bağlı değilse danışmana "Claude'u `claude --chrome` ile açıp yeniden dene ya da ürünün 1-2 fotoğrafını ekle" de. Fotoğraf geldiyse linki bekleme, marka adlarına geç. Yalnız fotoğraf geldiyse ve ürünün ne olduğundan emin değilsen 5 adı öner, aynı mesajda "Ürün … mi?" diye doğrulat. Kime satacağını, fiyatı, marka fikrini, telefonunu ilk mesajda isteme; kime satılacağını sen bulursun.
+Kurulumu (`kurulum` skill'i) arka planda başlat ve bunu tek kısa cümleyle söyle ("Eksik programları arka planda kuruyorum"); mesajı kurulumla doldurma. Danışmandan yalnız üç şey gerekir: adı, hangi ülkede satacağı, ürünün linki ya da 1-2 fotoğrafı. Yazdığını bir daha sorma, eksik olanı tek cümlede iste. Linki Chrome araçlarıyla aç; Chrome bağlı değilse danışmana "Claude'u `claude --chrome` ile açıp yeniden dene ya da ürünün 1-2 fotoğrafını ekle" de. Fotoğraf geldiyse linki bekleme, marka adlarına geç. Yalnız fotoğraf geldiyse ve ürünün ne olduğundan emin değilsen 5 adı öner, aynı mesajda "Ürün … mi?" diye doğrulat. Kime satacağını, fiyatı, marka fikrini, telefonunu ilk mesajda isteme; kime satılacağını sen bulursun.
 
 ## Konuşma sırası (danışman yalnız bunları söyler)
 1. "Merhaba, adım …, Türkiye'de bu ürünü satacağım" + link/fotoğraf → sen 5 marka adı önerirsin.

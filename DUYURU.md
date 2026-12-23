@@ -1,14 +1,14 @@
 # Merkez duyuruları
 
-Yeni duyuru en üste eklenir. Biçim: `## 2026-12-18-video · Video kalitesi: 3 yeni kural
-Kurucu iki danışmanın videolarını reddetti. Yeni kurallar `zevk/video/KURAL.md`'de: her video ayrı konu ve klip seti; ürün her karede aynı (ürün kartı + referans foto); dokunuşun sonucu görünür, yazı yüzü/ürünü örtmez.
-Video üretmeden önce Captain'a "video kurallarını oku" de; seri ürettiysen "mevcut videoları yeni kurallarla tara" de.
-
-## <kimlik> · <başlık>` ve altında 1-3 satır. Nabız her bilgisayarda yeni duyuruyu bir kez gösterir.
+Yeni duyuru en üste eklenir. Biçim: `## <kimlik> · <başlık>` ve altında 1-3 satır. Nabız her bilgisayarda yeni duyuruyu bir kez gösterir.
 
 ## 2026-12-22-magaza · Mağaza kontrolü sıkılaştı
 Kurucu bir mağazayı reddetti: varsayılan mağaza adı, beyaz kutulu logo, rakipsiz karşılaştırma, tekrar eden fotoğraf, hep aynı sayfa düzeni. Denetim artık bunları yakalıyor, sayfa düzeni ürüne göre seçiliyor.
 Mağazan varsa Captain'a "mağazamı yeni kurallarla denetle ve düzelt" de.
+
+## 2026-12-18-video · Video kalitesi: 3 yeni kural
+Kurucu iki danışmanın videolarını reddetti. Yeni kurallar `zevk/video/KURAL.md`'de: her video ayrı konu ve klip seti; ürün her karede aynı (ürün kartı + referans foto); dokunuşun sonucu görünür, yazı yüzü/ürünü örtmez.
+Video üretmeden önce Captain'a "video kurallarını oku" de; seri ürettiysen "mevcut videoları yeni kurallarla tara" de.
 
 ## 2026-12-16-tema35 · Tema güncellemesi v3.5: güven bölümleri
 Ürün sayfasına kampanya bandı, "Kutuda:" satırı ve marka hikâyesi + 4 söz bölümü eklendi; "neden bu ürün, neden bu marka" sorusunu cevaplıyor.

@@ -515,4 +515,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):  # Windows'ta Türkçe harf ve ₺ hata vermesin
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     main()

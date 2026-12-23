@@ -3,6 +3,15 @@ name: urun-gorselleri
 description: Chrome'da ChatGPT ile ürün fotoğrafı, banner arka planı, logo ve favicon üretir, indirir, ölçer; banner başlığını araclar/banner.py ile basar. Ürün fotoğrafı, görsel, banner, logo, favicon istendiğinde ya da mağaza açılışının 6. adımında (alt ajan olarak) kullan.
 ---
 
+<!-- beyin-koku -->
+> **Beyin kökü:** `${CLAUDE_PLUGIN_ROOT}`
+> - Yukarıda gerçek bir klasör yolu yazıyorsa Captain eklenti olarak kuruludur: `bilgi/`, `zevk/`, `araclar/`, `politikalar/`, `.claude/skills/` ile başlayan her yolun önüne o yolu ekle ve komutta tırnak içine al (`python3 "<beyin kökü>/araclar/banner.py"`). Okuduğun dosyaların içindeki yollar için de aynısı geçerli.
+> - Dolar işaretiyle başlayan değişken adı yazıyorsa Captain klasör olarak kuruludur: yollar beyin klasörüne göredir, olduğu gibi kullan.
+> - `musteri/` ve `oneri/` her zaman kullanıcının çalışma klasöründedir; beyin köküne yazma.
+> - Windows'ta `python3` yoksa `python` kullan.
+> - Eklenti kurulumunda önce `captain` becerisini oku (oturumda bir kez): değişmez kurallar oradadır.
+<!-- /beyin-koku -->
+
 # Ürün görselleri
 
 Hedef: mağazada kullanılacak, birbirine ve temaya uyan görsel seti; danışman hiçbir şey seçmeden biter.
@@ -38,7 +47,7 @@ Arka plan inince başlığı bas: `zevk/banner/KURAL.md` içindeki nişin hazır
 4. Favicon = logodaki sembolün kendisi, yazısız, kare, kenarda %10 boşluk: `favicon.png`. 32 px'e küçültüp bak; seçilmiyorsa sembolü kalınlaştırarak yeniden üret.
 
 ## 5. Her indirmeden sonra
-Başlamadan önce bir kez: `bash araclar/indirme-izni.sh --kontrol` (Windows: `indirme-izni.ps1 -Kontrol`). "izin: yok" ise betiği çalıştır ve Chrome'u yeniden aç; yoksa 2-3 görselden sonra Chrome indirmeleri sessizce engeller. İndirme düğmesine gerçek tıklamayla bas, JS ile tetikleme.
+Başlamadan önce bir kez: `bash araclar/indirme-izni.sh --kontrol` (Windows: `indirme-izni.ps1 -Kontrol`). "izin: yok" ise danışmana bir kez sor, evet derse betiği çalıştır ve Chrome'u yeniden aç; yoksa 2-3 görselden sonra Chrome indirmeleri sessizce engeller. İndirme düğmesine gerçek tıklamayla bas, JS ile tetikleme.
 1. İndirilen dosyayı `~/Downloads` içinde en yeni dosya olarak bul, klasöre doğru adla taşı.
 2. Ölç: `sips -g pixelWidth -g pixelHeight DOSYA` (Windows: PowerShell `Add-Type -AssemblyName System.Drawing; [System.Drawing.Image]::FromFile("DOSYA").Size`).
 3. Dosyayı aç, ilgili KURAL.md kontrol listesinden geçir. Geçmeyeni aynı sohbette düzeltme notuyla yeniden üret ("The product color changed; keep it exactly as reference." gibi). En fazla 3 deneme.
