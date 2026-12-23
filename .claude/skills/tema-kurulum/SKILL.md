@@ -3,6 +3,15 @@ name: tema-kurulum
 description: Master Tema'yı danışmanın Shopify mağazasına yayınlanmamış kopya olarak kurar, nişin preset'ini seçer, pazara göre (TR / Global) ve ödeme logolarına göre ayarlar, ürün sayfasını CRO'ya göre doldurur, iletişim bilgisini ve politika şablonlarını yerleştirir. Tema, mağaza kurulumu, ürün sayfası, site tasarımı istendiğinde ya da mağaza açılışının 7. adımında kullan.
 ---
 
+<!-- beyin-koku -->
+> **Beyin kökü:** `${CLAUDE_PLUGIN_ROOT}`
+> - Yukarıda gerçek bir klasör yolu yazıyorsa Captain eklenti olarak kuruludur: `bilgi/`, `zevk/`, `araclar/`, `politikalar/`, `.claude/skills/` ile başlayan her yolun önüne o yolu ekle ve komutta tırnak içine al (`python3 "<beyin kökü>/araclar/banner.py"`). Okuduğun dosyaların içindeki yollar için de aynısı geçerli.
+> - Dolar işaretiyle başlayan değişken adı yazıyorsa Captain klasör olarak kuruludur: yollar beyin klasörüne göredir, olduğu gibi kullan.
+> - `musteri/` ve `oneri/` her zaman kullanıcının çalışma klasöründedir; beyin köküne yazma.
+> - Windows'ta `python3` yoksa `python` kullan.
+> - Eklenti kurulumunda önce `captain` becerisini oku (oturumda bir kez): değişmez kurallar oradadır.
+<!-- /beyin-koku -->
+
 # Tema kurulumu
 
 Hedef: ziyaretçiyi alıcıya çeviren ürün sayfası. Tasarım yönü `zevk/site/KURAL.md` ve `bilgi/30-web/` altındadır; en son reddedilen mağaza: `bilgi/30-web/magaza-hatalari-doodvia-2026-12-22.md` (başlamadan oku). Sayfayı doldururken `bilgi/30-web/magaza-ikna-kurallari.md` uygulanır.

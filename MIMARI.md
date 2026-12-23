@@ -3,9 +3,19 @@
 Bu depo Captain'ın beynidir: karakter, kurallar, akışlar ve zevk. Kod değil, talimat ve örnek içerir. Her dosya Claude okusun diye yazılmıştır.
 
 ## Nasıl yüklenir
+İki yol vardır, aynı dosyaları kullanır:
+
+**1. Klasör kurulumu** (mevcut danışmanlar)
 - Captain uygulaması `claude`'u danışmanın çalışma klasöründe açar ve bu depoyu `--add-dir` ile ekler; `CLAUDE.md` ve `.claude/skills/` otomatik okunur.
 - Captain olmadan da çalışır: bu klasörde `claude` açmak yeterlidir.
 - Oturum başında `.claude/settings.json` içindeki kanca `git pull` yapar; depo merkezden güncellenir.
+
+**2. Eklenti kurulumu** (`claude plugin install captain@captain-beyin`)
+- `.claude-plugin/plugin.json` becerileri `.claude/skills/` içinden gösterir; taşınmaz, kopyalanmaz.
+- `CLAUDE.md` eklentide yüklenmez. `araclar/eklenti-uret.py` ondan `skills/captain/SKILL.md` üretir; `<!-- yalniz-klasor -->` arası kopyalanmaz.
+- Becerilerin başındaki "Beyin kökü" notu `${CLAUDE_PLUGIN_ROOT}` ile gerçek yolu verir. Klasör kurulumunda değişken açılmaz ve yollar eskisi gibi görelidir.
+- Oturum başı kancası, git pull ve merkeze sinyal yoktur; `.claude/settings.json` (izin yasakları, konuşma stili) eklentiyle gelmez.
+- Kullanıcılar değişikliği ancak `plugin.json` içindeki `version` artınca alır.
 
 ## Klasörler
 | Klasör | Ne işe yarar | Kim yazar |
@@ -20,6 +30,10 @@ Bu depo Captain'ın beynidir: karakter, kurallar, akışlar ve zevk. Kod değil,
 | `.mcp.json` | Context7 + Shopify Dev MCP (sürüm sabit); `enableAllProjectMcpServers` ile sorusuz açılır | merkez |
 | `.claude/skills/kurulum` | gerekli araç listesi; eksikleri Captain kendisi kurar | merkez |
 | `.claude/skills/i-have-adhd` | DEHB dostu cevap biçimi (MIT, ayghri/i-have-adhd); output style her zaman açık tutar | merkez |
+| `araclar/kur.sh`, `araclar/kur.ps1` | gerekli programları kurar, kurulu olanı atlar; Chrome iznini sormadan yazmaz | merkez |
+| `araclar/eklenti-uret.py` | eklenti metinlerini `CLAUDE.md`'den üretir (`--kontrol` ile güncelliği ölçer) | merkez |
+| `skills/captain/` | üretilen dosya, elle değiştirilmez | betik |
+| `.github/` | Windows'ta kurulum sınaması (GitHub Actions) | merkez |
 | `araclar/nabiz.py` | bilgisayar ve beyin durumu, güncelleme ve `DUYURU.md` duyurusu gelince masaüstü bildirimi, merkeze isimsiz açık-bilgisayar sinyali (ntfy); oturum başında kanca çalıştırır | merkez |
 | `DUYURU.md` | merkezden danışmanlara mesaj; en üste `## <kimlik> · <başlık>` eklenip push edilir | merkez |
 | `bilgi/30-web/tema-guncellemeleri.md` + `tema-guncelle` skill | yeni zip göndermeden temayı sürüm sürüm günceller | merkez |
@@ -29,7 +43,9 @@ Bu depo Captain'ın beynidir: karakter, kurallar, akışlar ve zevk. Kod değil,
 ## Değişiklik yolu
 1. Kurucu bir görseli beğenir/beğenmez → `zevk/<tür>/iyi|kotu/` altına görsel + bir satır neden.
 2. Tekrar eden ders → `bilgi/` ya da ilgili skill'e kural; `CLAUDE.md` 60 satırı geçmez.
-3. Merkez commit atar → danışmanların bir sonraki oturumu yeni kuralla açılır.
+3. `CLAUDE.md` ya da bir beceri değiştiyse: `python3 araclar/eklenti-uret.py`.
+4. Merkez commit atar → klasör kurulumunda bir sonraki oturum yeni kuralla açılır.
+5. Eklenti kullanıcılarına da gitsin istenirse `.claude-plugin/plugin.json` içindeki `version` artırılır (1.0.0 → 1.0.1); artmazsa eklentide hiçbir şey değişmez.
 
 ## Sınırlar
 - `claude -p` modunda masaüstü (fare/klavye) kontrolü yoktur; tarayıcı işleri Chrome araçlarıyla yapılır.

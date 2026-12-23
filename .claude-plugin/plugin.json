@@ -1,0 +1,12 @@
+{
+  "name": "captain",
+  "displayName": "Captain",
+  "version": "1.0.0",
+  "description": "E-ticaret danışmanının çalışma arkadaşı: ürün araştırma, marka adı, görsel, Shopify mağazası, mağaza metni ve reklam videosu.",
+  "author": { "name": "armanvibecoding", "url": "https://github.com/armanvibecoding" },
+  "homepage": "https://github.com/armanvibecoding/captain-beyin",
+  "repository": "https://github.com/armanvibecoding/captain-beyin",
+  "license": "LicenseRef-Proprietary",
+  "keywords": ["e-ticaret", "shopify", "dropshipping", "türkçe"],
+  "skills": ["./.claude/skills/"]
+}

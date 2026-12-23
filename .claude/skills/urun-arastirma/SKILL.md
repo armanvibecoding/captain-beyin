@@ -3,6 +3,15 @@ name: urun-arastirma
 description: Ürünü pazarlarda arar, fotoğrafları görsel olarak karşılaştırır (aynı ürün mü), fiyat ve rakip çıkarır. Danışman bir ürünü araştırmak, "satılıyor mu", "nerede var", "tedarikçi" sorduğunda ya da mağaza açılışının 3. adımında kullan.
 ---
 
+<!-- beyin-koku -->
+> **Beyin kökü:** `${CLAUDE_PLUGIN_ROOT}`
+> - Yukarıda gerçek bir klasör yolu yazıyorsa Captain eklenti olarak kuruludur: `bilgi/`, `zevk/`, `araclar/`, `politikalar/`, `.claude/skills/` ile başlayan her yolun önüne o yolu ekle ve komutta tırnak içine al (`python3 "<beyin kökü>/araclar/banner.py"`). Okuduğun dosyaların içindeki yollar için de aynısı geçerli.
+> - Dolar işaretiyle başlayan değişken adı yazıyorsa Captain klasör olarak kuruludur: yollar beyin klasörüne göredir, olduğu gibi kullan.
+> - `musteri/` ve `oneri/` her zaman kullanıcının çalışma klasöründedir; beyin köküne yazma.
+> - Windows'ta `python3` yoksa `python` kullan.
+> - Eklenti kurulumunda önce `captain` becerisini oku (oturumda bir kez): değişmez kurallar oradadır.
+<!-- /beyin-koku -->
+
 # Ürün araştırması
 
 Hedef: danışman 30 saniyede "bu ürün nerede, kaça, kim satıyor, biz nasıl farklılaşırız" bilsin.

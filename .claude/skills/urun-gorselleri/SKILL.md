@@ -3,6 +3,15 @@ name: urun-gorselleri
 description: Chrome'da ChatGPT ile ürün fotoğrafı, banner arka planı, logo ve favicon üretir, indirir, ölçer; banner başlığını araclar/banner.py ile basar. Ürün fotoğrafı, görsel, banner, logo, favicon istendiğinde ya da mağaza açılışının 6. adımında (alt ajan olarak) kullan.
 ---
 
+<!-- beyin-koku -->
+> **Beyin kökü:** `${CLAUDE_PLUGIN_ROOT}`
+> - Yukarıda gerçek bir klasör yolu yazıyorsa Captain eklenti olarak kuruludur: `bilgi/`, `zevk/`, `araclar/`, `politikalar/`, `.claude/skills/` ile başlayan her yolun önüne o yolu ekle ve komutta tırnak içine al (`python3 "<beyin kökü>/araclar/banner.py"`). Okuduğun dosyaların içindeki yollar için de aynısı geçerli.
+> - Dolar işaretiyle başlayan değişken adı yazıyorsa Captain klasör olarak kuruludur: yollar beyin klasörüne göredir, olduğu gibi kullan.
+> - `musteri/` ve `oneri/` her zaman kullanıcının çalışma klasöründedir; beyin köküne yazma.
+> - Windows'ta `python3` yoksa `python` kullan.
+> - Eklenti kurulumunda önce `captain` becerisini oku (oturumda bir kez): değişmez kurallar oradadır.
+<!-- /beyin-koku -->
+
 # Ürün görselleri
 
 Hedef: mağazada kullanılacak, birbirine ve temaya uyan görsel seti; danışman hiçbir şey seçmeden biter.

@@ -1,0 +1,12 @@
+{
+  "name": "captain-beyin",
+  "description": "Captain: e-ticaret danışmanının çalışma arkadaşı",
+  "owner": { "name": "armanvibecoding" },
+  "plugins": [
+    {
+      "name": "captain",
+      "source": "./",
+      "description": "Ürün araştırma, marka, görsel, Shopify mağazası ve reklam videosu akışları (Türkçe)"
+    }
+  ]
+}

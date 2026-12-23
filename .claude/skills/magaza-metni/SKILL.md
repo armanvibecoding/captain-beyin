@@ -3,6 +3,15 @@ name: magaza-metni
 description: Mağazanın tüm satış metnini (anasayfa, ürün sayfası, fayda kartları, karşılaştırma, SSS, ürün açıklaması) empatiyle ve yeterli uzunlukta yazar. Tema şablonundaki yer tutucuları doldurmadan önce, "yazıları yaz/düzelt", "açıklama yaz" denince ya da mağaza açılışının 6. adımında kullan.
 ---
 
+<!-- beyin-koku -->
+> **Beyin kökü:** `${CLAUDE_PLUGIN_ROOT}`
+> - Yukarıda gerçek bir klasör yolu yazıyorsa Captain eklenti olarak kuruludur: `bilgi/`, `zevk/`, `araclar/`, `politikalar/`, `.claude/skills/` ile başlayan her yolun önüne o yolu ekle ve komutta tırnak içine al (`python3 "<beyin kökü>/araclar/banner.py"`). Okuduğun dosyaların içindeki yollar için de aynısı geçerli.
+> - Dolar işaretiyle başlayan değişken adı yazıyorsa Captain klasör olarak kuruludur: yollar beyin klasörüne göredir, olduğu gibi kullan.
+> - `musteri/` ve `oneri/` her zaman kullanıcının çalışma klasöründedir; beyin köküne yazma.
+> - Windows'ta `python3` yoksa `python` kullan.
+> - Eklenti kurulumunda önce `captain` becerisini oku (oturumda bir kez): değişmez kurallar oradadır.
+<!-- /beyin-koku -->
+
 # Mağaza metni
 
 Hedef: Okuyan kişi ilk iki cümlede "bu benim" desin, sonra neden bu ürünü alması gerektiğini anlasın. Şablondaki yer tutucunun kısa olması metnin kısa olacağı anlamına gelmez. Kısa slogan ve tek satırlık özellik listesi reddedildi (kurucu, Nefuly).

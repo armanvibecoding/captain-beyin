@@ -3,6 +3,15 @@ name: magaza-acilis
 description: Yeni mağaza açılışı, adım adım. Danışman bir ürün (link, fotoğraf ya da ad) getirip mağaza kurmak, markalaştırmak ya da ürünü satışa hazırlamak istediğinde ya da oturum ilk açıldığında kullan.
 ---
 
+<!-- beyin-koku -->
+> **Beyin kökü:** `${CLAUDE_PLUGIN_ROOT}`
+> - Yukarıda gerçek bir klasör yolu yazıyorsa Captain eklenti olarak kuruludur: `bilgi/`, `zevk/`, `araclar/`, `politikalar/`, `.claude/skills/` ile başlayan her yolun önüne o yolu ekle ve komutta tırnak içine al (`python3 "<beyin kökü>/araclar/banner.py"`). Okuduğun dosyaların içindeki yollar için de aynısı geçerli.
+> - Dolar işaretiyle başlayan değişken adı yazıyorsa Captain klasör olarak kuruludur: yollar beyin klasörüne göredir, olduğu gibi kullan.
+> - `musteri/` ve `oneri/` her zaman kullanıcının çalışma klasöründedir; beyin köküne yazma.
+> - Windows'ta `python3` yoksa `python` kullan.
+> - Eklenti kurulumunda önce `captain` becerisini oku (oturumda bir kez): değişmez kurallar oradadır.
+<!-- /beyin-koku -->
+
 # Yeni mağaza açılışı
 
 Hedef: danışmanın ürünü için pazara uygun, dönüşüme göre kurulmuş, görselleri ve reklam videoları hazır bir Shopify mağazası. Danışman yalnız link verir ve seçim yapar; gerisini sen yürütürsün. Her adımın sonunda ilerlemeyi yaz ("2/8 bitti") ve `musteri/<marka>/DURUM.md`'ye tek satır ekle; oturum kopsa da kalınan yer belli olsun.

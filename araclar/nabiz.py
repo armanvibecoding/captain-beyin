@@ -5,10 +5,13 @@ Ayrıca:
 - DUYURU.md'deki yeni merkez duyurularını bir kez gösterir (masaüstü bildirimi + [duyuru] satırı).
 - Merkeze isimsiz bir "bu bilgisayar açık" sinyali yollar: rastgele kimlik, işletim sistemi, Claude ve
   beyin sürümü. Ad, e-posta, mağaza, dosya GÖNDERİLMEZ. Kapatmak için: CAPTAIN_NABIZ_KAPALI=1
+Eklenti (plugin) kurulumunda git güncellemesi yapılmaz ve sinyal KAPALIDIR; kullanıcı --sinyal-ac ile açar.
 
 Kullanım:
   python3 araclar/nabiz.py          # özet (oturum başında kanca çalıştırır)
   python3 araclar/nabiz.py --json   # makine okunur
+  python3 araclar/nabiz.py --eklenti                       # eklenti kurulumu: güncelleme yok, sinyal kapalı
+  python3 araclar/nabiz.py --sinyal-ac | --sinyal-kapat    # merkeze sinyal tercihi (~/.captain/sinyal)
 Mac, Windows ve Linux'ta yalnız Python standart kütüphanesiyle çalışır.
 """
 import json, os, platform, shutil, subprocess, sys, time
@@ -19,13 +22,24 @@ DURUM = Path.home() / ".captain" / "nabiz.json"
 KIMLIK = Path.home() / ".captain" / "kimlik"
 GORULEN = Path.home() / ".captain" / "duyuru-gorulen"
 SINYAL_KONU = "https://ntfy.sh/captain-nabiz-09c311055621"
+SINYAL_TERCIH = Path.home() / ".captain" / "sinyal"  # "acik" / "kapali"; dosya yoksa kurulum türünün varsayılanı
 SIS = platform.system()  # Darwin / Windows / Linux
 
 
-def calistir(komut, zaman=8):
+def eklenti_mi():
+    """Claude Code eklentisi olarak mı kurulu? Kuşkuda True: git'e ve ağa dokunmayan yol seçilir."""
+    kok = os.environ.get("CLAUDE_PLUGIN_ROOT")
+    return ("--eklenti" in sys.argv or bool(kok and Path(kok).resolve() == DEPO)
+            or any(a == "plugins" and b == "cache" for a, b in zip(DEPO.parts, DEPO.parts[1:])))
+
+
+EKLENTI = eklenti_mi()
+
+
+def calistir(komut, zaman=8, ortam=None):
     try:
-        r = subprocess.run(komut, capture_output=True, text=True, timeout=zaman,
-                           shell=isinstance(komut, str))
+        r = subprocess.run(komut, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           timeout=zaman, shell=isinstance(komut, str), env={**os.environ, **(ortam or {})})
         return r.stdout.strip() if r.returncode == 0 else ""
     except Exception:
         return ""
@@ -78,7 +92,7 @@ def chrome_acik():
 
 def guncelleme():
     """Beyin deposunu günceller; gelen değişikliklerin başlıklarını döndürür."""
-    if not (DEPO / ".git").exists() or not shutil.which("git"):
+    if EKLENTI or not (DEPO / ".git").exists() or not shutil.which("git"):
         return []
     g = ["git", "-C", str(DEPO)]
     calistir(g + ["fetch", "--quiet"], zaman=20)
@@ -88,17 +102,28 @@ def guncelleme():
     return [s for s in yeni.splitlines() if s][:5]
 
 
-def bildirim(baslik, metin):
-    metin = metin.replace('"', "'")[:180]
+def bildirim_komutu(baslik, metin):
+    """(komut, ortam). Metin komuta gömülmez, ayrı veri olarak geçer: kesme işareti, tırnak, $ ve ters bölü
+    komutu bozamaz (PowerShell ’ ve ‘ işaretlerini de tırnak saydığı için kaçırmak yetmez)."""
+    metin = metin[:180]
     if SIS == "Darwin":
-        calistir(["osascript", "-e", f'display notification "{metin}" with title "{baslik}"'])
-    elif SIS == "Windows":
-        calistir(["powershell", "-NoProfile", "-Command",
-                  "[void][Reflection.Assembly]::LoadWithPartialName('System.Windows.Forms');"
-                  "$n=New-Object System.Windows.Forms.NotifyIcon;$n.Icon=[System.Drawing.SystemIcons]::Information;"
-                  f"$n.Visible=$true;$n.ShowBalloonTip(6000,'{baslik}','{metin}','Info');Start-Sleep 7;$n.Dispose()"], zaman=12)
-    elif shutil.which("notify-send"):
-        calistir(["notify-send", baslik, metin])
+        return ["osascript", "-e", "on run argv", "-e", "display notification (item 1 of argv) with title (item 2 of argv)",
+                "-e", "end run", metin, baslik], {}
+    if SIS == "Windows":
+        return ["powershell", "-NoProfile", "-Command",
+                "Add-Type -AssemblyName System.Windows.Forms,System.Drawing;"
+                "$n=New-Object System.Windows.Forms.NotifyIcon;$n.Icon=[System.Drawing.SystemIcons]::Information;"
+                "$n.Visible=$true;$n.ShowBalloonTip(6000,$env:CAPTAIN_BASLIK,$env:CAPTAIN_METIN,'Info');"
+                "Start-Sleep 7;$n.Dispose()"], {"CAPTAIN_BASLIK": baslik, "CAPTAIN_METIN": metin}
+    if shutil.which("notify-send"):
+        return ["notify-send", "--", baslik, metin], {}
+    return None, {}
+
+
+def bildirim(baslik, metin):
+    komut, ortam = bildirim_komutu(baslik, metin)
+    if komut:
+        calistir(komut, zaman=15, ortam=ortam)
 
 
 def duyurular():
@@ -106,6 +131,7 @@ def duyurular():
     f = DEPO / "DUYURU.md"
     if not f.exists():
         return []
+    ilk = EKLENTI and not GORULEN.exists()
     gorulen = set(GORULEN.read_text().split()) if GORULEN.exists() else set()
     yeni, cur = [], None
     for satir in f.read_text(encoding="utf-8").splitlines():
@@ -119,12 +145,31 @@ def duyurular():
     if yeni:
         GORULEN.parent.mkdir(parents=True, exist_ok=True)
         GORULEN.write_text(" ".join(sorted(gorulen | {d["kimlik"] for d in yeni})))
-    return yeni
+    return yeni[:1] if ilk else yeni  # eklentide ilk açılış: yalnız en yeni duyuru, geçmiş yığılmaz
+
+
+def beyin_surumu():
+    """Eklentide sürüm numarası, klasörde commit."""
+    if EKLENTI:
+        try:
+            return json.loads((DEPO / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))["version"]
+        except Exception:
+            return ""
+    return calistir(["git", "-C", str(DEPO), "rev-parse", "--short", "HEAD"])[:10]
+
+
+def sinyal_acik():
+    if os.environ.get("CAPTAIN_NABIZ_KAPALI"):
+        return False
+    try:
+        return SINYAL_TERCIH.read_text().strip() == "acik"
+    except OSError:
+        return not EKLENTI
 
 
 def sinyal(s):
     """İsimsiz açık-bilgisayar sinyali; hata olursa sessiz geçer."""
-    if os.environ.get("CAPTAIN_NABIZ_KAPALI"):
+    if not sinyal_acik():
         return
     try:
         import secrets, urllib.request
@@ -133,13 +178,21 @@ def sinyal(s):
             KIMLIK.write_text(secrets.token_hex(4))
         govde = json.dumps({"id": KIMLIK.read_text().strip(), "os": s["sistem"],
                             "claude": (s["claude_surum"] or "")[:20],
-                            "beyin": calistir(["git", "-C", str(DEPO), "rev-parse", "--short", "HEAD"])[:10]})
+                            "beyin": beyin_surumu()})
         urllib.request.urlopen(urllib.request.Request(SINYAL_KONU, data=govde.encode(), method="POST"), timeout=5)
     except Exception:
         pass
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):  # Windows'ta çıktı yönlendirilince Türkçe harf hata vermesin
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    for bayrak, deger in (("--sinyal-ac", "acik"), ("--sinyal-kapat", "kapali")):
+        if bayrak in sys.argv:
+            SINYAL_TERCIH.parent.mkdir(parents=True, exist_ok=True)
+            SINYAL_TERCIH.write_text(deger)
+            print("merkeze sinyal: " + ("açık" if deger == "acik" else "kapalı"))
+            return
     simdi = int(time.time())
     eski = {}
     try:
@@ -158,6 +211,7 @@ def main():
         "bellek_gb": bellek_gb(),
         "chrome_acik": chrome_acik(),
         "claude_surum": calistir(["claude", "--version"]) or None,
+        "kurulum": "eklenti" if EKLENTI else "klasör",
         "beyin_guncellemesi": guncelleme(),
     }
     DURUM.parent.mkdir(parents=True, exist_ok=True)

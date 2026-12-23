@@ -3,6 +3,15 @@ name: tema-guncelle
 description: Danışmanın mağazasındaki Master Tema'ya merkezin yayınladığı güncellemeleri (bilgi/30-web/tema-guncellemeleri.md) uygular. "Tema güncellemesi", "duyurudaki tema değişikliği", "temayı yeni sürüme getir" denince ya da nabızda tema güncellemesi duyurusu gelince kullan.
 ---
 
+<!-- beyin-koku -->
+> **Beyin kökü:** `${CLAUDE_PLUGIN_ROOT}`
+> - Yukarıda gerçek bir klasör yolu yazıyorsa Captain eklenti olarak kuruludur: `bilgi/`, `zevk/`, `araclar/`, `politikalar/`, `.claude/skills/` ile başlayan her yolun önüne o yolu ekle ve komutta tırnak içine al (`python3 "<beyin kökü>/araclar/banner.py"`). Okuduğun dosyaların içindeki yollar için de aynısı geçerli.
+> - Dolar işaretiyle başlayan değişken adı yazıyorsa Captain klasör olarak kuruludur: yollar beyin klasörüne göredir, olduğu gibi kullan.
+> - `musteri/` ve `oneri/` her zaman kullanıcının çalışma klasöründedir; beyin köküne yazma.
+> - Windows'ta `python3` yoksa `python` kullan.
+> - Eklenti kurulumunda önce `captain` becerisini oku (oturumda bir kez): değişmez kurallar oradadır.
+<!-- /beyin-koku -->
+
 # Tema güncelleme
 
 Hedef: danışmanın temasını yeni zip yüklemeden en son sürümle aynı hale getirmek; canlı temaya dokunmadan.

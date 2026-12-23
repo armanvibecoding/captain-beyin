@@ -3,6 +3,15 @@ name: reklam-videosu
 description: Ürün için AI reklam videosu üretir; konu, metin, ses ve yazı stili danışman onayından geçmeden kredi harcamaz. Reklam videosu, ürün videosu, Reels/TikTok videosu istendiğinde ya da mağaza açılışının 7. adımında kullan.
 ---
 
+<!-- beyin-koku -->
+> **Beyin kökü:** `${CLAUDE_PLUGIN_ROOT}`
+> - Yukarıda gerçek bir klasör yolu yazıyorsa Captain eklenti olarak kuruludur: `bilgi/`, `zevk/`, `araclar/`, `politikalar/`, `.claude/skills/` ile başlayan her yolun önüne o yolu ekle ve komutta tırnak içine al (`python3 "<beyin kökü>/araclar/banner.py"`). Okuduğun dosyaların içindeki yollar için de aynısı geçerli.
+> - Dolar işaretiyle başlayan değişken adı yazıyorsa Captain klasör olarak kuruludur: yollar beyin klasörüne göredir, olduğu gibi kullan.
+> - `musteri/` ve `oneri/` her zaman kullanıcının çalışma klasöründedir; beyin köküne yazma.
+> - Windows'ta `python3` yoksa `python` kullan.
+> - Eklenti kurulumunda önce `captain` becerisini oku (oturumda bir kez): değişmez kurallar oradadır.
+<!-- /beyin-koku -->
+
 # Reklam videosu
 
 Hedef: izleyenin ilk saniyede durduğu, gerçek bir ev anı gibi görünen, AI olduğu belli olmayan, ürünü satın aldıran 3 video. Kurucu son reddi (2026-12-19): konuşmasız + yalnız stok müzik + siyah kutu/sarı kelime yazı = "AI slop". Bu akış o hataları kapıyla önler.
