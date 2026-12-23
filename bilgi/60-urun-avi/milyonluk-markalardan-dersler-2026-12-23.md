@@ -38,3 +38,15 @@ ALMA:
 |---|---|---|
 | Video | Durdum mu, güldüm mü, kime gönderirim? | Kanca kaçıncı saniyede, hangi duygu, aynı fikir benim ürünümde nasıl olur? |
 | Site | Ne bu, kaça, ne zaman gelir, güvenir miyim? | İlk ekranda ne eksik, düğme nerede, videodaki söz sayfada devam ediyor mu? |
+
+## Aynı akşam Keşfet'te izlenen 27 yeni video (telefon, 23 Ara 2026)
+İzlenme ekrandan okundu; satış bilinmiyor.
+- **İzlenme ürün demek değil.** 40,9 ve 51,3 milyonluk iki video yapay zekâ içerik üreticisinindi, satılan ürün yoktu. 17,9 milyonluk video evde yapılan bir oyundu. Önce profili aç: ne satıyor?
+- **Tek patlak mı, tekrar mı?** Bir hesapta 9 milyonluk videonun yanındakiler 390 ile 2.608 arasındaydı. Bir başkasında sabitlenen üç video 28, 31 ve 18 milyondu. İkincisi çok daha güçlü kanıt.
+- **Takipçi şart değil.** 8.595 takipçili hesap 2,9 milyon, yalnız 11 gönderisi olan yeni bir hesap 82,5 ve 11,6 milyon aldı.
+- **Aynı ürünü iki hesap satıyor, sonuç farklı.** Çok bıçaklı makasın biri "Comment CHOP", öteki yalnız kesme görüntüsüyle geldi. Farkı kanca ve çekim yapıyor.
+- **Kalıp dile göre çevriliyor.** "The Problem / The Solution" Almancada "Das Problem / Die Lösung", İspanyolcada "La solución" olarak karşıma çıktı. Yeni pazarda önce kanıtlı kalıbı o dile taşı.
+- **Yorum okuma:** "link", ürün adı, "I need this" satın alma isteğidir. Yalnız gülen yüz varsa eğlence videosudur.
+- **Bağlantı başka ürüne gidiyorsa** satıcı o ürünü bırakmış olabilir (25,6 milyonluk yastığın bağlantısı başka ürüne açılıyordu). Nedenini araştırmadan aynı ürüne girme.
+- **Marka logolu ürün** (araba logosu) kopyalama.
+- Mağazada AL: üründe paket seçimi + teslim günü + iade süresi aynı ekranda; açılış sorusu e-posta istemek yerine "kimin için?" diye soruyor. ALMA: ürün viral ama bütün paketler "tükendi" ve üstte geri sayım hâlâ dönüyor; ana sayfa tek ekran ve bir düğmeden ibaret, fiyat yok.
