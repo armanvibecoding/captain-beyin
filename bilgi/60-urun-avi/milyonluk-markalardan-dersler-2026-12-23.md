@@ -51,20 +51,66 @@ ALMA:
 - **Marka logolu ürün** (araba logosu) kopyalama.
 - Mağazada AL: üründe paket seçimi + teslim günü + iade süresi aynı ekranda; açılış sorusu e-posta istemek yerine "kimin için?" diye soruyor. ALMA: ürün viral ama bütün paketler "tükendi" ve üstte geri sayım hâlâ dönüyor; ana sayfa tek ekran ve bir düğmeden ibaret, fiyat yok.
 
-## 96 viral mağazanın telefon ölçümü (23 Ara 2026)
-Milyonluk videosu olan hesapların siteleri 390 px telefonda açıldı; 96 sayfa yüklendi. Sayılar sayfadaki yazıdan otomatik sayıldı, satış verisi değildir.
-İlk 83 sayfada:
-- Ücretsiz kargo yazısı %61 · paket teklifi %51 · sık sorulan sorular %51 · geri sayım/acele yazısı %22 · "az kaldı" %11.
-- Sepete ekle düğmesi bulunan 47 sayfada düğme ortanca 1.338. pikselde: yaklaşık bir buçuk ekran aşağıda. Yalnız 3 sayfada ilk ekranda. **Ders: üstte ya da altta sabit satın al düğmesi kolay kazanılacak fark.**
-- Sayfa boyu ortanca 8 telefon ekranı.
+## 95 viral mağazanın ürün sayfası, baştan sona okundu (23 Ara 2026)
+Milyonluk videosu olan hesapların ürün sayfaları telefonda ABD müşterisi gibi açıldı; 87'si okunabildi. Satış rakamı görülmedi: bunlar "ne yapıyorlar" bilgisidir, "bu yüzden satıyor" kanıtı değildir.
 
-### İyi mağazaların ilk ekranı aynı sırayı izliyor
-1. Ürün tek başına, düz zeminde, büyük. 2. Altında küçük fotoğraflar (kullanım, ölçü, kutu). 3. Yıldız + yorum sayısı. 4. Ürünün adı ne işe yaradığını söylüyor. 5. Üç kısa fayda satırı. 6. Fiyat ve paket seçimi.
+### Sayılar
+- Paket teklifi %60 · soru-cevap %79 · ücretsiz kargo %67 · para iade ya da iade garantisi %54 · teslim tarihi ya da süresi %46 · "az kaldı" %32 · süre baskısı %29.
+- Sepet düğmesi ortanca 1.317. pikselde (bir buçuk ekran aşağıda); yalnız 4 sayfada ilk ekranda. Yarısı bunu altta sabit düğmeyle çözüyor.
+- Kataloglar küçük: yarısında 5 ya da daha az kayıt var, buna kargo koruması gibi ekler de dahil.
+
+### 1. Teklif: adet değil, sebep sat
+- Ortanca indirim: ikinci pakette ürün başı %12, en büyük pakette %20 (25 mağaza). İkinci ürünü eklemek çoğunlukla ilkinin %50-80'i kadar ek para istiyor.
+- En iyi paketler içeriğe göre: "3 dünya, 12 dünya, 20 dünya" (dünya başına fiyat yazılı), "Başlangıç, Sezon, Kulüp". Aynı üründen beş tane isteyen az, daha dolu set isteyen çok olabilir.
+- Paket adı kime olduğunu söylüyor: "biri sana, biri en çok aradığın kişiye", "her arabaya bir tane", "biri eve, biri yanına".
+- **Bozuk merdiven sık:** en az 4 mağazada paket ya hiç indirim vermiyor ya da büyük pakette ürün başı fiyat yeniden yükseliyor. Bir başkasında "1 alana 1" yazıyor ama iki ürünün fiyatı tek ürünün iki katından yalnız %3 ucuz. **Yayından önce her paketin fiyatını adede böl.**
+- Ek satış (kargo koruması 3-8 $, öncelikli hazırlık 3-7 $, sürpriz kutu 7-20 $) yaygın. Bazılarında kutucuk baştan işaretli geliyor: 39,90 $'lık paketin düğmesinde 46,60 $ yazıyor. Müşteri bunu ödeme ekranında fark ederse güven gider. **Kutucuk boş gelsin.**
+
+### 2. Sayfa sırası: müşterinin aklındaki soru sırası
+1. Bu ne ve bende ne değişir? Sonucu söyleyen başlık.
+2. Bana uyar mı? Uyum sorusu paketten önce: hangi araba, hangi fiş, köpeğin kilosu, bebeğin yaşı.
+3. Kaç para, ne zaman gelir? Fiyatın yanında gün yazılı.
+4. Derdimi anlıyor mu? İyi örnek: "kollar yolda, bir saat rahat, öğleden sonra değil, bacağını koyacak yer yok, sonunda başka yere geçiyorsun".
+5. Nasıl çalışıyor? En çok 3 adım.
+6. Alıştığımdan farkı ne? Dürüst tablo: rakip sütununda "bazen" yazabilen marka daha inandırıcı.
+7. Asıl itirazım ne? "Pilli mi?", "Kedim gerçekten kullanır mı?", "Gerçek ayakkabı mı, şaka mı?", "Karşıdaki beni duyar mı?"
+8. Olmazsa ne olur? İade ve hasar cevabı.
+
+### 3. Dürüstlük satışa engel değil
+- "Noel'den önce gelmesi garanti değil", "müzik yüklü gelmez, siz eklersiniz", "yenidoğana büyük gelir", "yalnız ABD'ye gönderiyoruz". Bunu yazan sayfa iadeyi ve kızgın mesajı baştan azaltır.
+
+### 4. Müşteri nerede "bu dolandırıcı mı?" der
+- Yorum başka üründen: tost makinesinin altında "prensesler için", kedi yatağında "yavru köpeğe uygun mu?", ısıtmalı bornozda "bu battaniye".
+- Kopyalanan sayfada başka bir ürünün adı kalmış.
+- Mağazanın ilk ürünü 9-20 gün önce açılmış, yanında binlerce yorum yazıyor. Aynı sayfada iki farklı yorum sayısı var.
+- Yorumda "verdiğim en iyi 70 dolar" yazıyor, ürün 90 dolar.
+- Hediye listesinde olmayan hediyeyi soru-cevap anlatıyor.
+- Temadan kalan kutu: "GIF ya da video ekleyin", "Collapsible content", "Translation missing" (87 sayfanın 8'inde bu tür kalıntı var).
+- **Kural: ürün değişince sayfanın tamamı baştan okunur; eski ürünün adı aranır.**
+
+### 5. Video ile sayfa aynı şeyi söylemeli
+- 7 haftada en az 5 hesap bambaşka ürüne geçmiş: evcil hayvan kurutucusundan oyun konsoluna, cam filminden lambaya. Eski milyonluk video profilde duruyorsa o videodan gelen müşteri aradığını bulamaz.
+- Ders: ürün değişiyorsa sabit videoyu ve profil bağlantısını aynı gün değiştir; eski ürün satılıyorsa onu da bağlantıda tut.
+- Video "koşucular için" diyorsa sayfanın ilk cümlesi de koşucuya konuşsun. Çoğu sayfa kimliği videoda bırakıp yalnız ürün adıyla açılıyor.
+
+### 6. Aynı hesapların 116 videosu
+- Süre ortanca 12 saniye; %80'i 15 saniye ya da altı. Yaklaşık yarısı yorum yazdırıyor ("şunu yaz, linki göndereyim").
+- "Bunu şuna gösterme" kancasında beğeni başına paylaşım en yüksek (0,83); problem-çözümde en düşük (0,37). İzlenme ortancası ise yazısız, tek bakışta anlaşılan videoda en yüksek (5,1 milyon). Gruplar 10-18 video, ipucu say.
+- Pratik: yayılmak için kimliğe seslen ("koşucu arkadaşına gösterme"), geniş kitle için yazısız ve şaşırtan tek görüntü dene.
+
+### Mağaza kurarken yapılacaklar
+1. Sepet düğmesi altta sabit; fiyat, teslim günü ve iade cümlesi ona yakın.
+2. Uyum sorusu paketin üstünde.
+3. En çok 3 paket; ad kime olduğunu söyler; birim fiyat her adımda düşer.
+4. Baştan işaretli ek ücret yok.
+5. Problem bölümü müşterinin günlük cümleleriyle.
+6. Soru-cevabın ilk sorusu asıl itiraz; kargo sonra.
+7. Yayından önce eski ürün adı, boş kutu ve yabancı dil araması.
+
+### İlk ekranda görülenler (önceki turdan, geçerli)
 - Başlık sonucu söylüyor: "5 saniyede kum kabı temizliği", "araba koltuğun artık bulut". Ürün adı tek başına başlık değil.
 - Ön siparişte dürüst takvim: 1. parti bitti, 2. parti açık, teslim ayı yazılı. Acele hissi gerçek bilgiden geliyor.
-- Paket adı müşterinin ağzından: "bir çift sana, bir çift arkadaşına".
 
-### Zayıf ilk ekranlar
 - Marka selamı ("... mağazasına hoş geldiniz") ürünün önüne geçiyor; ne satıldığı anlaşılmıyor.
 - E-posta kutusu, çark, çerez penceresi ürünü kapatıyor. Aynı anda sohbet balonu ve sabit şerit de varsa ekranın yarısı gidiyor.
 - 71 milyon izlenen videonun ana sayfasında doldurulmamış, yabancı dilde boş tema kutusu duruyordu. 3,8 milyonluk bir başka hesabın ana sayfasında "çok yakında" yazıyordu. **Profil bağlantısı ürün sayfasına gitmeli; ana sayfa da boş bırakılmamalı.**
