@@ -23,6 +23,8 @@ claude plugin install captain@captain-beyin
 
 Sonra Claude Code kapatılıp açılır. Windows'ta "git bulunamadı" hatası çıkarsa önce `winget install Git.Git`, sonra terminali kapatıp açıp aynı iki komut.
 
+İki yardımcı bağlantı ilk açılışta internetten iner; ilk oturumda "bağlanamadı" yazarsa Claude'u bir kez daha açın.
+
 **Kontrol:** `claude plugin list` çıktısında `captain@captain-beyin` ve `enabled` yazmalı. Ardından kullanıcı "Captain, yeni mağaza açalım" yazar.
 
 **Tarayıcı işleri için:** Chrome'a "Claude" uzantısı eklenir (kullanıcı ekler) ve Claude `claude --chrome` ile açılır.

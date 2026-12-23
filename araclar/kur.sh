@@ -47,6 +47,11 @@ bak "ffmpeg" ffmpeg brew install ffmpeg
 bak "Google Chrome" Chrome brew install --cask google-chrome
 bak "Shopify CLI" shopify npm install -g @shopify/cli@latest
 
+if [ $KONTROL = 0 ] && var npx && var python3; then
+  echo "[bilgi]   Yardımcı bağlantılar (Context7, Shopify Dev) indiriliyor; ilk seferde 1-3 dakika sürebilir"
+  python3 "$D/mcp-hazirla.py" || EKSIK=1
+fi
+
 if ! bash "$D/indirme-izni.sh" --kontrol | grep -q "izin yok"; then echo "[var]     Chrome toplu indirme izni"
 elif [ $KONTROL = 1 ]; then echo "[eksik]   Chrome toplu indirme izni (isteğe bağlı)"
 elif onay "$CHROME" "Captain; ChatGPT, Flow, Gemini ve ElevenLabs'ten art arda dosya indirsin diye Chrome'a izin yazayım mı?"; then bash "$D/indirme-izni.sh"

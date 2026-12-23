@@ -70,7 +70,30 @@ jobs:
         run: python .github/sinama/bildirim.py
       - name: MCP açılış süresi
         if: always()
-        run: python .github/sinama/mcp-sure.py
+        run: python araclar/mcp-hazirla.py 3
       - name: Eklenti ve klasör kurulumu
         if: always()
         run: python .github/sinama/sina.py "${{ github.repository }}#${{ github.ref_name }}" .
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    env:
+      CAPTAIN_NABIZ_KAPALI: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Boş kullanıcı klasörü ve Claude Code
+        run: |
+          EV="$RUNNER_TEMP/Bos Kullanici"; mkdir -p "$EV"
+          echo "SINAMA_EV=$EV" >> "$GITHUB_ENV"; echo "$EV/.local/bin" >> "$GITHUB_PATH"
+          curl -fsSL https://claude.ai/install.sh | HOME="$EV" bash
+      - name: kur.sh (yalnız bakma, kurma, ikinci çalıştırma)
+        run: |
+          izin() { defaults read com.google.Chrome AutomaticDownloadsAllowedForUrls >/dev/null 2>&1; }
+          echo "--- 1. yalnız bakma"; bash araclar/kur.sh --kontrol || echo "çıkış $?"
+          echo "--- 2. kurma, Chrome için cevap yok"; bash araclar/kur.sh </dev/null || echo "çıkış $?"
+          if izin; then echo "KALDI: onaysız Chrome izni yazıldı"; exit 1; else echo "GEÇTİ: onay yokken Chrome ayarı değişmedi"; fi
+          echo "--- 3. ikinci çalıştırma, Chrome izni evet"; bash araclar/kur.sh --chrome-izni evet </dev/null
+          izin && echo "GEÇTİ: onayla yazıldı"
+      - name: Eklenti ve klasör kurulumu
+        if: always()
+        run: python3 .github/sinama/sina.py "${{ github.repository }}#${{ github.ref_name }}" .

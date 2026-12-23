@@ -50,6 +50,15 @@ Bak 'ffmpeg' { Calisiyor 'ffmpeg', '-version' } 'winget' { WingetKur 'Gyan.FFmpe
 Bak 'Google Chrome' { ChromeVar } 'winget' { WingetKur 'Google.Chrome' }
 Bak 'Shopify CLI' { Calisiyor 'shopify.cmd', 'version' } 'npm.cmd' { npm.cmd install -g '@shopify/cli@latest' | Out-Host }
 
+if (-not $Kontrol) {
+  $py = @('python', 'python3') | Where-Object { Calisiyor $_, '-V' } | Select-Object -First 1
+  if ($py -and (Calisiyor 'npx.cmd', '-v')) {
+    '[bilgi]   Yardımcı bağlantılar (Context7, Shopify Dev) indiriliyor; ilk seferde 1-3 dakika sürebilir'
+    & $py (Join-Path $PSScriptRoot 'mcp-hazirla.py') | Out-Host
+    if ($LASTEXITCODE) { $script:eksik = 1 }
+  }
+}
+
 $izin = Join-Path $PSScriptRoot 'indirme-izni.ps1'
 if ((& $izin -Kontrol) -match ': var') { '[var]     Chrome toplu indirme izni' }
 elseif ($Kontrol) { '[eksik]   Chrome toplu indirme izni (isteğe bağlı)' }

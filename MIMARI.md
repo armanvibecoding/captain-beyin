@@ -31,6 +31,7 @@ Bu depo Captain'ın beynidir: karakter, kurallar, akışlar ve zevk. Kod değil,
 | `.claude/skills/kurulum` | gerekli araç listesi; eksikleri Captain kendisi kurar | merkez |
 | `.claude/skills/i-have-adhd` | DEHB dostu cevap biçimi (MIT, ayghri/i-have-adhd); output style her zaman açık tutar | merkez |
 | `araclar/kur.sh`, `araclar/kur.ps1` | gerekli programları kurar, kurulu olanı atlar; Chrome iznini sormadan yazmaz | merkez |
+| `araclar/mcp-hazirla.py` | `.mcp.json`'daki bağlantıları önceden indirir, yanıt süresini ölçer; kur betikleri çağırır | merkez |
 | `araclar/eklenti-uret.py` | eklenti metinlerini `CLAUDE.md`'den üretir (`--kontrol` ile güncelliği ölçer) | merkez |
 | `skills/captain/` | üretilen dosya, elle değiştirilmez | betik |
 | `.github/` | Windows'ta kurulum sınaması (GitHub Actions) | merkez |
