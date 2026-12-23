@@ -27,7 +27,7 @@ Danışman bunların birkaçını tek mesajda verdiyse o soruları atla, sırada
 - Neden: ürünü, sayfaları ve temayı danışman yerine sen koyacaksın.
 - Önce danışmana aynen söyle: "Shopify panelini bağlayacağım. Açılan sayfada kendi mağazanı seçip onayla. Her mağaza için ayrı bağlantı yapılır."
 - `claude mcp add --transport http shopify-<marka> https://setup.shopify.com/mcp` komutunu SEN çalıştır. `claude mcp login` Claude'un içinden çalışmaz (etkileşimli terminal ister), deneme.
-- Sonra danışmana tek mesajda şu adımları ver: Claude'u kapat, `claude --continue --chrome` ile aç · `/mcp` yaz · `shopify-<marka>` satırını seç, Authenticate'e bas · açılan sayfada mağazanı seçip onayla (sayfa yaklaşık 5 dakikada kapanır) · dön, "devam" yaz.
+- Sonra danışmana tek mesajda şu adımları ver: Claude'u kapat, `claude --continue` ile aç (tek komut kurulu değilse sonuna `--chrome` ekle) · `/mcp` yaz · `shopify-<marka>` satırını seç, Authenticate'e bas · açılan sayfada mağazanı seçip onayla (sayfa yaklaşık 5 dakikada kapanır) · dön, "devam" yaz.
 - "connected" yazısı giriş yapıldığını göstermez; `Auth` satırına bak ya da mağaza adını oku. Okuyamıyorsan giriş tamamlanmamıştır.
 - Her mağaza için ayrı bağlantı kurulur. Bir bağlantıyı başka mağazaya çevirme; ikinci mağazada yeni ad ver.
 - Bağlanınca mağaza adını ve adresini oku, "Bu mağaza mı?" diye sor. Yanıt gelmeden yazma.
