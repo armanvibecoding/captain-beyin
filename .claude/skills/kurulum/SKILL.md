@@ -44,7 +44,7 @@ Aşağıdaki tablo betiğin yapamadığı bir şey kalırsa tek tek bakmak için
 Homebrew yoksa önce: `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"` (yönetici parolası ister → danışman yazar).
 
 ## Adımlar
-0. İlk kurulumda önce hızlı yolu çalıştır. Chrome izni için tek soru sor ("ChatGPT, Flow, Gemini ve ElevenLabs'ten art arda dosya indirebilmem için Chrome'a izin yazayım mı?"). Klasör kurulumunda tek komut kısa yolunu da yaz ve bitince söyle: "Terminali kapatıp aç, bundan sonra yalnız `claude` yaz." Eklenti kurulumunda tek komut kısa yolu gerekmez; Chrome bağlantısı için `claude --chrome` ile açılır.
+0. İlk kurulumda önce hızlı yolu çalıştır. Chrome izni için tek soru sor; mağaza açılışındaysan bu soruyu ilk mesajda değil, görsel adımına gelince sor ("ChatGPT, Flow, Gemini ve ElevenLabs'ten art arda dosya indirebilmem için Chrome'a izin yazayım mı?"). Klasör kurulumunda tek komut kısa yolunu da yaz ve bitince söyle: "Terminali kapatıp aç, bundan sonra yalnız `claude` yaz." Eklenti kurulumunda tek komut kısa yolu gerekmez; Chrome bağlantısı için `claude --chrome` ile açılır.
 1. Denetim sütununu sırayla çalıştır; eksikleri listele ("3 eksik var").
 2. Eksikleri sırayla kur; her kurulumdan sonra denetimi yeniden çalıştır. Geçmeyen için tek alternatif dene, yine olmazsa danışmana ne denediğini tek satırla yaz.
 3. Sonuç: "hepsi hazır" ya da eksik kalan + nedeni.

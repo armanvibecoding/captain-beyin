@@ -92,4 +92,6 @@ b{{align-self:flex-start;font:600 {G*0.017:.0f}px '{x.govde}',sans-serif;backgro
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):  # Windows'ta Türkçe harf ve ₺ hata vermesin
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     main()
