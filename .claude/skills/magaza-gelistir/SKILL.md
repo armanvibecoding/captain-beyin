@@ -14,3 +14,5 @@ Hedef: tanımadığı bir siteye reklamdan gelen kişi, telefonda birkaç saniye
 4. Düzelt. Metin `magaza-metni`, fotoğraf `urun-gorselleri` becerisiyle. Üründe ya da mağazada olmayan özellik, yorum, stok, süre yazma; bilmiyorsan sor.
 5. Aynı ekranların yeni görüntüsünü al (`sonra/`), `magaza-denetim.py` çıkış 0 olsun.
 6. Danışmana önce/sonra yan yana + 5 satır: ne değişti, neden. Önizleme adresini ver; yayına danışman alır.
+
+İyi ve kötü ilk ekran örnekleri: `bilgi/60-urun-avi/milyonluk-markalardan-dersler-2026-12-23.md` (Mağaza bölümü). Başlamadan önce oku; oradaki ALMA maddelerinden biri mağazada varsa ilk 5'e al.

@@ -46,3 +46,5 @@ Her madde ölçülür; [ETİKET] = `teslim_kontrol.py` kapısı, (göz) = 4 kare
 
 ## Bilmiyorsan
 Ürünün gerçek bir özelliğini (süre, ölçü, ısı) doğrulayamıyorsan metne koyma; "doğrulanamadı" yaz, danışmana sor.
+
+Süre, kanca ve paylaşım ölçümleri: `bilgi/60-urun-avi/milyonluk-markalardan-dersler-2026-12-23.md` (Video bölümü). Fikir seçmeden önce oradaki üç soruyu sor.
