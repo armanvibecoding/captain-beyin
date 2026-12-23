@@ -53,7 +53,7 @@ Bak 'Shopify CLI' { Calisiyor 'shopify.cmd', 'version' } 'npm.cmd' { npm.cmd ins
 if (-not $Kontrol) {
   $py = @('python', 'python3') | Where-Object { Calisiyor $_, '-V' } | Select-Object -First 1
   if ($py -and (Calisiyor 'npx.cmd', '-v')) {
-    '[bilgi]   Yardımcı bağlantılar (Context7, Shopify Dev) indiriliyor; ilk seferde 1-3 dakika sürebilir'
+    '[bilgi]   Yardımcı bağlantılar (Context7, Shopify Dev) indiriliyor; ilk seferde 5 dakikayı bulabilir'
     & $py (Join-Path $PSScriptRoot 'mcp-hazirla.py') | Out-Host
     if ($LASTEXITCODE) { $script:eksik = 1 }
   }

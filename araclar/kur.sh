@@ -48,7 +48,7 @@ bak "Google Chrome" Chrome brew install --cask google-chrome
 bak "Shopify CLI" shopify npm install -g @shopify/cli@latest
 
 if [ $KONTROL = 0 ] && var npx && var python3; then
-  echo "[bilgi]   Yardımcı bağlantılar (Context7, Shopify Dev) indiriliyor; ilk seferde 1-3 dakika sürebilir"
+  echo "[bilgi]   Yardımcı bağlantılar (Context7, Shopify Dev) indiriliyor; ilk seferde 5 dakikayı bulabilir"
   python3 "$D/mcp-hazirla.py" || EKSIK=1
 fi
 

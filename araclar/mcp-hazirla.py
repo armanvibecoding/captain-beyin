@@ -18,7 +18,7 @@ for ad, m in json.loads((Path(__file__).resolve().parents[1] / ".mcp.json").read
                              stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
         p.stdin.write(ISTEK); p.stdin.flush()
         satir = []
-        o = threading.Thread(target=lambda: satir.append(p.stdout.readline()), daemon=True); o.start(); o.join(180)
+        o = threading.Thread(target=lambda: satir.append(p.stdout.readline()), daemon=True); o.start(); o.join(600)
         tamam = bool(satir and "serverInfo" in satir[0])
         print(f"{ad:12} {tur}. açılış {time.time() - t:6.1f} sn  {'yanıt verdi' if tamam else 'YANIT YOK'}", flush=True)
         hata |= not tamam
