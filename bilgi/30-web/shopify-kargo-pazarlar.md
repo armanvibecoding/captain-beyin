@@ -9,3 +9,4 @@ Shopify kargoyu 1 Ekim 2026'dan itibaren kademeli olarak Pazarlar'a taşıyor (s
 5. İzin yoksa (`write_markets`) aynı işi Chrome ile Pazarlar > ülke > Kargo'dan yap.
 
 Yeni mağazada varsayılan ücretsiz değildir (ölçülen: Standart 116 TL, Hızlı 299 TL). Sayfada "ücretsiz kargo" yazmadan önce bunu düzelt. Hızlı seçeneğin kalıp kalmayacağını danışmana sor.
+- Kargo formundaki **Müşteriye bildir** düğmesi yeni mağazada kapalı gelir: ilk siparişte aç, yoksa müşteriye takip linki gitmez.

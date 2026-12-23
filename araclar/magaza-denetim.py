@@ -410,12 +410,21 @@ def k_dolu_ana(ev, _):
     return (not sorun), "; ".join(sorun) or "%d bölüm, %d fotoğraf, sonda satın alma yolu var" % (len(b), len(foto))
 
 
+def k_hazir_soz(ev, _):
+    """Temayla gelen örnek sözler: danışman teyit edip kendi koşuluyla değiştirmeden yayına çıkamaz."""
+    rx = (r"16:00'ya kadar verilen sipariş aynı gün yolda|30 gün içinde iade, kargo bizden|30 gün koşulsuz iade garantisi|"
+          r"kargo bizden, paran 3 iş gününde iade|Satmadan önce kendi evimizde denedik|Orders before 4 pm leave the same day")
+    bulunan = sorted({x for h in ev["ham"] for x in re.findall(rx, metin_temiz(h).replace("\u2019", "'"), re.I)})
+    return (not bulunan), ("temanın örnek sözü duruyor, danışmana sorup gerçek koşulla değiştir: " + "; ".join(bulunan)) if bulunan else "temadan kalan örnek söz yok"
+
+
 KONTROLLER = [("Menü", k_menu), ("Footer", k_footer), ("Fiyat biçimi", k_fiyat),
               ("Kesik çizgi", k_kesik), ("Metin uzunluğu", k_metin),
               ("Yer tutucu", k_yertutucu), ("Galeri ilk görsel", k_gorsel),
               ("Mağaza adı", k_ad), ("Dil karışması", k_dil), ("Karşılaştırma", k_karsilastirma),
               ("Tekrar eden fotoğraf", k_tekrar_foto), ("Tekrar eden bölüm", k_tekrar_bolum),
-              ("Logo", k_logo), ("Kayan şerit", k_serit), ("Dolu ana sayfa", k_dolu_ana)]
+              ("Logo", k_logo), ("Kayan şerit", k_serit), ("Dolu ana sayfa", k_dolu_ana),
+              ("Temadan kalan söz", k_hazir_soz)]
 
 
 def linkle(h):
