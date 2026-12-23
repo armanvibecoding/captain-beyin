@@ -1,0 +1,73 @@
+name: eklenti-sinama
+on:
+  push:
+    branches: [eklenti]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      CAPTAIN_NABIZ_KAPALI: "1"
+      PYTHONUTF8: "1"
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+      - name: Boş kullanıcı klasörü ve Claude Code
+        run: |
+          $ev = "$env:RUNNER_TEMP\Bos Kullanici"
+          New-Item -ItemType Directory "$ev\AppData\Roaming\npm" -Force | Out-Null
+          "SINAMA_EV=$ev" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+          $env:USERPROFILE = $ev; $env:HOME = $ev
+          irm https://claude.ai/install.ps1 | iex
+          "$ev\.local\bin" | Out-File $env:GITHUB_PATH -Append -Encoding utf8
+          & "$ev\.local\bin\claude.exe" --version
+      - name: Manifest ve üretilen metinler
+        run: |
+          claude plugin validate .
+          if ($LASTEXITCODE) { exit 1 }
+          python araclar/eklenti-uret.py --kontrol
+      - name: kur.ps1 (yalnız bakma, kurma, ikinci çalıştırma)
+        if: always()
+        run: |
+          $PSVersionTable.PSVersion.ToString()
+          winget --version
+          '--- 1. yalniz bakma'
+          powershell -NoProfile -ExecutionPolicy Bypass -File araclar\kur.ps1 -Kontrol
+          "cikis $LASTEXITCODE"
+          '--- 2. kurma, Chrome icin cevap yok'
+          powershell -NoProfile -ExecutionPolicy Bypass -NonInteractive -File araclar\kur.ps1
+          "cikis $LASTEXITCODE"
+          if (Test-Path 'HKCU:\Software\Policies\Google\Chrome\AutomaticDownloadsAllowedForUrls') { 'KALDI: onaysiz Chrome izni yazildi'; exit 1 } else { 'GECTI: onay yokken Chrome ayari degismedi' }
+          '--- 3. ikinci calistirma, Chrome izni evet'
+          powershell -NoProfile -ExecutionPolicy Bypass -NonInteractive -File araclar\kur.ps1 -ChromeIzni evet
+          $son = $LASTEXITCODE; "cikis $son"
+          powershell -NoProfile -ExecutionPolicy Bypass -File araclar\indirme-izni.ps1 -Kontrol
+          exit $son
+      - name: tek-komut.ps1
+        if: always()
+        run: |
+          $env:USERPROFILE = $env:SINAMA_EV
+          powershell -NoProfile -ExecutionPolicy Bypass -File araclar\tek-komut.ps1
+          powershell -NoProfile -ExecutionPolicy Bypass -File araclar\tek-komut.ps1
+          powershell -NoProfile -ExecutionPolicy Bypass -File araclar\tek-komut.ps1 -Kontrol
+          $cmd = "$env:SINAMA_EV\.captain\bin\claude.cmd"
+          Get-Content $cmd
+          '--- yeni terminal PATH: claude hangisi'
+          $env:PATH = [Environment]::GetEnvironmentVariable('PATH','User') + ';' + $env:PATH
+          (Get-Command claude).Source
+          cmd /c "claude --version"
+          if ($LASTEXITCODE) { exit 1 }
+          if ((Get-Command claude).Source -ne $cmd) { 'KALDI: kisa yol one gecmedi'; exit 1 }
+          powershell -NoProfile -ExecutionPolicy Bypass -File araclar\tek-komut.ps1 -Kaldir
+          powershell -NoProfile -ExecutionPolicy Bypass -File araclar\tek-komut.ps1 -Kontrol
+      - name: Bildirim metni
+        if: always()
+        run: python .github/sinama/bildirim.py
+      - name: Eklenti ve klasör kurulumu
+        if: always()
+        run: python .github/sinama/sina.py "${{ github.repository }}#${{ github.ref_name }}" .
