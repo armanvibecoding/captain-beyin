@@ -126,3 +126,28 @@ Milyonluk videosu olan hesapların ürün sayfaları telefonda ABD müşterisi g
 - **Küçük hesap da olur:** 12 gönderi ve 4.258 takipçiyle 3,8 milyon izlenme.
 - **Yüksek izlenme, düşük tepki:** 9,4 milyon izlenmede 10,7 bin beğeni, 17 yorum. İzlenmenin yanında beğeni ve yorum oranına da bak; nedeni reklam olabilir, dışarıdan bilinmez.
 - Üç video kendi ürününü satmıyordu (hobi aracı ve başkasının ürününü öneren iki hesap): önce profil.
+
+## 92 yeni video daha (aynı gece, 91 yeni hesap)
+69'u 1 milyon ve üstü izlenmiş. Çoğu 2-6 saniye izlendi, ses dinlenmedi, satış ölçülmedi. 36 profile ve 21 siteye bakıldı.
+
+### AL
+- **Bir sahne çek, yalnız yazıdaki kişiyi değiştir.** Aynı bacak ısıtıcısı "ofis yatırımım", "evden çalışana gösterme", "her asistana lazım" yazılarıyla dönüyor: iki video 1,8 milyon ve 865 bin aldı. Yeni çekim ve kredi istemeden hangi kitlenin durduğunu gösterir.
+- **Önce çirkin taslak, sonra ürün.** "The idea" / "The concept" yazısı, karton ya da koli bandı, ardından gerçek ürün. 8 hesapta görüldü, okunan en yükseği 11 milyon. Dar hobi ürününde küçük kaldı. Çok kullanılıyor, çabuk eskiyebilir.
+- **Hareket kendini anlatıyorsa yazı koyma.** 92 videonun 25'inde ekran yazısı yok; içlerinde 62, 58 ve 33 milyonluklar var. Dönüşüm ilk 2 saniyede görünmüyorsa yazı gerekir.
+- **Kaydetme oranına bak.** Kaydetme bölü izlenme: ortanca %0,32 (78 video, yaklaşık). %1'i geçen üç ürün de ev ve kişisel kullanım eşyasıydı. 12,8 milyon izlenen bir videoyu yalnız 1.673 kişi kaydetmiş: izletiyor, istetmiyor. Bu geçme notu değil, adayları karşılaştırma sayısıdır.
+- **Tanıdık alışkanlığı emekliye ayır (Türkiye).** "Annenin yıllardır biriktirdiği mandallar için kötü haberim var…": 7,8 milyon izlenme, paylaşım beğeninin 2,3 katı. Çeviri kalıp değil, herkesin evindeki eşya.
+- **Hediyesi zor kişiyi söyle.** "İş arkadaşına hediye bulmak çok zor", "ailenin dalgını", "yorgun anne baba". "Hediye" demekten daha dar, gönderecek kişiyi akla getiriyor.
+- **Küçümseyen cümle, sahiplenen görüntü.** "Alt tarafı bir raf / kâse": üç hesapta 3,4-7 milyon. İzleyici ürünü kendisi savunuyor.
+- **Derdi izleyene yaşat.** Gece sürüşünde karşı far ekranı beyaza boğuyor; izleyen de göremiyor.
+- **Patlayan üründe kal.** 33 milyonluk videodan sonra başka ürünlere geçen hesapta yeni videolar 290-486 izlenmede kaldı. Önce aynı ürünün yeni yazısı denenir.
+
+### Siteden
+- **Paylaşmadan önce profildeki adresi telefondan aç.** 21 adresin 3'ü açılmıyordu; birinin videosu 4,6 milyon izlenmişti.
+- Paketi ihtiyaca göre adlandır: "1 cam, 2 cam, 4 cam". İki mağazada 2'li paket ürün başına hiç ucuzlamıyor.
+- Hesap adı, site adı ve logo aynı olsun. En az 5 hesapta video başka, site başka marka adı gösteriyor.
+- Yeri okunan 14 sayfanın yalnız 2'sinde sepet düğmesi ilk ekranda; önceki 87 sayfalık okumayla aynı yönde.
+
+### ALMA
+- Yapay zekâ görüntüsündeki ürün: çamaşır katlayan makine 14,1 milyon izlendi, ürünün var olduğu görülmedi. Önce satan sayfa ve tedarikçi.
+- Lisanslı karakter ve araba logosu: 10 hesapta var. Kalıp alınır, karakter alınmaz.
+- Olmayan mağaza rafı ya da sahte iş birliği: gelen kişi yanlış beklentiyle geliyor.
