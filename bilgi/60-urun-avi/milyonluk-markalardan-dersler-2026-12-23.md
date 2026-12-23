@@ -50,3 +50,33 @@ ALMA:
 - **Bağlantı başka ürüne gidiyorsa** satıcı o ürünü bırakmış olabilir (25,6 milyonluk yastığın bağlantısı başka ürüne açılıyordu). Nedenini araştırmadan aynı ürüne girme.
 - **Marka logolu ürün** (araba logosu) kopyalama.
 - Mağazada AL: üründe paket seçimi + teslim günü + iade süresi aynı ekranda; açılış sorusu e-posta istemek yerine "kimin için?" diye soruyor. ALMA: ürün viral ama bütün paketler "tükendi" ve üstte geri sayım hâlâ dönüyor; ana sayfa tek ekran ve bir düğmeden ibaret, fiyat yok.
+
+## 96 viral mağazanın telefon ölçümü (23 Ara 2026)
+Milyonluk videosu olan hesapların siteleri 390 px telefonda açıldı; 96 sayfa yüklendi. Sayılar sayfadaki yazıdan otomatik sayıldı, satış verisi değildir.
+İlk 83 sayfada:
+- Ücretsiz kargo yazısı %61 · paket teklifi %51 · sık sorulan sorular %51 · geri sayım/acele yazısı %22 · "az kaldı" %11.
+- Sepete ekle düğmesi bulunan 47 sayfada düğme ortanca 1.338. pikselde: yaklaşık bir buçuk ekran aşağıda. Yalnız 3 sayfada ilk ekranda. **Ders: üstte ya da altta sabit satın al düğmesi kolay kazanılacak fark.**
+- Sayfa boyu ortanca 8 telefon ekranı.
+
+### İyi mağazaların ilk ekranı aynı sırayı izliyor
+1. Ürün tek başına, düz zeminde, büyük. 2. Altında küçük fotoğraflar (kullanım, ölçü, kutu). 3. Yıldız + yorum sayısı. 4. Ürünün adı ne işe yaradığını söylüyor. 5. Üç kısa fayda satırı. 6. Fiyat ve paket seçimi.
+- Başlık sonucu söylüyor: "5 saniyede kum kabı temizliği", "araba koltuğun artık bulut". Ürün adı tek başına başlık değil.
+- Ön siparişte dürüst takvim: 1. parti bitti, 2. parti açık, teslim ayı yazılı. Acele hissi gerçek bilgiden geliyor.
+- Paket adı müşterinin ağzından: "bir çift sana, bir çift arkadaşına".
+
+### Zayıf ilk ekranlar
+- Marka selamı ("... mağazasına hoş geldiniz") ürünün önüne geçiyor; ne satıldığı anlaşılmıyor.
+- E-posta kutusu, çark, çerez penceresi ürünü kapatıyor. Aynı anda sohbet balonu ve sabit şerit de varsa ekranın yarısı gidiyor.
+- 71 milyon izlenen videonun ana sayfasında doldurulmamış, yabancı dilde boş tema kutusu duruyordu. 3,8 milyonluk bir başka hesabın ana sayfasında "çok yakında" yazıyordu. **Profil bağlantısı ürün sayfasına gitmeli; ana sayfa da boş bırakılmamalı.**
+- Kapak fotoğrafının üstüne yazı bindirip okunmaz hale getirmek.
+
+## 21 yeni video daha (aynı akşam, 3–71 milyon)
+- **Paylaşım beğeniyi geçiyorsa hediye ya da "bunu ona göster" videosudur.** Kedi annesi videosu 121 bin beğeni, 265 bin paylaşım. Açılış cümlesi zaten birini işaret ediyor: "bunu kedi annesine gösterme".
+- **Kimlik + istek kalıbı:** "her kız annesinin buna ihtiyacı var", "gezgin bir kıza gönder", "dedesi torunu şımartmanın yolunu buldu".
+- **Eşten itiraz kalıbı:** "Aşkım saçma şeylere para harcama" → "ben:" ve ürün. 40 milyon izlenme, hesapta yalnız 26 gönderi.
+- **Sorun → karşılaştırma → çözüm → bağlantı** araba ürünlerinde iki hesapta aynı: güneş siperi ve yolcu yastığı.
+- **Yorum yazdırma:** 21 videonun 10'unda "şu kelimeyi yaz, bağlantıyı gönderelim" var. Kelime ürünün kısa adı.
+- **Müşteri yorumuna videoyla cevap** (kum kabı): yeni reklam fikrini müşteri veriyor.
+- **Küçük hesap da olur:** 12 gönderi ve 4.258 takipçiyle 3,8 milyon izlenme.
+- **Yüksek izlenme, düşük tepki:** 9,4 milyon izlenmede 10,7 bin beğeni, 17 yorum. İzlenmenin yanında beğeni ve yorum oranına da bak; nedeni reklam olabilir, dışarıdan bilinmez.
+- Üç video kendi ürününü satmıyordu (hobi aracı ve başkasının ürününü öneren iki hesap): önce profil.
