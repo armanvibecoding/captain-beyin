@@ -21,7 +21,7 @@ function ChromeVar {
   }
   return $false
 }
-function Winget($id) { winget install --id $id -e --source winget --accept-source-agreements --accept-package-agreements --disable-interactivity | Out-Host }
+function WingetKur($id) { winget install --id $id -e --source winget --accept-source-agreements --accept-package-agreements --disable-interactivity | Out-Host }
 function Bak($ad, [scriptblock]$denetim, $arac, [scriptblock]$kurma) {
   if (& $denetim) { "[var]     $ad"; return }
   if ($Kontrol) { "[eksik]   $ad"; $script:eksik = 1; return }
@@ -43,11 +43,11 @@ PathYenile
 if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
   "[bilgi]   winget yok. Eksik program çıkarsa Microsoft Store'dan 'Uygulama Yükleyicisi'ni kurun."
 }
-Bak 'Git' { Calisiyor 'git', '--version' } 'winget' { Winget 'Git.Git' }
-Bak 'Node.js' { Calisiyor 'npx.cmd', '-v' } 'winget' { Winget 'OpenJS.NodeJS.LTS' }
-Bak 'Python 3' { (Calisiyor 'python', '-V') -or (Calisiyor 'python3', '-V') } 'winget' { Winget 'Python.Python.3.12' }
-Bak 'ffmpeg' { Calisiyor 'ffmpeg', '-version' } 'winget' { Winget 'Gyan.FFmpeg' }
-Bak 'Google Chrome' { ChromeVar } 'winget' { Winget 'Google.Chrome' }
+Bak 'Git' { Calisiyor 'git', '--version' } 'winget' { WingetKur 'Git.Git' }
+Bak 'Node.js' { Calisiyor 'npx.cmd', '-v' } 'winget' { WingetKur 'OpenJS.NodeJS.LTS' }
+Bak 'Python 3' { (Calisiyor 'python', '-V') -or (Calisiyor 'python3', '-V') } 'winget' { WingetKur 'Python.Python.3.12' }
+Bak 'ffmpeg' { Calisiyor 'ffmpeg', '-version' } 'winget' { WingetKur 'Gyan.FFmpeg' }
+Bak 'Google Chrome' { ChromeVar } 'winget' { WingetKur 'Google.Chrome' }
 Bak 'Shopify CLI' { Calisiyor 'shopify.cmd', 'version' } 'npm.cmd' { npm.cmd install -g '@shopify/cli@latest' | Out-Host }
 
 $izin = Join-Path $PSScriptRoot 'indirme-izni.ps1'

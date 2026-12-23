@@ -1,4 +1,4 @@
-# ChatGPT'den art arda görsel indirirken Chrome'un çoklu indirme engelini kaldırır (Windows, yalnız bu kullanıcı).
+﻿# ChatGPT'den art arda görsel indirirken Chrome'un çoklu indirme engelini kaldırır (Windows, yalnız bu kullanıcı).
 # Kullanım: powershell -ExecutionPolicy Bypass -File araclar\indirme-izni.ps1  [-Kontrol]
 param([switch]$Kontrol)
 $yol = 'HKCU:\Software\Policies\Google\Chrome\AutomaticDownloadsAllowedForUrls'

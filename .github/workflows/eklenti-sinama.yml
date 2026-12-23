@@ -68,6 +68,9 @@ jobs:
       - name: Bildirim metni
         if: always()
         run: python .github/sinama/bildirim.py
+      - name: MCP açılış süresi
+        if: always()
+        run: python .github/sinama/mcp-sure.py
       - name: Eklenti ve klasör kurulumu
         if: always()
         run: python .github/sinama/sina.py "${{ github.repository }}#${{ github.ref_name }}" .
