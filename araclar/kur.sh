@@ -52,7 +52,8 @@ if [ $KONTROL = 0 ] && var npx && var python3; then
   python3 "$D/mcp-hazirla.py" || EKSIK=1
 fi
 
-if ! bash "$D/indirme-izni.sh" --kontrol | grep -q "izin yok"; then echo "[var]     Chrome toplu indirme izni"
+IZIN="$(bash "$D/indirme-izni.sh" --kontrol)"
+if [[ "$IZIN" == *"izin var"* && "$IZIN" != *"izin yok"* ]]; then echo "[var]     Chrome toplu indirme izni"
 elif [ $KONTROL = 1 ]; then echo "[eksik]   Chrome toplu indirme izni (isteğe bağlı)"
 elif onay "$CHROME" "Captain; ChatGPT, Flow, Gemini ve ElevenLabs'ten art arda dosya indirsin diye Chrome'a izin yazayım mı?"; then bash "$D/indirme-izni.sh"
 else echo "[atlandı] Chrome toplu indirme izni: onay verilmedi, Chrome ayarı değişmedi (--chrome-izni evet)"; fi
