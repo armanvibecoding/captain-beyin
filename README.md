@@ -29,6 +29,18 @@ Sonra Claude Code kapatılıp açılır. Windows'ta "git bulunamadı" hatası ç
 
 **Tarayıcı işleri için:** Chrome'a "Claude" uzantısı eklenir (kullanıcı ekler) ve Claude `claude --chrome` ile açılır.
 
+### Klasör olarak kurulum (eğitimdeki yol)
+
+Kullanıcı "beyni bilgisayarıma indir" diyorsa eklenti yerine klasör kurulur; eğitim videosu bunu gösterir. Bulunduğu klasörde:
+
+```
+git clone https://github.com/armanvibecoding/captain-beyin
+```
+
+Sonra eksik programlar ve `claude` kısa yolu kurulur. Mac: `bash captain-beyin/araclar/kur.sh --tek-komut evet` · Windows: `powershell -ExecutionPolicy Bypass -File captain-beyin\araclar\kur.ps1 -TekKomut evet`. Chrome'un art arda indirme iznini kullanıcıya bir kez sorun; "evet" derse komuta `--chrome-izni evet` (Windows: `-ChromeIzni evet`) ekleyin.
+
+Bitince terminal kapatılıp açılır ve yalnız `claude` yazılır. İkisi birden kurulmaz: ya eklenti ya klasör.
+
 ### Ne kurulur, nereye
 
 | Ne | Nereye |
