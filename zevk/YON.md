@@ -1,0 +1,36 @@
+# Mağazanın yönü: tasarımdan, fotoğraftan ve metinden önce
+
+Hazır niş paleti, hazır font ve hazır bölüm sırası yok. Bir mutfak ürünü otomatik olarak krem, limon ve keten demek değildir; o reçete aynı mağazayı tekrar tekrar üretti.
+Çıktı `musteri/<marka>/yon.md`, en fazla 1 sayfa. Fotoğraf, banner, logo, tema ve metin yalnız bu dosyadan beslenir.
+
+## 1. Şüphe
+Alıcı kim, ürünü nerede kullanıyor, bugün onun yerine ne yapıyor? Almasını durduran 3 şüpheyi önem sırasıyla yaz. Kaynak rakip yorumları, video yorumları ve ürün sayfası soruları; bulamadığını "tahmin" diye işaretle.
+
+## 2. Kanıt
+Her şüphenin yanına onu gözle gideren tek görüntüyü ya da tek rakamı yaz.
+Örnek (ısıtmalı yemek kabı): "Gerçekten ısıtıyor mu?" → açık kapta buhar ve ekranda derece; "Ne kadar sürer?" → dakika.
+- Rakam ürünün belgesinden ya da tedarikçiden gelir. Yoksa `eksik: <soru>` yaz, danışmandan iste, sayfaya uydurma.
+- Yapay görüntü bir özelliği kanıtlamaz, yalnız anlatır. Gerçek video ya da fotoğraf varsa o kullanılır.
+- 1. şüphenin kanıtı ilk ekrandadır. Başlık ürünün ne yaptığını tek okumada söyler; güzel ama ne satıldığını anlatmayan söz olmaz.
+- Fiyatı savun: alıcının gerçekten arasında kaldığı seçenekle kıyasla (ısıtmalı kapta sıradan kap değil, fişli ucuz model). Kolay rakip seçmek ikna etmez.
+- Kanıt karesi telefonda ekran genişliğinde görünür; küçük resme sıkışan kare kanıt değildir.
+
+## 3. Örneklere bak
+`zevk/site/iyi/ORNEKLER.md` içinden 2 site seç, ayrıca aynı ürünü satan en güçlü 2 rakibi bul. `python3 araclar/ornek-cek.py <adres> …` ile görüntülerini al, AÇ ve bak. Her biri için: AL (hangi karar, neden işe yarıyor) ve ALMA. Görünüşü değil, kararı al.
+
+## 4. Görünüş
+- Renk: ürünün kendi renginden ve kullanıldığı yerden çıkar; 4-5 hex ve her birinin nereden geldiği.
+- Font: temadaki listeden, markanın sesine göre 1-2 aile. Türkçe satışta ı, İ, ğ, ş sınanır.
+- Fotoğraf dünyası: tek yer, tek ışık; alıcının ürünü gerçekten kullandığı yer.
+- Akılda kalan TEK şey: sayfayı kapatan kişi neyi hatırlayacak?
+- Bölümler: her satır "bölüm → giderdiği şüphe → kanıtı". Şüphe gidermeyen bölüm yazılmaz.
+
+## 5. İki sınama
+1. Marka adını sil, aynı nişten başka bir ürün koy. Yön hâlâ uyuyorsa geneldir: 4'ü yeniden yaz.
+2. `musteri/*/yon.md` ve `zevk/site/kotu/` ile karşılaştır. Zemin, font ve sahne üçlüsü aynıysa değiştir. Krem zemin + serif başlık + kiremit/koyu yeşil, yapay zekânın kendiliğinden kaydığı kılıktır; danışman istemediyse seçme.
+
+## 6. Kör kapı (yayın önizlemesinden önce)
+Siteyi kurmamış ayrı bir alt ajana yalnız görüntüleri ver: bizim ana sayfa + ürün sayfası ve en güçlü rakibinki, "A" ve "B" adıyla. Hangisinin bizim olduğunu söyleme. Sor:
+"Bu ürüne ihtiyacın var, reklamdan geldin. Hangisinden alırdın? Diğerinden almaktan seni ne vazgeçirdi? Cevabını bulamadığın soru ne?"
+- Rakip seçildiyse en ağır 3 nedeni düzelt, bir kez daha sor. İkinci turda da olmadıysa sonucu olduğu gibi danışmana göster.
+- `magaza-denetim.py` yalnız hatayı yakalar. "Denetim geçti" iyi site demek değildir.

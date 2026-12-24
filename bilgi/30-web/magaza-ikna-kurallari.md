@@ -8,8 +8,8 @@ Denetim 13/13 geçti, kurucu yine kabul etmedi: "ana sayfası ve ürün sayfası
 - "Sekiz şey yapılır" yazıyor, dördü gösteriliyor. Kalemin çizdiğini gösteren hiç hareketli görüntü yok.
 
 ## Ana sayfa kuralları
-1. En az 6 dolu bölüm. Her bölüm yeni bir şey söyler ya da gösterir; sayı tutsun diye bölüm eklenmez.
-2. Sıra: sonuç + tek düğme → yapılanlar galerisi → nasıl çalışıyor (kısa video) → kutudan çıkanlar → kime/hangi güne uygun → fiyatlı kapanış ve düğme. Ürüne göre yer değiştirir.
+1. Bölümler `musteri/<marka>/yon.md`'deki şüphelerden çıkar: 1. şüphenin kanıtı ilk ekranda, sonra 2. ve 3. Hazır sıra yoktur; iki mağazanın sırası aynıysa biri düşünülmemiştir.
+2. Boş mağaza da olmaz: 6-8 bölüm ve en az 5 farklı fotoğraf. Sayıyı doldurmak için bölüm ekleme; eksikse cevaplanmamış bir şüphe daha bul.
 3. Uyarı ana sayfanın konusu olmaz. Güvenlik bilgisi tek satır ve çözümüyle verilir ("uç ısınır, iki parmak koruyucu ve stand kutuda"); ayrıntısı ürün sayfasındaki sorulardadır. Gizlenmez, yalnız yeri değişir.
 4. Sayfa satın alma düğmesiyle biter.
 

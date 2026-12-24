@@ -19,7 +19,7 @@ Set: 5 ürün fotoğrafı (kare) · 4 banner (16:9) · logo · favicon · `pano.
 Bağlayıcı kurallar: `zevk/urun-foto/KURAL.md`, `zevk/banner/KURAL.md`, `zevk/logo/KURAL.md` (önce oku, `iyi/` ve `kotu/` örneklere bak).
 
 ## 0. Girdiler (eksikse kendin çıkar, sorma)
-- Niş: mutfak · pet · guzellik · spor · bebek · arac · gadget. `musteri/<marka>/arastirma.md`'de yazıyorsa onu al; yoksa ürünün kullanıldığı yere göre seç (`zevk/urun-foto/KURAL.md`) ve `musteri/<marka>/DURUM.md`'ye yaz. Tema aynı nişin preset'ini kullanır; ikisi farklı olamaz.
+- Yön: `musteri/<marka>/yon.md`. Yoksa önce `zevk/YON.md` ile yaz; yönsüz fotoğraf üretme.
 - Pazar (TR / ABD / AB), marka adı, referans ürün fotoğrafı (`musteri/<marka>/girdi/`).
 - Referans fotoğraf yoksa ürün sayfasındaki en net fotoğrafı indir ve referans yap; o da yoksa "Referans yok, ürün şeklini doğrulayamadım" yaz ve danışmandan 1 fotoğraf iste.
 
@@ -30,18 +30,18 @@ Chrome'da yeni sekmede `chatgpt.com`. Oturum kapalıysa danışmana: "ChatGPT'ye
 Önce `bilgi/40-foto/detayli-istem.md` oku. Mağaza için bir kez `sabit.json` doldur (şablon `araclar/istem-sablon.json`), her kare için küçük `degisken.json` yaz, `python3 araclar/istem.py sabit.json degisken.json` çıktısını yapıştır. Modelli/iç giyim karesi Gemini'de. Hızlı tek kare gerekiyorsa eski kalıp:
 ```
 Photorealistic product photo of the exact product in the reference image: <malzeme, renk, şekil, boyut>. Keep its shape, color, parts and pattern identical.
-Scene: <karenin sahnesi>. Light: <nişin ışığı>. Surface: <nişin zemini>. Props: <en fazla N, nişin listesinden>.
-Camera: <nişin açısı>, 50mm, sharp focus on the product. Mood: <nişin ruh hâli>. Colors: <nişin renk dili, kelimeyle>.
-Square 1:1. No text, no letters, no numbers, no logo, no label, no watermark, plain unprinted packaging.
+Scene: <karenin sahnesi>. Light: <yon.md>. Surface: <yon.md>. What this frame proves: <karenin tek cümlelik cevabı, görünür eylemle>.
+Camera: <kareye uygun açı ve mesafe>, 50mm, sharp focus on the product. Colors: <yon.md renkleri, kelimeyle>.
+Square 1:1. No added text, no logo, no watermark, plain unprinted packaging. Keep the product's own display exactly as in the reference.
 ```
-Kare 1 sahnesi her nişte: "pure white seamless studio background, soft natural shadow, product centered filling 75% of the frame".
+Kare 5 (`foto-5-beyaz.png`) sahnesi: "pure white seamless studio background, soft natural shadow, product centered filling 75% of the frame".
 
 ## 3. Banner arka planları (4 adet)
-Prompt kalıbı: kare 2'nin sahnesi + `16:9 wide. Keep the <left|right> third empty and calm (plain wall or soft blur) for text. No text, no letters, no logo.` TR banner sahnesi Türk evi (kilim, balkon, Türk mutfağı), ABD sahnesi Amerikan evi; ikisi de nişin ışık ve renk dilinde. Taraflar: `-1` sol, `-2` sağ.
-Arka plan inince başlığı bas: `zevk/banner/KURAL.md` içindeki nişin hazır komutu + başlık kuralı. Çıktıyı aç, kontrol listesine göre oku.
+Prompt kalıbı: kare 2'nin sahnesi + `16:9 wide. Keep the <left|right> third empty and calm (plain wall or soft blur) for text. No text, no letters, no logo.` Sahne ürünün kullanıldığı yer ve o pazarın gerçek hayatı; ışık ve renk yon.md'den. Taraflar: `-1` sol, `-2` sağ.
+Arka plan inince başlığı bas: `zevk/banner/KURAL.md` içindeki komut + başlık kuralı. Çıktıyı aç, kontrol listesine göre oku.
 
 ## 4. Logo ve favicon
-1. Marka adından 3 konsept fikri yaz (her biri: sembol fikri + "addan nasıl türedi" cümlesi + kelime markası tarifi), `zevk/logo/KURAL.md` yasak listesine ve niş yönüne göre. Yasağa takılanı ChatGPT'ye hiç gönderme.
+1. Marka adından 3 konsept fikri yaz (her biri: sembol fikri + "addan nasıl türedi" cümlesi + kelime markası tarifi), `zevk/logo/KURAL.md` yasak listesine ve yon.md'ye göre. Yasağa takılanı ChatGPT'ye hiç gönderme.
 2. ChatGPT'ye tek mesajda 3 konsepti yan yana iste: `Flat vector logo, three concepts side by side on white, each: <tarif>. Max 2 colors: <hex>. No gradient, no 3D, no shadow, no mockup.` Kaydet: `logo-konseptleri.png`.
 3. Kontrol listesinden geçen en iyiyi seç; tek başına, beyaz zeminde, büyük üret: `logo.png`. Koyu zemin sürümü: `logo-koyu.png`.
 4. Favicon = logodaki sembolün kendisi, yazısız, kare, kenarda %10 boşluk: `favicon.png`. 32 px'e küçültüp bak; seçilmiyorsa sembolü kalınlaştırarak yeniden üret.

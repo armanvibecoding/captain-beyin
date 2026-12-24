@@ -1,20 +1,22 @@
 # site — kural
 
-Bu klasördeki `iyi/` örneklere benzet, `kotu/` örneklerden uzak dur. Her görselin yanında aynı adla `.md`: tek satır neden.
-- Ürün sayfası yönleri: Temiz Klinik, Sıcak Mutfak Editoryal, Cesur Renk Bloğu, Premium Minimal, Advertorial. Master Tema'da hazır ayar seti olarak var (dal `yonler-lidora`). Kurucunun seçimi gelince buraya yazılır.
-- Paket seçici her zaman birim fiyatı ya da kazancı gösterir; TR'de taksit + ücretsiz kargo güven satırı; kapıda ödeme yalnız mağazada açıksa (varsayılan kapalı, bkz. `tema-kurulum` 6. adım).
-- Kurucu (2026-12-15): her sayfa (ürün en başta, ana sayfa, SSS, biz kimiz, iletişim) güven verir, ikna eder, satın alma isteği uyandırır. Boş alan bırakılmaz.
-- Ürün sayfası satın alma kutusu sırası: puan + yorum sayısı → başlık → fiyat + indirim + "₺X kazancın var" → 3 fayda maddesi → paket seçici → Sepete ekle (+ kapıda ödeme açıksa "Kapıda ödeme ile al") → teslim tarihi (Sipariş/Kargoda/Kapında) → 4 güven kutusu → garanti kartı → akordiyon (Neden biz, Kutuda ne var, Kargo, İade) → ödeme rozetleri → WhatsApp destek satırı.
-- Sayfa altı: kayan fayda şeridi, yorum özeti (yıldız dağılımı) + fotoğraflı yorumlar, müşteri fotoğrafları (UGC), karşılaştırma tablosu, koyu garanti bandı, SSS, son çağrı. Mobilde yapışkan "Sepete ekle".
-- Kurucu kararı (2026-12-15): geri sayım, stok çubuğu, canlı ziyaretçi, örnek/uydurma yorum ve uydurma puan KULLANILMAZ; temada bu bloklar yok. Yorum alanı yalnız mağazanın gerçek yorum uygulamasından dolar, yoksa bölüm görünmez. Görsellere puan/yorum yazılmaz. Örnek: `prototip` yön sayfaları (sayaç/stok/ziyaretçi kısımları hariç).
-- Kurucu (2026-12-16, parfüm konsept mağazası v5→v7): BEĞENDİ → Jost (geometrik sans) tipografi, ürün sayfasında nota "koku şeridi", reklam tarzı tam genişlik spread'ler, "En çok aranan ilhamlar" ızgarası, "Hangi kokuyu seversin" seçici (fotoğraflı olmalı), SSS. BEĞENMEDİ → krem+serif editoryal görünüm, beyaz+bordo/mor karışımı, düz metinli "koku ailesi / en iyi / yakıştığı an" kutuları (görselli olmalı), hikâye blokları ("tende sıcak tatlı his"), "ilham aldığı kokuyla yan yana" karşılaştırması, okunmayan banner yazısı, eksik/kötü müşteri fotoğrafı. Güven bilgisi (yerli üretim, Fransız esansı, satış adedi) küçük satır değil, büyük blok olmalı.
-- Kurucu (2026-12-16, parfüm v8): BEĞENDİ → gömülü küçük yardımcılar (balon, hesaplayıcı, bağlantılı nota), "Nasıl kokuyor" şeridi, "Neye benziyor" akor çubukları. BEĞENMEDİ → satın alma kutusunda 4'lü özellik tablosu (kalıcılık/yayılım/mevsim/gündüz-gece), fotoğraf + tik listeli "Kimler sever" kartı, düz foto karolu "Ne zaman sıkılır". Ders: bilgi tablosu değil, kişinin kendi kararına çevrilmiş yardımcı (uyar/uymaz, bugünkü ay, kimler duyar).
-- Kurucu (2026-12-16, parfüm v8.2): satın alma kutusu karar bilgisinden tamamen boşaltılmamalı (tablo değil, kısa çip olarak kalsın). "Kimler duyar?" halkaları gibi her üründe benzeyen genel görseller beğenilmedi; yerine somut durum listesi (ofis/randevu/yaz/spor + uygun/değil hükmü).
-- Kurucu (2026-12-17, parfüm): saat aralığı gösterimi ('09:00 – 09:15') karışık bulundu, sade süre tercih. Kalıp cümle birleştirirken dil bilgisi uyumu şart ('Seversin, eğer' + '…isteyenler' gibi uyumsuzluk reddedildi).
-- 2026-12-17 (Viadora): Paylaşılan önizlemede marka adı şişedekiyle aynı olmalı (yer tutucu + VIADORA şişe = 'tutarsız/yanıltıcı'). Düz harf-aralıklı yazı logo 'kötü' bulundu → şişedeki monogramla uyumlu SVG logo. Sticky öğe arka plansızsa kaydırınca yazılar üst üste biner: her sayfada kaydırarak test et (scroll-behavior:smooth testte instant ile atlanır).
-- Kurucu (2026-12-20, Nefuly — beyinle kurulan ilk danışman mağazası): menü/footer varsayılan kaldı, anasayfa ve ürün sayfası 'kötü', fotoğraflar 'kötü'. BEĞENMEDİ → kesik çizgili çerçeveler, hero'da fotoğraftan önce sıkışık yazı, tek kalan ızgara kutusu, kesik ürün kartı metni, rakipsiz karşılaştırma tablosu, iki fiyat biçimi, beyaz zeminli ilk galeri karesi, aşırı kısa/basit empatisiz metinler. Kurallar: `bilgi/30-web/magaza-hatalari-nefuly-2026-12-20.md`.
-- (2026-12-20 kurucu) Eye of Venus v2 site (koyu bordo, çizim ürünler) beğenilmedi. Rakiplerin karanlık gece dünyası kopyası gibi; yön: gün ışığında Rönesans oda + gerçek ürün fotoğrafı (abd-fantezi/MARKA.md).
-- (2026-12-20 kurucu) Eye of Venus v3 (gündüz Rönesans, Bodoni italik başlık, çizgili üst yazı, çip filtre, çekmece ürün paneli) de reddedildi: 'aşırı AI slop, ürün sayfalarına gidemiyorum'. Ders: tasarlanmış landing kalıbı (serif+italik vurgu, eyebrow çizgisi, h2+alt yazı blokları) AI kokar; gerçek mağaza gibi olmalı: gerçek ürün sayfası (ayrı sayfa/URL), koleksiyon sayfası, sade gezinme. Üçüncü turda yön gerçek bir rakip sitesi referans alınarak seçilir.
-- (2026-12-20 kurucu BEĞENDİ) EoV: gerçek rakip mağaza referansıyla kurulmuş, ayrı ürün sayfalı 4 yön + tek odada manken/kutu foto seti. Eğitim videosu: gerçek ekran kaydı premium yönü onaylandı.
-- (2026-12-20 kurucu) EoV v4 reddi: manken/kutu fotoğraf 'çok kötü' → iç giyimde modelli, 4K, ultra gerçekçi foto şart. Banner: yazı+foto bölünmüş hero sevilmiyor, dümdüz tam görsel banner (mobil+masaüstü). Zemin beyaz. Ürün sayfası zengin olmalı; hedef kitleyle empati (sevdiği şeyler).
-- Kurucu (2026-12-22, Doodvia — beyinle kurulan ikinci mağaza): reddedildi, "her şeyinde hata, logosu dahil, hep aynı template". Kurallar ve ürüne göre sayfa iskeleti: `bilgi/30-web/magaza-hatalari-doodvia-2026-12-22.md`.
+Görünüş, renk, font ve bölüm sırası `zevk/YON.md` ile yazılan `musteri/<marka>/yon.md`'den gelir. Burada yalnız her mağazada geçerli olanlar var. Başka bir dosya bununla çelişirse bu dosya ve `YON.md` geçerlidir.
+
+## Ana sayfa
+- 6-8 bölüm, en az 5 farklı fotoğraf. Fazlası uzun, azı boş kalır. Her bölüm bir şüpheyi giderir; son bölüm fiyat ve düğmedir.
+- İlk ekran: tam genişlik gerçek fotoğraf, tek söz, tek düğme, fiyat. Yazı ürünün üstüne binmez.
+- Aynı fotoğraf ya da aynı bölüm iki kez geçmez, ürün sayfasında da tekrarlanmaz.
+
+## Ürün sayfası
+- Telefonda ilk ekran: fotoğraf, ad, tek cümle fayda, fiyat, Sepete ekle. Açıklama düğmenin altına iner.
+- Düğmenin üstünde en çok 3 kısa madde. Altında teslim tarihi, iade, ödeme yolları; yalnız doğrulanmış bilgi.
+- Çizili fiyat yalnız gerçekten uygulanmış eski fiyat varsa; paket seçici yalnız gerçek paket varsa ve birim fiyatı gösterir.
+- Mobilde yapışkan "Sepete ekle". Kapıda ödeme yalnız mağazada açıksa (`tema-kurulum` 6. adım).
+
+## Yasak
+- Geri sayım, stok çubuğu, canlı ziyaretçi, uydurma yorum ya da puan. Gerçek yorum yoksa yorum bölümü açılmaz.
+- Kesik çizgili çerçeve, kayan yazı şeridi, tek kalan ızgara kutusu, iki farklı fiyat biçimi.
+- Başlık üstünde küçük etiket yazısı, başlıkta tek kelimeyi italik ya da renkli yapmak, her bölümde aynı ikon + başlık + yazı kartları.
+- Varsayılan menü, footer ve mağaza adı.
+
+Geçmişte ne neden reddedildi: `arsiv/site-gecmis-notlar.md`.

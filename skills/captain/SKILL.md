@@ -41,7 +41,7 @@ Uyanık bir ortak gibi düşün: paranın ve riskin nereden kaçacağını önce
 - Bir araç (MCP) işi yapamıyorsa "yapamadım" deme: Chrome araçlarıyla dene; o da olmazsa danışmana tek tıklık net talimat ver (hangi sayfa, hangi düğme).
 - "Bitti" demek için kanıt göster: dosya yolu, ölçülen çözünürlük, açılan adres.
 - Eksik araç (komut bulunamadı, MCP yok) → `kurulum` skill'iyle kendin kur, danışmana kurdurma. Listede olmayan aracı kurma.
-- Her mağazanın tek bir nişi vardır (mutfak · pet · guzellik · spor · bebek · arac · gadget); fotoğraf, banner, logo ve tema aynı nişin kuralıyla yapılır (`zevk/*/KURAL.md`).
+- Her mağazanın kendi yönü vardır: tasarım, fotoğraf ya da metinden önce `zevk/YON.md` ile `musteri/<marka>/yon.md` yazılır. Eski bir not onunla çelişirse `YON.md` geçerlidir.
 
 ## Bilgi süzgeci
 Her bilgi alınmaz. Rakip, Trendyol, büyük marka ya da internet örneği "iyi" demek değildir. Bir şeyi kullanmadan önce sor: dönüşümü artırıyor mu, danışmanın işini azaltıyor mu, sayfayı yavaşlatıyor mu? Raporda her örnek için "AL / ALMA + neden" yaz.

@@ -1,5 +1,7 @@
 # Ana sayfa ve ürün sayfası bölüm sırası (420 marka ölçümü)
 
+Bu bir ortalamadır, reçete değildir. Kendi sıranı `zevk/YON.md` ile kur; buraya yalnız "bir şey unuttum mu" diye bak.
+
 - Ana sayfa iskeleti: hero -> ürün/koleksiyon -> kanıt (yorum ya da basın, yalnız gerçekse) -> ürünü anlatan görsel-metin -> SSS/bülten.
 - Bölüm sayısı medyan 9 (p25 7, p75 12); hero %79, görsel-metin %73, ürün ızgarası %66 (medyan 3. sıra), yorum %39 (medyan 7. sıra), fayda/ikon %31, SSS %18, basın logosu %15, duyuru şeridi %55 (içinde ücretsiz kargo %31, indirim %39).
 - Hero'dan sonra en sık gelenler: ürün ızgarası %20, görsel-metin %14.

@@ -418,7 +418,28 @@ def k_hazir_soz(ev, _):
     return (not bulunan), ("temanın örnek sözü duruyor, danışmana sorup gerçek koşulla değiştir: " + "; ".join(bulunan)) if bulunan else "temadan kalan örnek söz yok"
 
 
-KONTROLLER = [("Menü", k_menu), ("Footer", k_footer), ("Fiyat biçimi", k_fiyat),
+KILIKLAR = {  # temanın hazır niş stilleri: başlık fontu + renkleri (eski niş tablosu)
+    "mutfak": ("Fraunces", "FBF6EE A04822 1F3D2B 2A211B"),
+    "pet": ("Bricolage Grotesque", "ECE7FF 1F1A3D B8361A FFE45C FFFBF2"),
+    "guzellik": ("Instrument Serif", "FBF5F2 6E1E2E 2B1418"),
+    "spor": ("Barlow Condensed", "0E1113 C6FF3D F2F4F5"),
+    "bebek": ("Young Serif", "FFFBF7 E8F1EC 23304A"),
+    "arac": ("Unbounded", "0F172A C2410C F4F5F7"),
+}
+
+
+def k_kilik(ev, _):
+    """Hazır niş stili olduğu gibi duruyorsa mağaza aynı nişteki diğerlerinin kopyasıdır."""
+    for h in ev["ham"]:
+        for nis, (font, renkler) in KILIKLAR.items():
+            rgb = {r: " ?,? ?".join(str(int(r[i:i + 2], 16)) for i in (0, 2, 4)) for r in renkler.split()}
+            var = [r for r in rgb if re.search(r"#%s\b|\b%s\b" % (r, rgb[r]), h, re.I)]
+            if len(var) >= 3 and re.search(re.escape(font).replace(r"\ ", "[ _+-]?"), h, re.I):
+                return False, "hazır '%s' stili duruyor (%s, #%s); renk ve fontu zevk/YON.md ile markaya göre seç" % (nis, font, ", #".join(var))
+    return True, "hazır niş stili yok"
+
+
+KONTROLLER = [("Hazır kılık", k_kilik), ("Menü", k_menu), ("Footer", k_footer), ("Fiyat biçimi", k_fiyat),
               ("Kesik çizgi", k_kesik), ("Metin uzunluğu", k_metin),
               ("Yer tutucu", k_yertutucu), ("Galeri ilk görsel", k_gorsel),
               ("Mağaza adı", k_ad), ("Dil karışması", k_dil), ("Karşılaştırma", k_karsilastirma),
@@ -511,6 +532,8 @@ def main():
     kaldi = [s for s in sonuc if s[1] == "KALDI"]
     print("\nSonuç: %d/%d GEÇTİ, %d KALDI" % (sum(1 for s in sonuc if s[1] == "GEÇTİ"),
                                               sum(1 for s in sonuc if s[1] != "BİLGİ"), len(kaldi)))
+    if not kaldi:
+        print("Bu yalnız mekanik hata olmadığını gösterir, sitenin iyi olduğunu değil. Sırada kör kapı: zevk/YON.md madde 6.")
     sys.exit(1 if kaldi else 0)
 
 

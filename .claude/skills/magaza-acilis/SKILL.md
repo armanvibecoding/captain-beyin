@@ -46,13 +46,13 @@ Danışman bunların birkaçını tek mesajda verdiyse o soruları atla, sırada
 |---|---|---|---|
 | 1 | Link / fotoğraf | `musteri/<gecici-ad>/girdi/` (link, ürün sayfası fotoğrafları) | 1 link ya da 1 fotoğraf geldi. |
 | 2 | Ürüne kısa bakış + marka adı | linkten ürünü tanı; `marka-adi` skill'i: 5 ad, .com'u boş | Danışmana 5 adı gösterip "Hangisi olsun?" diye sor; seçmeden 3'e geçme. |
-| 3 | Araştırma + maliyet ve fiyat | `urun-arastirma` skill'i → `arastirma.md`: ne işe yarar, kim alır, neden alır, rakip fiyatlar, en çok izlenen 5 video, niş (mutfak · pet · guzellik · spor · bebek · arac · gadget) | Ürünü 3 cümleyle anlatabiliyorsun, niş belli; maliyet ve fiyat danışmanca onaylandı. |
-| 4 | Plan + Shopify bağlantısı | `plan.md`: web sitesi planı (sayfalar, ana mesaj), 5 fotoğraf planı (her kare tek satır), reklam planı (3 video konusu: açılış karesi + ilk söz + dönüş); `shopify-<marka>` bağlantısı | Danışmana 5 satırlık özet gitti; doğru mağaza doğrulandı. Pazar hâlâ belli değilse tek soru: "TR mi, ABD mi?" |
+| 3 | Araştırma + maliyet ve fiyat | `urun-arastirma` skill'i → `arastirma.md`: ne işe yarar, kim alır, neden alır, rakip fiyatlar, en çok izlenen 5 video, alıcının 3 şüphesi | Ürünü 3 cümleyle anlatabiliyorsun; maliyet ve fiyat danışmanca onaylandı. |
+| 4 | Yön + plan + Shopify bağlantısı | önce `yon.md` (`zevk/YON.md` 1-5), sonra `plan.md`: web sitesi planı (sayfalar, ana mesaj), 5 fotoğraf planı (her kare tek satır), reklam planı (3 video konusu: açılış karesi + ilk söz + dönüş); `shopify-<marka>` bağlantısı | Danışmana 5 satırlık özet gitti; doğru mağaza doğrulandı. Pazar hâlâ belli değilse tek soru: "TR mi, ABD mi?" |
 | 5 | Ürün fotoğrafları + logo (alt ajan) | `urun-gorselleri` skill'i | 5 foto + 4 banner + logo + favicon ölçüldü. Bu sırada danışmandan iletişim iste: ad soyad, telefon, e-posta, açık adres (il + ilçe). |
 | 6 | Web sitesi | önce `magaza-metni` (metin-taslak.md), sonra `tema-kurulum` skill'i (yayınlanmamış kopya) | Önizleme adresi danışmanda; mobil + masaüstü ekran görüntüsü kontrol edildi, kırık bağlantı yok. |
 | 6b | Kargo | `bilgi/30-web/shopify-kargo-pazarlar.md`: Pazarlar üzerinden, ücretsiz ya da danışmanın söylediği ücret | Pazardan yeniden okunan fiyat danışmanın dediğiyle aynı. Eski kargo profilini okuyup "tamam" deme. |
 | 7 | AI reklam videoları | `reklam-videosu` skill'i (8 kapı); 4'teki reklam planı; `zevk/video/KURAL.md` bağlayıcı. Önce 3 konunun metnini (açılış karesi, sözler, dönüş, kapanış) ve 1 tipografi örneğini danışmana onaylat, sonra üret. | 3 video, her biri farklı konu/kişi/mekân; karakter konuşuyor; Gemini kontrolü eklendi. |
-| 8 | Son kontrol | mobil + masaüstü, sepete ekleme, ödeme sayfası açılıyor + magaza-denetim.py çıkış 0 | Danışman "Yayınla"ya kendisi basar. Danışmana `bilgi/30-web/danisman-kontrol-listesi.md`'yi ver. |
+| 8 | Son kontrol | mobil + masaüstü, sepete ekleme, ödeme sayfası açılıyor + magaza-denetim.py çıkış 0 + kör kapı (`zevk/YON.md` 6) | Danışman "Yayınla"ya kendisi basar. Danışmana `bilgi/30-web/danisman-kontrol-listesi.md`'yi ver. |
 
 Sıra kuralları:
 - Tek seferde tek soru. Sorular yalnız 2 (marka seçimi), 3 (maliyet ve fiyat), 4 (bağlantı onayı; pazar gerekirse), 5 (iletişim) ve 7 (video metni onayı) adımlarında.

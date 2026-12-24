@@ -2,6 +2,10 @@
 
 Yeni duyuru en üste eklenir. Biçim: `## <kimlik> · <başlık>` ve altında 1-3 satır. Nabız her bilgisayarda yeni duyuruyu bir kez gösterir.
 
+## 2026-12-24-yon · Hazır mağaza kılığı kalktı
+Aynı nişteki mağazalar birbirinin kopyası çıkıyordu. Captain artık önce alıcının neden almayacağını buluyor, renk, font, fotoğraf ve sayfa sırasını ona göre seçiyor. Denetim eski hazır stili yakalıyor.
+Mağazan varsa Captain'a "mağazamın yönünü yeniden kur" de; taslakta hazırlar, sen yayınlarsın.
+
 ## 2026-12-22-magaza · Mağaza kontrolü sıkılaştı
 Kurucu bir mağazayı reddetti: varsayılan mağaza adı, beyaz kutulu logo, rakipsiz karşılaştırma, tekrar eden fotoğraf, hep aynı sayfa düzeni. Denetim artık bunları yakalıyor, sayfa düzeni ürüne göre seçiliyor.
 Mağazan varsa Captain'a "mağazamı yeni kurallarla denetle ve düzelt" de.

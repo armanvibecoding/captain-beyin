@@ -26,12 +26,5 @@ Kurucu: "Her şeyinde bin tane hata var, logosu dahil. Neden hep aynı template?
 | "Our promise: simple, honest" gibi her markaya uyan cümle | Marka adını değiştirince bozulmayan cümle silinir. |
 | "Vergi çıkabilir" ile "ödemede gösterilir" yan yana | Vergi, kargo ve iade yolu ödeme ekranında denenir, yalnız doğrulanan yazılır. |
 
-## Sayfa iskeleti: ürüne göre seç, her mağazada aynısını kullanma
-(Hipotez: henüz satışla ölçülmedi. Seçimi ve nedenini `musteri/<marka>/DURUM.md`'ye yaz.)
-| Alıcı neye ikna olur? | Ürün sayfası sırası (satın alma kutusundan sonra) |
-|---|---|
-| Sonucu görünce (hobi, oyuncak, mutfak aleti) | yapılanlar galerisi/video → 3 adım → kutuda ne var → alıcının soruları |
-| Derdini tanıyınca (ağrı, temizlik, bebek) | sorun anı → nasıl çözüyor → karşılaştırma → sorular |
-| Teknik uyumla (araç, elektronik) | uyum kontrolü → ölçü/özellik → kurulum → karşılaştırma → sorular |
-| Birine verecekse (hediye) | açılış anı → kime uygun → kutu → teslim tarihi → sorular |
-Ana sayfa bunun kısaltması değildir: tek büyük görsel, tek söz, en güçlü kanıt, ürüne geçiş.
+## Sayfa iskeleti
+Hazır tablo kaldırıldı: sıra `zevk/YON.md` ile alıcının şüphesinden kurulur.

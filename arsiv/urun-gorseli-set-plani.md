@@ -1,4 +1,6 @@
-# Ürün görsel seti planı (G0, G1-G8, bannerlar, bölüm görselleri)
+# Ürün görsel seti planı: reklam ve Merchant Center için
+
+Mağaza galerisinin sırası ve 5 karesi buradan değil `zevk/urun-foto/KURAL.md`'den gelir. G0 (beyaz zemin) yalnız Merchant Center akışına ek görsel olarak verilir.
 
 - Referans YALNIZ yüklenen ürün fotoğraflarıdır; web'de bulunan görsel referans yapılmaz. Referanslar numaralanır (Ref 1: ön, Ref 2: yan).
 - Üretimden önce ürünün yapısal sadakat listesi çıkarılır (5-10 somut detay: parça sayısı, kapanış yeri, kapak tipi vb.); tek sapma görseli reddettirir, 'benzer' kabul edilmez.
