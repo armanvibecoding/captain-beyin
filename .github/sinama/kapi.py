@@ -73,6 +73,10 @@ sys.path.insert(0, str(K / "araclar"))
 denetim = __import__("magaza-denetim")
 bak("Denetim yayında olmayan ürünü yakalıyor", denetim.k_satis({"urun_yok": "/products/x", "urun": ""}, None)[0] is False
     and denetim.k_satis({"urun": '<form action="/cart/add">'}, None)[0] is True and denetim.k_satis({"urun": ""}, None)[0] is None)
+ts = lambda u, k: denetim.k_teslim({"urun": u, "kargo": k}, None)[0]
+bak("Denetim çelişen teslim süresini yakalıyor", ts("<p>Delivery in 2-3 weeks</p>", "<p>Shipping takes 3 to 5 business days</p>") is False
+    and ts("<p>Teslim süresi 7-14 iş günü</p><p>30 gün içinde iade</p>", "<p>2 iş günü içinde kargoya verilir</p><p>Teslimat 10–15 gün sürer</p>") is True
+    and ts("<p>x</p>", "") is None)
 ANAHTAR = re.compile(r"sk-[A-Za-z0-9_-]{24,}|shp(?:at|ss|ca|pa)_[0-9a-fA-F]{20,}|AIza[\w-]{30,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}"
                      r"|AKIA[0-9A-Z]{16}|xox[bap]-[\w-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----")
 sizinti = []

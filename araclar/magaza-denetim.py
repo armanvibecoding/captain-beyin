@@ -464,13 +464,43 @@ def k_satis(ev, _):
     return True, "ürün sayfası açılıyor, sepete ekleme formu var"
 
 
+GUN = re.compile(r"(\d{1,2})(?:\s*(?:[-–—]|to|ile|ila)\s*(\d{1,2}))?\s*(?:(?:business|working)\s+|iş\s+)?(days?|weeks?|gün|hafta)", re.I)
+TESLIM = re.compile(r"deliver|arriv|shipping|teslim|kargo|elinizde|kapınızda", re.I)
+TESLIM_DISI = re.compile(r"return|refund|guarantee|warranty|cancel|iade|cayma|garanti|iptal|dispatch|process|leaves|hazırlan|kargoya|yola çık", re.I)
+
+
+def teslim_gunleri(metin):
+    """Teslim süresi söyleyen cümlelerdeki en kısa ve en uzun gün; yoksa None. İade ve hazırlık süreleri sayılmaz."""
+    gun = []
+    for c in re.split(r"(?<=[.!?])\s+|\n+", metin):
+        for m in GUN.finditer(c):
+            cevre = c[max(0, m.start() - 60):m.end() + 40]
+            if TESLIM.search(cevre) and not TESLIM_DISI.search(cevre):
+                kat = 7 if re.match(r"week|hafta", m.group(3), re.I) else 1
+                gun += [int(m.group(1)) * kat, int(m.group(2) or m.group(1)) * kat]
+    return (min(gun), max(gun)) if gun else None
+
+
+def k_teslim(ev, _):
+    """Ürün sayfası bir süre, kargo politikası başka bir süre söylüyorsa müşteri ikisine de inanmaz."""
+    satirli = lambda h: metin_temiz(re.sub(r"</(?:p|li|div|h\d|summary|td|span)>|<br\s*/?>", ". ", re.sub(r"<(script|style)\b.*?</\1>", " ", h, flags=re.S | re.I)))
+    urun = teslim_gunleri(satirli(ev["urun"])) if ev["urun"] else None
+    kargo = teslim_gunleri(satirli(ev["kargo"])) if ev.get("kargo") else None
+    if ev["urun"] and not urun:
+        return None, "[göz kontrolü] ürün sayfasında teslim süresi okunamadı"
+    if not (urun and kargo):
+        return None, "teslim süresi karşılaştırılamadı (ürün ya da kargo politikası okunmadı)"
+    yaz = "ürün sayfası %d-%d gün, kargo politikası %d-%d gün" % (urun + kargo)
+    return not (urun[1] < kargo[0] or kargo[1] < urun[0]), yaz + ("; Shopify'daki kargo seçeneğinin adı da aynı olmalı")
+
+
 KONTROLLER = [("Satın alınabilir", k_satis), ("Hazır kılık", k_kilik), ("Menü", k_menu), ("Footer", k_footer), ("Fiyat biçimi", k_fiyat),
               ("Kesik çizgi", k_kesik), ("Metin uzunluğu", k_metin),
               ("Yer tutucu", k_yertutucu), ("Galeri ilk görsel", k_gorsel),
               ("Mağaza adı", k_ad), ("Dil karışması", k_dil), ("Karşılaştırma", k_karsilastirma),
               ("Tekrar eden fotoğraf", k_tekrar_foto), ("Tekrar eden bölüm", k_tekrar_bolum),
               ("Logo", k_logo), ("Kayan şerit", k_serit), ("Dolu ana sayfa", k_dolu_ana),
-              ("Temadan kalan söz", k_hazir_soz), ("Politikalar", k_politika)]
+              ("Temadan kalan söz", k_hazir_soz), ("Politikalar", k_politika), ("Teslim süresi", k_teslim)]
 
 
 def linkle(h):
@@ -479,10 +509,10 @@ def linkle(h):
     return p.liste
 
 
-def denetle(ana, urun, logo=None, ek=(), politika=None, urun_yok=""):
+def denetle(ana, urun, logo=None, ek=(), politika=None, urun_yok="", kargo=""):
     ham = [ana] + ([urun] if urun else [])
     ev = {"links": linkle(ana), "sayfalar": [metin_temiz(x) for x in ham], "ham": ham, "urun": urun,
-          "logo": logo, "ek": list(ek), "politika": politika, "urun_yok": urun_yok}
+          "logo": logo, "ek": list(ek), "politika": politika, "urun_yok": urun_yok, "kargo": kargo}
     sonuc = []
     for ad, fn in KONTROLLER:
         d, kanit = fn(ev, None)
@@ -498,14 +528,16 @@ def main():
     ap.add_argument("--dosya", help="anasayfa HTML dosyası (ağsız sınama)")
     ap.add_argument("--logo-dosya", help="logo dosyası (ağsız sınama)")
     ap.add_argument("--ek-dosya", action="append", default=[], help="iletişim gibi ek sayfa HTML dosyası")
+    ap.add_argument("--kargo-dosya", help="kargo politikası HTML dosyası (ağsız sınama)")
     ap.add_argument("--urun-dosya", help="ürün sayfası HTML dosyası")
     a = ap.parse_args()
-    logo, ek, politika, urun_yok = None, [], None, ""
+    logo, ek, politika, urun_yok, kargo = None, [], None, "", ""
     try:
         if a.dosya:
             ana = open(a.dosya, encoding="utf-8", errors="replace").read()
             urun = open(a.urun_dosya, encoding="utf-8", errors="replace").read() if a.urun_dosya else ""
             logo = open(a.logo_dosya, "rb").read() if a.logo_dosya else None
+            kargo = open(a.kargo_dosya, encoding="utf-8", errors="replace").read() if a.kargo_dosya else ""
             ek = [open(x, encoding="utf-8", errors="replace").read() for x in a.ek_dosya]
         elif a.adres:
             pr = urllib.parse.urlsplit(a.adres if "//" in a.adres else "https://" + a.adres)
@@ -550,7 +582,9 @@ def main():
             politika = {}
             for ad in ("refund-policy", "shipping-policy", "terms-of-service"):
                 try:
-                    c.al(taban + "/policies/" + ad)
+                    _, h = c.al(taban + "/policies/" + ad)
+                    if ad == "shipping-policy":
+                        kargo = h
                     politika[ad] = 200
                 except Denetlenemedi as e:
                     politika[ad] = 404 if str(e).startswith("HTTP 404") else None
@@ -561,7 +595,7 @@ def main():
         sys.exit(2)
     if not urun:
         print("UYARI: ürün sayfası yok (--urun-dosya verilmedi ya da /products/ linki bulunamadı); ürün kontrolleri eksik kalır.", file=sys.stderr)
-    sonuc = denetle(ana, urun, logo, ek, politika, urun_yok)
+    sonuc = denetle(ana, urun, logo, ek, politika, urun_yok, kargo)
     print("| Kontrol | Sonuç | Kanıt |")
     print("|---|---|---|")
     for ad, d, k in sonuc:
