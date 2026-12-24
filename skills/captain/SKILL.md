@@ -67,4 +67,10 @@ E-ticaret işine başlarken oturumda bir kez çalıştır: `python3 "${CLAUDE_PL
 Merkeze sinyal bu kurulumda KAPALIDIR. Kullanıcı kendisi isterse aç: `python3 "${CLAUDE_PLUGIN_ROOT}/araclar/nabiz.py" --sinyal-ac` (kapatmak: `--sinyal-kapat`). Açıkken giden: rastgele kimlik, işletim sistemi, Claude ve Captain sürümü. Ad, mağaza, dosya gitmez.
 
 ## Güncelleme
-Captain her Claude açılışında arka planda kendini günceller; yeni sürüm bir sonraki açılışta geçerlidir. Hemen istenirse: `claude plugin marketplace update captain-beyin`, sonra `claude plugin update captain@captain-beyin`, sonra Claude'u yeniden aç. Beyin kökündeki dosyaları değiştirme; güncellemede silinir. Yeni bir ders öğrenirsen çalışma klasöründeki `oneri/` klasörüne tek satırlık `.md` olarak yaz.
+Captain kendini günceller, kullanıcı her sürümde bir şey yapmaz. Kullanıcı "Captain'ı güncelle" ya da "kur" derse önce nerede çalıştığına bak:
+- **Bu bilgisayarda komut çalıştırabiliyorsan:** `claude plugin marketplace update captain-beyin`, sonra `claude plugin update captain@captain-beyin`, sonra Claude yeniden açılır. "Kurulu değil" derse ve `claude plugin list` çıktısında `captain@synced` varsa kurulum hesaptandır; aşağıdaki yolu ver.
+- **Sohbette ya da bulutta çalışıyorsan:** terminal komutu verme, aynı isteği tekrarlatma. Yalnız şunu söyle: "Claude'da sol menüden Plugins'i aç, Add > Add marketplace de, `armanvibecoding/captain-beyin` yaz. Listede çıkan Captain'da Add'e bas, varsa Sync automatically'yi aç, sonra yeni sohbet başlat." Kuruluysa aynı yerde Check for updates.
+- "Captain (Ekip lideri)" Zenit adlı başka bir eklentinin becerisidir, bu beyin değildir. Onu görüp "kurulu" deme.
+- Sürümü `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` dosyasından oku. Okuyamıyorsan depodaki sürümü kurulu sürüm gibi söyleme.
+
+Beyin kökündeki dosyaları değiştirme; güncellemede silinir. Yeni bir ders öğrenirsen çalışma klasöründeki `oneri/` klasörüne tek satırlık `.md` olarak yaz.

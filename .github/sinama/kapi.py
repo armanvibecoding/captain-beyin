@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Ana dalın kapısı: bu sınama geçmeyen sürümü GitHub `main`e almaz (dal koruması). Ağ ve hesap gerekmez."""
-import json, os, re, shutil, subprocess, sys
+import json, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -56,6 +56,19 @@ ayar = json.loads((K / ".claude/settings.json").read_text(encoding="utf-8"))
 bak("Kapı ayarlarda bağlı", "canli-tema-kapisi.py" in json.dumps(ayar.get("hooks", {}).get("PreToolUse", [])))
 kanca = json.dumps(json.loads((K / "hooks/hooks.json").read_text(encoding="utf-8"))["hooks"])
 bak("Eklenti kancaları bağlı", "eklenti-guncelle.py" in kanca and "canli-tema-kapisi.py" in kanca)
+oku = (K / "README.md").read_text(encoding="utf-8")
+beceri = (K / "skills/captain/SKILL.md").read_text(encoding="utf-8")
+bak("Sohbetteki Claude hesap kurulumunu tarif ediyor", all("Add marketplace" in t and "armanvibecoding/captain-beyin" in t and "Zenit" in t for t in (oku, beceri)))
+with tempfile.TemporaryDirectory() as ev:
+    def gunc(kurulu):
+        for ad in (".captain", ".claude/plugins"):
+            (Path(ev) / ad).mkdir(parents=True, exist_ok=True)
+        (Path(ev) / ".captain/eklenti.json").write_text(json.dumps({"ust_uste": 3, "hata": "x", "deneme": time.time()}), encoding="utf-8")
+        (Path(ev) / ".claude/plugins/installed_plugins.json").write_text(json.dumps({"plugins": {"captain@captain-beyin": []} if kurulu else {}}), encoding="utf-8")
+        o = {**os.environ, "HOME": ev, "USERPROFILE": ev, "PYTHONIOENCODING": "utf-8"}
+        o.pop("CLAUDE_CONFIG_DIR", None)
+        return subprocess.run([sys.executable, str(K / "araclar/eklenti-guncelle.py")], env=o, capture_output=True, text=True, encoding="utf-8").stdout
+    bak("Güncelleme uyarısı yalnız terminal kurulumunda", "güncelleyemiyor" in gunc(True) and not gunc(False).strip())
 sys.path.insert(0, str(K / "araclar"))
 denetim = __import__("magaza-denetim")
 bak("Denetim yayında olmayan ürünü yakalıyor", denetim.k_satis({"urun_yok": "/products/x", "urun": ""}, None)[0] is False

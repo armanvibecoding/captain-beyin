@@ -4,6 +4,7 @@
 Açılışı bekletmez: güncelleme arka planda iner, bir SONRAKİ açılışta geçerli olur. Yeni sürüme geçilmişse
 ya da güncelleme üst üste 3 kez olmadıysa Claude'a tek satır yazar, yoksa sessizdir.
 Yalnız Claude'un kendi iki komutunu çalıştırır; yazdığı tek dosya ~/.captain/eklenti.json. Hiçbir bilgi göndermez.
+Claude hesabına eklenmiş kopyada çalışmaz; onu hesap kendisi eşitler.
 Kapatmak için: ~/.captain/guncelleme dosyasına "kapali" yaz ya da CAPTAIN_GUNCELLEME_KAPALI=1
 """
 import json, os, shutil, subprocess, sys, time
@@ -28,6 +29,17 @@ def yaz(**k):
     gecici = DURUM.with_suffix(f".{os.getpid()}")
     gecici.write_text(json.dumps({**oku(), **k}, ensure_ascii=False), encoding="utf-8")
     os.replace(gecici, DURUM)
+
+
+def yerel():
+    """Yalnız `claude plugin install` kurulumu bu komutlarla güncellenir. Claude hesabına eklenen kopyayı hesap eşitler."""
+    if "synced" in DEPO.parts:
+        return False
+    kok = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
+    try:
+        return "captain@captain-beyin" in json.loads((kok / "plugins/installed_plugins.json").read_text(encoding="utf-8"))["plugins"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
 
 
 def kapali():
@@ -62,6 +74,8 @@ def main():
     d = oku()
     if d.get("surum") and d["surum"] != surum:
         print(f"[nabız] Captain güncellendi: {d['surum']} → {surum}. E-ticaret işi açılırsa danışmana tek cümleyle söyle.")
+    if not yerel():
+        return yaz(surum=surum, ust_uste=0, hata="")
     if d.get("ust_uste", 0) >= 3:
         print("[nabız] Captain kendini güncelleyemiyor: " + " ".join(d.get("hata", "").split())
               + ". E-ticaret işi açılırsa `claude plugin marketplace update captain-beyin` ve `claude plugin update captain@captain-beyin` komutlarını dene.")

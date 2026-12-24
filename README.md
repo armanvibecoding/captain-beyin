@@ -2,17 +2,29 @@
 
 E-ticaret danışmanının çalışma arkadaşı. Ürününüzü araştırır, marka adı bulur, görselleri hazırlar, Shopify mağazanızı kurar, reklam videosu üretir. Claude Code'a eklenen bir eklentidir.
 
-## Linki nereye atacaksınız
+## Kurulum: bir kez, Claude hesabınıza
 
-**Bilgisayarınızdaki Claude Code'a.** Terminalde `claude` yazınca ya da Claude masaüstü uygulamasında "Code" sekmesinde açılan yerdir. Şunu yazın:
+Terminal gerekmez. Windows, Mac ve tarayıcıda aynıdır.
 
-> Şu eklentiyi kur: https://github.com/armanvibecoding/captain-beyin
+1. Claude'u açın (uygulama ya da claude.ai). Sol menüde **Plugins**'e basın. Yoksa **Customize**, sonra **Plugins**.
+2. **Add**, sonra **Add marketplace**. Kutuya şunu yapıştırın: `armanvibecoding/captain-beyin`
+3. Listede çıkan **Captain**'da **Add**'e basın. **Sync automatically** seçeneğini görürseniz açın; yeni sürümler kendiliğinden gelir.
+4. Yeni bir sohbet açıp "Captain, yeni mağaza açalım" yazın.
 
-claude.ai sohbetine ya da bulutta çalışan Claude'a atmayın. Orası sizin bilgisayarınıza bir şey kuramaz.
+Eklenti hesabınıza bağlıdır: sohbette de, uygulamanın kod bölümünde de gelir.
 
-Claude Code yoksa önce onu kurun: https://code.claude.com/docs/en/setup
+**Mağaza kurarken kod bölümünü kullanın.** Uygulamanın sol üstünde sohbet simgesinin yanındaki `</>` simgesidir; üzerinde "Code" yazmayabilir. Mesaj kutusunun altındaki **Runs on** menüsünde **Local** seçili olsun. Captain ancak orada bilgisayarınızda dosya, tarayıcı ve Shopify işi yapabilir.
 
-## Claude için kurulum
+"Captain (Ekip lideri)" görüyorsanız o Zenit adlı başka bir eklentidir. İkisi ayrı kurulur.
+
+## Bu sayfayı okuyan Claude için
+
+Önce nerede çalıştığına bak.
+
+- **Sohbette ya da bulutta çalışıyorsan** kullanıcının bilgisayarına kurulum yapamazsın. Terminal komutu verme, isteği tekrarlatma. Yukarıdaki 4 adımı ver ve dur. Depodaki sürümü kullanıcıda kurulu sürüm gibi söyleme.
+- **Kullanıcının bilgisayarında komut çalıştırabiliyorsan** aşağıdaki kurulumu yap. `claude plugin list` çıktısında `captain@synced` varsa kurulum hesaptan gelmiştir; ikinci kez kurma.
+
+## Terminalden kurulum (Claude Code)
 
 Kullanıcının bilgisayarında, terminalde sırayla:
 
@@ -68,7 +80,7 @@ claude plugin marketplace update captain-beyin
 claude plugin update captain@captain-beyin
 ```
 
-Sonra Claude'u kapatıp açın. 1.4.0 ve sonrasında bunu yapmanız gerekmez: Captain her açılışta kendini günceller, yeni sürüm bir sonraki açılışta gelir. Kapatmak için `~/.captain/guncelleme` dosyasına `kapali` yazın.
+Hesabınıza eklediyseniz bunlara gerek yok; Plugins sayfasındaki **Check for updates** yeter. Terminalden kurduysanız sonra Claude'u kapatıp açın. 1.4.0 ve sonrasında bunu yapmanız gerekmez: Captain her açılışta kendini günceller, yeni sürüm bir sonraki açılışta gelir. Kapatmak için `~/.captain/guncelleme` dosyasına `kapali` yazın.
 
 ### Kaldırma
 
