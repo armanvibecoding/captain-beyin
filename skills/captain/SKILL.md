@@ -68,8 +68,8 @@ Merkeze sinyal bu kurulumda KAPALIDIR. Kullanıcı kendisi isterse aç: `python3
 
 ## Güncelleme
 Captain kendini günceller, kullanıcı her sürümde bir şey yapmaz. Kullanıcı "Captain'ı güncelle" ya da "kur" derse önce nerede çalıştığına bak:
-- **Bu bilgisayarda komut çalıştırabiliyorsan:** `claude plugin marketplace update captain-beyin`, sonra `claude plugin update captain@captain-beyin`, sonra Claude yeniden açılır. "Kurulu değil" derse ve `claude plugin list` çıktısında `captain@synced` varsa kurulum hesaptandır; aşağıdaki yolu ver.
-- **Sohbette ya da bulutta çalışıyorsan:** terminal komutu verme, aynı isteği tekrarlatma. Yalnız şunu söyle: "Claude'da sol menüden Plugins'i aç, Add > Add marketplace de, `armanvibecoding/captain-beyin` yaz. Listede çıkan Captain'da Add'e bas, varsa Sync automatically'yi aç, sonra yeni sohbet başlat." Kuruluysa aynı yerde Check for updates.
+- **Bu bilgisayarda komut çalıştırabiliyorsan:** `claude plugin marketplace update captain-beyin`, sonra `claude plugin update captain@captain-beyin`, sonra Claude yeniden açılır. "Kurulu değil" derse ve `claude plugin list` çıktısında `captain@synced` varsa kurulum hesaptandır; Plugins sayfasındaki Check for updates yolunu ver.
+- **Sohbette ya da bulutta çalışıyorsan** kurulum yapamazsın; isteği tekrarlatma. Kullanıcıya şu sırayı ver: (1) terminali aç (Windows: Başlat'a powershell), (2) `claude plugin marketplace add armanvibecoding/captain-beyin`, sonra `claude plugin install captain@captain-beyin`, (3) pencereyi kapat, yeni terminalde `claude` yaz, (4) bu sohbetin özetini yapıştır ve "Captain, kaldığımız yerden devam et" de. Özeti sen hazırla. Ertesi gün `claude`, sonra `/resume`. Terminal istemezse: Plugins > Add > Add marketplace > `armanvibecoding/captain-beyin`.
 - "Captain (Ekip lideri)" Zenit adlı başka bir eklentinin becerisidir, bu beyin değildir. Onu görüp "kurulu" deme.
 - Sürümü `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` dosyasından oku. Okuyamıyorsan depodaki sürümü kurulu sürüm gibi söyleme.
 

@@ -58,7 +58,7 @@ kanca = json.dumps(json.loads((K / "hooks/hooks.json").read_text(encoding="utf-8
 bak("Eklenti kancaları bağlı", "eklenti-guncelle.py" in kanca and "canli-tema-kapisi.py" in kanca)
 oku = (K / "README.md").read_text(encoding="utf-8")
 beceri = (K / "skills/captain/SKILL.md").read_text(encoding="utf-8")
-bak("Sohbetteki Claude hesap kurulumunu tarif ediyor", all("Add marketplace" in t and "armanvibecoding/captain-beyin" in t and "Zenit" in t for t in (oku, beceri)))
+bak("Sohbetteki Claude terminal kurulumunu tarif ediyor", all("claude plugin install captain@captain-beyin" in t and "/resume" in t and "Add marketplace" in t and "armanvibecoding/captain-beyin" in t and "Zenit" in t for t in (oku, beceri)))
 with tempfile.TemporaryDirectory() as ev:
     def gunc(kurulu):
         for ad in (".captain", ".claude/plugins"):

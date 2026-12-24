@@ -2,18 +2,26 @@
 
 E-ticaret danışmanının çalışma arkadaşı. Ürününüzü araştırır, marka adı bulur, görselleri hazırlar, Shopify mağazanızı kurar, reklam videosu üretir. Claude Code'a eklenen bir eklentidir.
 
-## Kurulum: bir kez, Claude hesabınıza
+## Kurulum: bir kez, terminalden
 
-Terminal gerekmez. Windows, Mac ve tarayıcıda aynıdır.
+1. Terminali açın. Windows: Başlat'a `powershell` yazın. Mac: Terminal.
+2. Şu iki satırı sırayla yapıştırın, her birinde Enter'a basın:
 
-1. Claude'u açın (uygulama ya da claude.ai). Sol menüde **Plugins**'e basın. Yoksa **Customize**, sonra **Plugins**.
-2. **Add**, sonra **Add marketplace**. Kutuya şunu yapıştırın: `armanvibecoding/captain-beyin`
-3. Listede çıkan **Captain**'da **Add**'e basın. **Sync automatically** seçeneğini görürseniz açın; yeni sürümler kendiliğinden gelir.
-4. Yeni bir sohbet açıp "Captain, yeni mağaza açalım" yazın.
+```
+claude plugin marketplace add armanvibecoding/captain-beyin
+claude plugin install captain@captain-beyin
+```
 
-Eklenti hesabınıza bağlıdır: sohbette de, uygulamanın kod bölümünde de gelir.
+3. Pencereyi kapatın. Yeni bir terminal açıp (Windows'ta `cmd` de olur) `claude` yazın, Enter. Bundan sonra hep böyle açılır.
+4. "Captain, yeni mağaza açalım" yazın.
 
-**Mağaza kurarken kod bölümünü kullanın.** Uygulamanın sol üstünde sohbet simgesinin yanındaki `</>` simgesidir; üzerinde "Code" yazmayabilir. Mesaj kutusunun altındaki **Runs on** menüsünde **Local** seçili olsun. Captain ancak orada bilgisayarınızda dosya, tarayıcı ve Shopify işi yapabilir.
+"claude tanınmıyor" derse önce Claude Code'u kurun, sonra terminali kapatıp açın. Windows (PowerShell): `irm https://claude.ai/install.ps1 | iex` · Mac: `curl -fsSL https://claude.ai/install.sh | bash`
+
+**Normal Claude sohbetindeki işe terminalde devam etmek:** o sohbete "Bu sohbette yaptığımız her şeyi, kararları ve linkleri tek metinde özetle" yazın, çıkan özeti terminaldeki Claude'a yapıştırın, sonuna "Captain, kaldığımız yerden devam et" ekleyin.
+
+**Ertesi gün devam etmek:** `claude` yazıp açın, `/resume` yazın, listeden eski konuşmayı seçin. Listede yalnız terminalde, aynı klasörde yapılan konuşmalar çıkar.
+
+**Terminal istemeyenler için:** Claude'da sol menüden **Plugins**, **Add**, **Add marketplace**, `armanvibecoding/captain-beyin`, sonra Captain'da **Add**. Bu yolla gelen Captain sohbette bilgisayarınızda iş yapamaz; mağaza kurmak için terminali kullanın.
 
 "Captain (Ekip lideri)" görüyorsanız o Zenit adlı başka bir eklentidir. İkisi ayrı kurulur.
 
@@ -21,7 +29,7 @@ Eklenti hesabınıza bağlıdır: sohbette de, uygulamanın kod bölümünde de 
 
 Önce nerede çalıştığına bak.
 
-- **Sohbette ya da bulutta çalışıyorsan** kullanıcının bilgisayarına kurulum yapamazsın. Terminal komutu verme, isteği tekrarlatma. Yukarıdaki 4 adımı ver ve dur. Depodaki sürümü kullanıcıda kurulu sürüm gibi söyleme.
+- **Sohbette ya da bulutta çalışıyorsan** kullanıcının bilgisayarına kurulum yapamazsın. Komutu kendin çalıştırmayı deneme, isteği tekrarlatma. Yukarıdaki 4 adımı ver, bu sohbetin özetini de hazırlamayı öner ve dur. Depodaki sürümü kullanıcıda kurulu sürüm gibi söyleme.
 - **Kullanıcının bilgisayarında komut çalıştırabiliyorsan** aşağıdaki kurulumu yap. `claude plugin list` çıktısında `captain@synced` varsa kurulum hesaptan gelmiştir; ikinci kez kurma.
 
 ## Terminalden kurulum (Claude Code)
