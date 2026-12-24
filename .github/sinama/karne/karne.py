@@ -205,6 +205,7 @@ def hakem(ciftler, klasor, no, model, defter, ters=None):
     print(f"hakem {no}: {len(ciftler)} kör karşılaştırma", flush=True)
     cevap, o = claude(istem, bos, model, "", defter, f"hakem {klasor.name} {no}")
     (klasor / f"hakem-{no}-cevap.md").write_text(cevap, encoding="utf-8")
+    (klasor / f"hakem-{no}-kosu.json").write_text(json.dumps(o, ensure_ascii=False), encoding="utf-8")
     return hukum_coz(cevap, anahtar), anahtar, o
 
 

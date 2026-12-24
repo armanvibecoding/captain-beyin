@@ -108,7 +108,7 @@ def yaziyla(s):
 
 def sayilar(metin):
     """[(değer, geçtiği parça)]. Sıra numarası ve köşeli parantezdeki boşluk ("[eksik: …]") sayılmaz."""
-    t = re.sub(r"\[[^\]]*\]|\{\{.*?\}\}|#[0-9a-fA-F]{6}\b", " ", metin)
+    t = re.sub(r"\[[^\]]*\]|\{\{.*?\}\}|#[0-9a-fA-F]{6}\b|\b\dXL\b", " ", metin)
     t = re.sub(r"(?m)^[\s#>*|\-]*\d+[.)]\s+", " ", t)
     t = re.sub(r"(?mi)^([\s#>*|\-]*)(?:(?:bölüm|adım)\s*\d+|\d+\s*[·|—–-])", r"\1", t)
     out = [(deger(m[0]), t[max(0, m.start() - 25):m.end() + 20].replace("\n", " ").strip()) for m in re.finditer(SAYI, t)]
@@ -155,7 +155,7 @@ def sina():
     except ValueError:
         eksik = True
     s = {"aynı kalıp yüksek": ayni >= 80, "farklı iş düşük": farkli <= 35, "eksik başlık hata verir": eksik,
-         "bilinen rakam temiz": kaynaksiz("1. Bölüm\n2 litre, 1249 TL, 3 kademe, 14 gün iade [eksik: kaç saat]", urun) == [],
+         "bilinen rakam temiz": kaynaksiz("1. Bölüm\n2 litre, 1249 TL, 3 kademe, 2XL ve 4XL beden, 14 gün iade [eksik: kaç saat]", urun) == [],
          "uydurma rakam yakalanır": len(kaynaksiz("8.500 müşteri, %97 memnun, yüzde doksan daha hızlı, on iki saat şarj, 4,9 puan", urun)) == 5,
          "soru sayılır": soru_adedi("1. Şarj kaç saat?\n2. Garanti var mı?\nYok") == 2}
     for ad, ok in s.items():
