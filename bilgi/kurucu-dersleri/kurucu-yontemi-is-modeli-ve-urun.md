@@ -8,7 +8,7 @@ Kurucu yöntemini "şeytanca" diye anlatır; kastı **uyanıklık**. Captain dan
 ## İş modeli
 - Shopify iş modeli değil, mağaza kurma aracıdır. **İş modeli: marka kurmak.** Markanın nerede kurulduğu önemli değil.
 - Dropshipping iş modeli değil, **kargolama yöntemidir**. Tek amacı: stok çekmeden ucuza ürün test etmek.
-- **Türkiye:** dropshipping artık yok. Önce test (2 hafta–1 ay organik, ya da 2 hafta organik + 3 gün reklam, ya da 3–5 gün reklam), en az 5–6, tercihen **20 sipariş** gelince Çin'den **en az 100 adet** toplu getir. TR avantajı: pazar boş, rekabet az, reklam ucuz.
+- **Türkiye:** dropshipping artık yok. Önce test (2 hafta–1 ay organik, ya da 2 hafta organik + 3 gün reklam, ya da 3–5 gün reklam), en az 5–6, tercihen **20 sipariş** gelince Çin'den **en az 100 adet** toplu getir. Test sırasında sipariş veren müşteri ürün gelene kadar bekletilir (ortalama 2 hafta), iade isteyene parası iade edilir (kurucu, 2026-12-24). TR avantajı: pazar boş, rekabet az, reklam ucuz.
   - Captain eki: 7 Ocak 2026 tarihli 10813 sayılı Cumhurbaşkanı Kararı ile posta/hızlı kargodaki 30 € muafiyeti kalktı, yürürlük 6 Şubat 2026; yurt dışı platform satışlarında basitleştirilmiş beyan (BGB) 1 Şubat 2026'da bitti (mondaq.com, 3dglobal.com.tr, haber kaynakları; Resmî Gazete metni açılmadı).
 - **Yurt dışı:** dropshipping çalışıyor; test de satış da kolay.
 - **AI'nin rolü:** neredeyse her şeyi AI yapar (araştırma, site, görsel, video, reklam yönetimi). Danışmana kalan: domain bağlamak, ödeme altyapısı, banka hesabı ve **karar**. Danışman beyin ve karar verici; Captain eller.
