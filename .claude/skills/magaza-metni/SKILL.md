@@ -21,15 +21,16 @@ Hedef: Okuyan kişi ilk iki cümlede "bu benim" desin, sonra neden bu ürünü a
 Örnek: "Gece 3'te bebeğin burnu tıkalı, emzik tutmuyor, ağlıyor; sen yorgunsun ve elle pompa işe yaramıyor."
 Bu 3 an bütün metnin kaynağıdır. An bulamıyorsan ürün araştırması eksiktir, `urun-arastirma`'ya geri dön.
 
-## Bölüm bölüm yapı ve uzunluk
+## Parçaların uzunluğu
+Bu bir sayfa planı değildir. Hangi bölümün olacağı ve sırası `musteri/<marka>/yon.md`'den gelir; oradan seçilen parçayı bu uzunlukta yaz, tabloda var diye bölüm ekleme.
 | Bölüm | Yapı | Uzunluk |
 |---|---|---|
 | Hero başlık | sonuç ya da rahatlama ("Tıkalı burun, sakin gece") | 3-6 kelime |
 | Hero alt metin | an → çözüm | 1-2 cümle, 15-30 kelime |
 | Fayda kartı (3-4 adet) | başlık = sonuç; gövde = o anın hissi → ürünün yaptığı → neden önemli | başlık 2-5 kelime, gövde 2-3 cümle (25-45 kelime) |
 | Ürün açıklaması | 1. paragraf sorun anı · 2. paragraf çözüm ve nasıl · 3. paragraf güven (malzeme, temizlik, garanti) + 4-6 madde (madde = özellik + ne işe yarar) | 120-200 kelime |
-| Nasıl kullanılır (3 adım) | adım + o adımda ne hissedersin/neye dikkat | adım başına 1-2 cümle |
-| Karşılaştırma | 2 sütun: Bizim ürün / sıradan yöntem; satır = alıcının eski zahmeti ile fark | 4-6 satır, satır başına kısa ifade |
+| Nasıl kullanılır (yalnız kullanımı merak edilen üründe) | adım + o adımda ne hissedersin/neye dikkat | adım başına 1-2 cümle |
+| Karşılaştırma (tablo, yan yana iki fotoğraf ya da tek cümle olabilir) | alıcının gerçekten arasında kaldığı seçenekle fark | 4-6 satır, satır başına kısa ifade |
 | SSS (5-7) | alıcının gerçek kaygısı (zarar verir mi, ses yapar mı, temizliği, kargo, iade) | cevap 2-3 cümle, sıcak ve net |
 | Son çağrı | ana an + davet | 1 cümle + düğme |
 

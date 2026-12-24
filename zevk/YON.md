@@ -24,6 +24,8 @@ Her şüphenin yanına onu gözle gideren tek görüntüyü ya da tek rakamı ya
 - Fotoğraf dünyası: tek yer, tek ışık; alıcının ürünü gerçekten kullandığı yer.
 - Akılda kalan TEK şey: sayfayı kapatan kişi neyi hatırlayacak?
 - Bölümler: her satır "bölüm → giderdiği şüphe → kanıtı". Şüphe gidermeyen bölüm yazılmaz.
+- Kalıp iskelete düşme: "üç adım + karşılaştırma tablosu + kutu içeriği + iki sütun soru" dizisi her mağazada aynı çıkıyor. Bunlardan en çok ikisini ana sayfaya koy, kalanı ürün sayfasına iner. En az bir bölümün biçimi yalnız bu ürüne ait olsun (ör. günün saatleri, gerçek boyda ölçü, tek ekranı kaplayan kanıt).
+- Satın alma düğmesi ilk ekranda, sayfanın ortasında ve sonunda bulunur.
 
 ## 5. İki sınama
 1. Marka adını sil, aynı nişten başka bir ürün koy. Yön hâlâ uyuyorsa geneldir: 4'ü yeniden yaz.
