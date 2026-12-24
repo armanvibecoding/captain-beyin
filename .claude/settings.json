@@ -10,6 +10,18 @@
           }
         ]
       }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|mcp__.*[sS]hopify.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/araclar/canli-tema-kapisi.py\" 2>/dev/null || python \"$CLAUDE_PROJECT_DIR/araclar/canli-tema-kapisi.py\" 2>/dev/null || true",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   },
   "permissions": {

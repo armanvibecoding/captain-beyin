@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Ana dalın kapısı: bu sınama geçmeyen sürümü GitHub `main`e almaz (dal koruması). Ağ ve hesap gerekmez."""
+import json, os, re, shutil, subprocess, sys
+from pathlib import Path
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+K = Path(__file__).resolve().parents[2]
+hata = []
+dosyalar = [K / x for x in subprocess.run(["git", "-C", str(K), "ls-files", "-z"], capture_output=True).stdout.decode("utf-8").split("\0") if x]
+
+
+def bak(ad, tamam, ek=""):
+    print(("GEÇTİ  " if tamam else "KALDI  ") + ad + (f"  [{ek}]" if ek else ""), flush=True)
+    if not tamam:
+        hata.append(ad)
+
+
+def kos(*k, girdi=None):
+    r = subprocess.run([str(x) for x in k], cwd=K, input=girdi, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                       timeout=90, env={**os.environ, "CAPTAIN_NABIZ_KAPALI": "1", "PYTHONUTF8": "1"})
+    return r.returncode, (r.stdout + r.stderr).strip()
+
+
+def derle(p):
+    try:
+        compile(p.read_text(encoding="utf-8"), str(p), "exec"); return ""
+    except (SyntaxError, ValueError) as e:
+        return f"{p.name}: {e}"
+
+
+def coz(p):
+    try:
+        json.loads(p.read_text(encoding="utf-8")); return ""
+    except ValueError as e:
+        return f"{p.name}: {e}"
+
+
+bozuk = [x for x in (derle(p) for p in dosyalar if p.suffix == ".py") if x]
+bak("Python dosyaları derleniyor", not bozuk, "; ".join(bozuk))
+bozuk = [x for x in (coz(p) for p in dosyalar if p.suffix == ".json") if x]
+bak("JSON dosyaları okunuyor", not bozuk, "; ".join(bozuk))
+if os.name != "nt" and shutil.which("bash"):
+    bozuk = [p.name for p in dosyalar if p.suffix == ".sh" and kos("bash", "-n", p)[0]]
+    bak("Kabuk betikleri okunuyor", not bozuk, ", ".join(bozuk))
+kod, c = kos(sys.executable, "araclar/eklenti-uret.py", "--kontrol")
+bak("Üretilen beceri metinleri güncel", kod == 0, c[-200:])
+kod, c = kos(sys.executable, "araclar/nabiz.py", "--eklenti")
+bak("Oturum başı betiği (nabız) çalışıyor", kod == 0 and "Traceback" not in c, c[:120].replace("\n", " "))
+kod, c = kos(sys.executable, "araclar/canli-tema-kapisi.py", "--sina")
+bak("Canlı tema kapısı", kod == 0, c[-300:])
+kod, c = kos(sys.executable, "araclar/canli-tema-kapisi.py",
+             girdi=json.dumps({"tool_name": "Bash", "tool_input": {"command": "shopify theme publish"}}))
+bak("Kapı gerçek kanca girdisinde durduruyor", '"deny"' in c, c[:80])
+ayar = json.loads((K / ".claude/settings.json").read_text(encoding="utf-8"))
+bak("Kapı ayarlarda bağlı", "canli-tema-kapisi.py" in json.dumps(ayar.get("hooks", {}).get("PreToolUse", [])))
+ANAHTAR = re.compile(r"sk-[A-Za-z0-9_-]{24,}|shp(?:at|ss|ca|pa)_[0-9a-fA-F]{20,}|AIza[\w-]{30,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}"
+                     r"|AKIA[0-9A-Z]{16}|xox[bap]-[\w-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----")
+sizinti = []
+for p in dosyalar:
+    if p.is_file() and p.stat().st_size < 3_000_000:
+        t = p.read_bytes().decode("utf-8", "ignore")
+        if p.name.startswith(".env") or ANAHTAR.search(t):
+            sizinti.append(p.relative_to(K).as_posix())
+bak("Gizli anahtar yok", not sizinti, ", ".join(sizinti))
+sabitsiz = [p.name for p in dosyalar if p.parent.name == "araclar" and "@latest" in p.read_bytes().decode("utf-8", "ignore")]
+bak("Kurulan araçlar sabit sürümde", not sabitsiz, ", ".join(sabitsiz))
+print(f"\n{len(hata)} KALDI")
+sys.exit(1 if hata else 0)

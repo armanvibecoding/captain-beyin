@@ -22,7 +22,8 @@ Bu depo Captain'ın beynidir: karakter, kurallar, akışlar ve zevk. Kod değil,
 |---|---|---|
 | `CLAUDE.md` | karakter, konuşma biçimi, değişmez kurallar | merkez |
 | `.claude/skills/<ad>/SKILL.md` | adım adım iş akışları; açıklamasına uyan istekte otomatik açılır | merkez |
-| `.claude/settings.json` | izinler (yasaklar) ve oturum başı güncelleme kancası | merkez |
+| `.claude/settings.json` | izinler (yasaklar), oturum başı güncelleme kancası ve canlı tema kapısı | merkez |
+| `araclar/canli-tema-kapisi.py` | yayındaki temaya yazan, tema yayınlayan ya da silen araç çağrısını durdurur; yalnız klasör kurulumunda çalışır, tarayıcı tıklamasını göremez | merkez |
 | `zevk/<tür>/{iyi,kotu}/` + `KURAL.md` | kurucunun beğendiği/beğenmediği örnek görseller ve kuralı | merkez |
 | `zevk/YON.md` | her mağazanın yönü: şüphe → kanıt → görünüş → kör kapı; hazır niş tablosunun yerine geçti | merkez |
 | `arsiv/` | geçerli kurallarla çelişen eski notlar; iş yaparken okunmaz | merkez |
@@ -36,7 +37,7 @@ Bu depo Captain'ın beynidir: karakter, kurallar, akışlar ve zevk. Kod değil,
 | `araclar/mcp-hazirla.py` | `.mcp.json`'daki bağlantıları önceden indirir, yanıt süresini ölçer; kur betikleri çağırır | merkez |
 | `araclar/eklenti-uret.py` | eklenti metinlerini `CLAUDE.md`'den üretir (`--kontrol` ile güncelliği ölçer) | merkez |
 | `skills/captain/` | üretilen dosya, elle değiştirilmez | betik |
-| `.github/` | Windows'ta kurulum sınaması (GitHub Actions) | merkez |
+| `.github/` | `kapi`: her sürümün Mac, Windows ve Linux sınaması; `eklenti-sinama`: tam kurulum sınaması | merkez |
 | `araclar/nabiz.py` | bilgisayar ve beyin durumu, güncelleme ve `DUYURU.md` duyurusu gelince masaüstü bildirimi, merkeze isimsiz açık-bilgisayar sinyali (ntfy); oturum başında kanca çalıştırır | merkez |
 | `DUYURU.md` | merkezden danışmanlara mesaj; en üste `## <kimlik> · <başlık>` eklenip push edilir | merkez |
 | `bilgi/30-web/tema-guncellemeleri.md` + `tema-guncelle` skill | yeni zip göndermeden temayı sürüm sürüm günceller | merkez |
@@ -44,6 +45,7 @@ Bu depo Captain'ın beynidir: karakter, kurallar, akışlar ve zevk. Kod değil,
 | `musteri/` | danışmanın marka/mağaza işleri, kişisel bilgi | yalnız danışman makinesi, git'e girmez |
 
 ## Değişiklik yolu
+Danışmanlar `main` dalını çeker. Değişiklik önce `gelisim` dalına itilir; `kapi` sınaması üç sistemde geçince aynı commit `main`e alınır.
 1. Kurucu bir görseli beğenir/beğenmez → `zevk/<tür>/iyi|kotu/` altına görsel + bir satır neden.
 2. Tekrar eden ders → `bilgi/` ya da ilgili skill'e kural; `CLAUDE.md` 60 satırı geçmez.
 3. `CLAUDE.md` ya da bir beceri değiştiyse: `python3 araclar/eklenti-uret.py`.

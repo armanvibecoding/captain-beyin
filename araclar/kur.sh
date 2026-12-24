@@ -45,7 +45,7 @@ bak "Node.js" npx brew install node
 bak "Python 3" python3 brew install python
 bak "ffmpeg" ffmpeg brew install ffmpeg
 bak "Google Chrome" Chrome brew install --cask google-chrome
-bak "Shopify CLI" shopify npm install -g @shopify/cli@latest
+bak "Shopify CLI" shopify npm install -g @shopify/cli@5.2.9
 
 if [ $KONTROL = 0 ] && var npx && var python3; then
   echo "[bilgi]   Yardımcı bağlantılar (Context7, Shopify Dev) indiriliyor; ilk seferde 5 dakikayı bulabilir"

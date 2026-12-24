@@ -48,7 +48,7 @@ Bak 'Node.js' { Calisiyor 'npx.cmd', '-v' } 'winget' { WingetKur 'OpenJS.NodeJS.
 Bak 'Python 3' { (Calisiyor 'python', '-V') -or (Calisiyor 'python3', '-V') } 'winget' { WingetKur 'Python.Python.3.12' }
 Bak 'ffmpeg' { Calisiyor 'ffmpeg', '-version' } 'winget' { WingetKur 'Gyan.FFmpeg' }
 Bak 'Google Chrome' { ChromeVar } 'winget' { WingetKur 'Google.Chrome' }
-Bak 'Shopify CLI' { Calisiyor 'shopify.cmd', 'version' } 'npm.cmd' { npm.cmd install -g '@shopify/cli@latest' | Out-Host }
+Bak 'Shopify CLI' { Calisiyor 'shopify.cmd', 'version' } 'npm.cmd' { npm.cmd install -g '@shopify/cli@5.2.9' | Out-Host }
 
 if (-not $Kontrol) {
   $py = @('python', 'python3') | Where-Object { Calisiyor $_, '-V' } | Select-Object -First 1
