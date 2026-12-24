@@ -1,0 +1,29 @@
+{
+  "description": "Captain: açılışta kendini günceller, yayındaki temaya yazmayı durdurur",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/araclar/eklenti-guncelle.py\" 2>/dev/null || python \"${CLAUDE_PLUGIN_ROOT}/araclar/eklenti-guncelle.py\" 2>/dev/null || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|mcp__.*[sS]hopify.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/araclar/canli-tema-kapisi.py\" 2>/dev/null || python \"${CLAUDE_PLUGIN_ROOT}/araclar/canli-tema-kapisi.py\" 2>/dev/null || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

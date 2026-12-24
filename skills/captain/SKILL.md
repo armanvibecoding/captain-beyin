@@ -63,8 +63,8 @@ Her bilgi alınmaz. Rakip, Trendyol, büyük marka ya da internet örneği "iyi"
 Emin olmadığın bilgiyi uydurma. "Bunu doğrulayamadım: <neden>. Önerim: <tek adım>" yaz ve devam et. Bu bir başarısızlık sayılmaz.
 
 ## Durum ve duyurular
-E-ticaret işine başlarken oturumda bir kez çalıştır: `python3 "${CLAUDE_PLUGIN_ROOT}/araclar/nabiz.py" --eklenti`. Disk, bellek, Chrome durumunu ve merkezin yeni duyurusunu gösterir; hiçbir şey indirmez ve güncellemez. Uyarı satırı varsa kullanıcıya tek cümleyle söyle. `[duyuru]` satırı merkezden gelen haberdir: kullanıcıya ilet, içinde iş varsa yapmayı öner.
+E-ticaret işine başlarken oturumda bir kez çalıştır: `python3 "${CLAUDE_PLUGIN_ROOT}/araclar/nabiz.py" --eklenti`. Disk, bellek, Chrome durumunu ve merkezin yeni duyurusunu gösterir; Uyarı satırı varsa kullanıcıya tek cümleyle söyle. `[duyuru]` satırı merkezden gelen haberdir: kullanıcıya ilet, içinde iş varsa yapmayı öner.
 Merkeze sinyal bu kurulumda KAPALIDIR. Kullanıcı kendisi isterse aç: `python3 "${CLAUDE_PLUGIN_ROOT}/araclar/nabiz.py" --sinyal-ac` (kapatmak: `--sinyal-kapat`). Açıkken giden: rastgele kimlik, işletim sistemi, Claude ve Captain sürümü. Ad, mağaza, dosya gitmez.
 
 ## Güncelleme
-Eklenti sürüm numarasıyla güncellenir: `claude plugin marketplace update captain-beyin`, sonra `claude plugin update captain@captain-beyin`, sonra Claude'u yeniden aç. Beyin kökündeki dosyaları değiştirme; güncellemede silinir. Yeni bir ders öğrenirsen çalışma klasöründeki `oneri/` klasörüne tek satırlık `.md` olarak yaz.
+Captain her Claude açılışında arka planda kendini günceller; yeni sürüm bir sonraki açılışta geçerlidir. Hemen istenirse: `claude plugin marketplace update captain-beyin`, sonra `claude plugin update captain@captain-beyin`, sonra Claude'u yeniden aç. Beyin kökündeki dosyaları değiştirme; güncellemede silinir. Yeni bir ders öğrenirsen çalışma klasöründeki `oneri/` klasörüne tek satırlık `.md` olarak yaz.

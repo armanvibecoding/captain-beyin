@@ -19,13 +19,13 @@ Her şüphenin yanına onu gözle gideren tek görüntüyü ya da tek rakamı ya
 `zevk/site/iyi/ORNEKLER.md` içinden 2 site seç, ayrıca aynı ürünü satan en güçlü 2 rakibi bul. `python3 araclar/ornek-cek.py <adres> …` ile görüntülerini al, AÇ ve bak. Her biri için: AL (hangi karar, neden işe yarıyor) ve ALMA. Görünüşü değil, kararı al.
 
 ## 4. Görünüş
-- Renk: ürünün kendi renginden ve kullanıldığı yerden çıkar; 4-5 hex ve her birinin nereden geldiği.
+- Renk: ürünün kendi renginden ve kullanıldığı yerden çıkar; 4-5 hex ve her birinin nereden geldiği. İlk ekranın zemini bir karardır: açık gri, kırık beyaz ve krem, karar verilmeyince gelen zemindir. Seçersen bu ürünün fotoğrafının neden onu istediğini yaz; yazamıyorsan rengi üründen al ya da fotoğrafı tam ekran kullan.
 - Font: temadaki listeden, markanın sesine göre 1-2 aile. Türkçe satışta ı, İ, ğ, ş sınanır.
 - Fotoğraf dünyası: tek yer, tek ışık; alıcının ürünü gerçekten kullandığı yer.
 - Akılda kalan TEK şey: sayfayı kapatan kişi neyi hatırlayacak?
 - Bölümler: her satır "bölüm → giderdiği şüphe → kanıtı". Şüphe gidermeyen bölüm yazılmaz.
 - Kalıp iskelete düşme: "üç adım + karşılaştırma tablosu + kutu içeriği + iki sütun soru" dizisi her mağazada aynı çıkıyor. Bunlardan en çok ikisini ana sayfaya koy, kalanı ürün sayfasına iner. En az bir bölümün biçimi yalnız bu ürüne ait olsun (ör. günün saatleri, gerçek boyda ölçü, tek ekranı kaplayan kanıt).
-- Satın alma düğmesi ilk ekranda, sayfanın ortasında ve sonunda bulunur.
+- Satın alma düğmesi ilk ekranda, sayfanın ortasında ve sonunda bulunur. Sondaki düğme "sorular + genel çağrı bandı" değil, açılıştaki fikrin sonucunu gösteren bu ürüne ait bir sahnedir.
 
 ## 5. İki sınama
 1. Marka adını sil, aynı nişten başka bir ürün koy. Yön hâlâ uyuyorsa geneldir: 4'ü yeniden yaz.

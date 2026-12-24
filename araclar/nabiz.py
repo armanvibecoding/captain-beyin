@@ -91,15 +91,24 @@ def chrome_acik():
 
 
 def guncelleme():
-    """Beyin deposunu günceller; gelen değişikliklerin başlıklarını döndürür."""
-    if EKLENTI or not (DEPO / ".git").exists() or not shutil.which("git"):
-        return []
+    """Beyin deposunu günceller. (gelen değişikliklerin başlıkları, güncellenemediyse nedeni) döndürür."""
+    if EKLENTI or not (DEPO / ".git").exists():
+        return [], ""
+    if not shutil.which("git"):
+        return [], "git kurulu değil"
     g = ["git", "-C", str(DEPO)]
+    if not calistir(g + ["rev-parse", "--abbrev-ref", "@{u}"]):
+        return [], ""  # merkeze bağlı olmayan dal: geliştirme kopyası
     calistir(g + ["fetch", "--quiet"], zaman=20)
     yeni = calistir(g + ["log", "--format=%s", "HEAD..@{u}"])
-    if yeni:
-        calistir(g + ["pull", "--ff-only", "--quiet"], zaman=30)
-    return [s for s in yeni.splitlines() if s][:5]
+    if not yeni:
+        return [], ""
+    once = calistir(g + ["rev-parse", "HEAD"])
+    calistir(g + ["pull", "--ff-only", "--quiet"], zaman=30)
+    if calistir(g + ["rev-parse", "HEAD"]) == once:
+        degisen = calistir(g + ["diff", "--name-only", "HEAD"]).splitlines()
+        return [], "bu bilgisayarda değiştirilmiş dosya: " + ", ".join(degisen[:5]) if degisen else "git pull olmadı"
+    return [x for x in yeni.splitlines() if x][:5], ""
 
 
 def bildirim_komutu(baslik, metin):
@@ -202,6 +211,7 @@ def main():
     acilis = acilis_zamani()
     yeniden = bool(acilis and eski.get("acilis") and abs(acilis - eski["acilis"]) > 120)
     disk = shutil.disk_usage(Path.home())
+    gelen, sorun = guncelleme()
     s = {
         "sistem": f"{SIS} {platform.release()}",
         "acilis_saat_once": round((simdi - acilis) / 3600, 1) if acilis else None,
@@ -212,7 +222,7 @@ def main():
         "chrome_acik": chrome_acik(),
         "claude_surum": calistir(["claude", "--version"]) or None,
         "kurulum": "eklenti" if EKLENTI else "klasör",
-        "beyin_guncellemesi": guncelleme(),
+        "beyin_guncellemesi": gelen,
     }
     DURUM.parent.mkdir(parents=True, exist_ok=True)
     DURUM.write_text(json.dumps({"acilis": acilis, "oturum": simdi}))
@@ -242,7 +252,9 @@ def main():
         print(f"[duyuru] {d['baslik']}: " + " ".join(d["metin"]))
         print("[duyuru] Bu duyuruyu danışmana ilk mesajında olduğu gibi aktar; içinde iş varsa (ör. tema güncellemesi) yapmayı öner.")
     if s["beyin_guncellemesi"]:
-        print("[nabız] Beyin güncellendi; yeni kurallar bu oturumda geçerli: " + " · ".join(s["beyin_guncellemesi"]))
+        print("[nabız] Beyin şimdi güncellendi; işe başlamadan CLAUDE.md dosyasını yeniden oku, eskisi yüklenmiş olabilir: " + " · ".join(gelen))
+    if sorun:
+        print(f"[nabız] Beyin güncellenemedi ({sorun}). Danışmana söyle; değişen dosyayı `oneri/` klasörüne kopyalayıp geri almayı öner, onaysız silme.")
 
 
 if __name__ == "__main__":

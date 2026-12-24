@@ -14,7 +14,7 @@ Bu depo Captain'ın beynidir: karakter, kurallar, akışlar ve zevk. Kod değil,
 - `.claude-plugin/plugin.json` becerileri `.claude/skills/` içinden gösterir; taşınmaz, kopyalanmaz.
 - `CLAUDE.md` eklentide yüklenmez. `araclar/eklenti-uret.py` ondan `skills/captain/SKILL.md` üretir; `<!-- yalniz-klasor -->` arası kopyalanmaz.
 - Becerilerin başındaki "Beyin kökü" notu `${CLAUDE_PLUGIN_ROOT}` ile gerçek yolu verir. Klasör kurulumunda değişken açılmaz ve yollar eskisi gibi görelidir.
-- Oturum başı kancası, git pull ve merkeze sinyal yoktur; `.claude/settings.json` (izin yasakları, konuşma stili) eklentiyle gelmez.
+- `hooks/hooks.json`: açılışta `araclar/eklenti-guncelle.py` sürümü arka planda yeniler (sonraki açılışta geçerli) ve canlı tema kapısı çalışır. Merkeze sinyal yoktur; `.claude/settings.json` (izin yasakları, konuşma stili) eklentiyle gelmez.
 - Kullanıcılar değişikliği ancak `plugin.json` içindeki `version` artınca alır.
 
 ## Klasörler
@@ -23,7 +23,7 @@ Bu depo Captain'ın beynidir: karakter, kurallar, akışlar ve zevk. Kod değil,
 | `CLAUDE.md` | karakter, konuşma biçimi, değişmez kurallar | merkez |
 | `.claude/skills/<ad>/SKILL.md` | adım adım iş akışları; açıklamasına uyan istekte otomatik açılır | merkez |
 | `.claude/settings.json` | izinler (yasaklar), oturum başı güncelleme kancası ve canlı tema kapısı | merkez |
-| `araclar/canli-tema-kapisi.py` | yayındaki temaya yazan, tema yayınlayan ya da silen araç çağrısını durdurur; yalnız klasör kurulumunda çalışır, tarayıcı tıklamasını göremez | merkez |
+| `araclar/canli-tema-kapisi.py` | yayındaki temaya yazan, tema yayınlayan ya da silen araç çağrısını durdurur; klasörde ve eklentide çalışır, tarayıcı tıklamasını göremez | merkez |
 | `zevk/<tür>/{iyi,kotu}/` + `KURAL.md` | kurucunun beğendiği/beğenmediği örnek görseller ve kuralı | merkez |
 | `zevk/YON.md` | her mağazanın yönü: şüphe → kanıt → görünüş → kör kapı; hazır niş tablosunun yerine geçti | merkez |
 | `arsiv/` | geçerli kurallarla çelişen eski notlar; iş yaparken okunmaz | merkez |

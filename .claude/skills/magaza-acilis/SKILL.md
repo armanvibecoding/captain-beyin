@@ -14,7 +14,7 @@ description: Yeni mağaza açılışı, adım adım. Danışman bir ürün (link
 
 # Yeni mağaza açılışı
 
-Hedef: danışmanın ürünü için pazara uygun, dönüşüme göre kurulmuş, görselleri ve reklam videoları hazır bir Shopify mağazası. Danışman yalnız link verir ve seçim yapar; gerisini sen yürütürsün. Her adımın sonunda ilerlemeyi yaz ("2/8 bitti") ve `musteri/<marka>/DURUM.md`'ye tek satır ekle; oturum kopsa da kalınan yer belli olsun.
+Hedef: danışmanın ürünü için pazara uygun, dönüşüme göre kurulmuş, görselleri ve reklam videoları hazır bir Shopify mağazası. Danışman yalnız link verir ve seçim yapar; gerisini sen yürütürsün. Her adımın sonunda ilerlemeyi yaz ("2/9 bitti") ve `musteri/<marka>/DURUM.md`'ye tek satır ekle; oturum kopsa da kalınan yer belli olsun.
 
 ## İlk mesaj
 Kurulumu (`kurulum` skill'i) arka planda başlat ve bunu tek kısa cümleyle söyle ("Eksik programları arka planda kuruyorum"); mesajı kurulumla doldurma. Danışmandan yalnız üç şey gerekir: adı, hangi ülkede satacağı, ürünün linki ya da 1-2 fotoğrafı. Yazdığını bir daha sorma, eksik olanı tek cümlede iste. Linki Chrome araçlarıyla aç; Chrome bağlı değilse danışmana "Claude'u `claude --chrome` ile açıp yeniden dene ya da ürünün 1-2 fotoğrafını ekle" de. Fotoğraf geldiyse linki bekleme, marka adlarına geç. Yalnız fotoğraf geldiyse ve ürünün ne olduğundan emin değilsen 5 adı öner, aynı mesajda "Ürün … mi?" diye doğrulat. Kime satacağını, fiyatı, marka fikrini, telefonunu ilk mesajda isteme; kime satılacağını sen bulursun.
@@ -53,6 +53,7 @@ Danışman bunların birkaçını tek mesajda verdiyse o soruları atla, sırada
 | 6b | Kargo | `bilgi/30-web/shopify-kargo-pazarlar.md`: Pazarlar üzerinden, ücretsiz ya da danışmanın söylediği ücret | Pazardan yeniden okunan fiyat danışmanın dediğiyle aynı. Eski kargo profilini okuyup "tamam" deme. |
 | 7 | AI reklam videoları | `reklam-videosu` skill'i (8 kapı); 4'teki reklam planı; `zevk/video/KURAL.md` bağlayıcı. Önce 3 konunun metnini (açılış karesi, sözler, dönüş, kapanış) ve 1 tipografi örneğini danışmana onaylat, sonra üret. | 3 video, her biri farklı konu/kişi/mekân; karakter konuşuyor; Gemini kontrolü eklendi. |
 | 8 | Son kontrol | bütün metinler (ürün açıklaması, sorular, politikalar dahil) baştan okunup yon.md ile karşılaştırıldı: yön değiştiyse eski alıcıya yazılmış cümle kalmadı; mobil + masaüstü, sepete ekleme, ödeme sayfası açılıyor + magaza-denetim.py çıkış 0 + kör kapı (`zevk/YON.md` 6) | Danışman "Yayınla"ya kendisi basar. Danışmana `bilgi/30-web/danisman-kontrol-listesi.md`'yi ver. |
+| 9 | Yayın sonrası | canlı adres (`--tema` ve şifre olmadan) `magaza-denetim.py` ile yeniden ölçüldü | Mağaza şifresi kalktı, ürün Etkin ve Online Mağaza'da, ürün sayfası → sepet → ödeme sayfası açılıyor. Bunlar olmadan "mağaza açık" deme: tema yayında, ürün taslakta kalırsa vitrin güzel görünür ama kimse alamaz. |
 
 Sıra kuralları:
 - Tek seferde tek soru. Sorular yalnız 2 (marka seçimi), 3 (maliyet ve fiyat), 4 (bağlantı onayı; pazar gerekirse), 5 (iletişim) ve 7 (video metni onayı) adımlarında.

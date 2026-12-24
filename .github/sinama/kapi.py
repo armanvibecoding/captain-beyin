@@ -54,6 +54,12 @@ kod, c = kos(sys.executable, "araclar/canli-tema-kapisi.py",
 bak("Kapı gerçek kanca girdisinde durduruyor", '"deny"' in c, c[:80])
 ayar = json.loads((K / ".claude/settings.json").read_text(encoding="utf-8"))
 bak("Kapı ayarlarda bağlı", "canli-tema-kapisi.py" in json.dumps(ayar.get("hooks", {}).get("PreToolUse", [])))
+kanca = json.dumps(json.loads((K / "hooks/hooks.json").read_text(encoding="utf-8"))["hooks"])
+bak("Eklenti kancaları bağlı", "eklenti-guncelle.py" in kanca and "canli-tema-kapisi.py" in kanca)
+sys.path.insert(0, str(K / "araclar"))
+denetim = __import__("magaza-denetim")
+bak("Denetim yayında olmayan ürünü yakalıyor", denetim.k_satis({"urun_yok": "/products/x", "urun": ""}, None)[0] is False
+    and denetim.k_satis({"urun": '<form action="/cart/add">'}, None)[0] is True and denetim.k_satis({"urun": ""}, None)[0] is None)
 ANAHTAR = re.compile(r"sk-[A-Za-z0-9_-]{24,}|shp(?:at|ss|ca|pa)_[0-9a-fA-F]{20,}|AIza[\w-]{30,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}"
                      r"|AKIA[0-9A-Z]{16}|xox[bap]-[\w-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----")
 sizinti = []
