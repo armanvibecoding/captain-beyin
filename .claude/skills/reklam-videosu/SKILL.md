@@ -15,7 +15,7 @@ description: Ürün için AI reklam videosu üretir; konu, metin, ses ve yazı s
 # Reklam videosu
 
 Hedef: izleyenin ilk saniyede durduğu, gerçek bir ev anı gibi görünen, AI olduğu belli olmayan, ürünü satın aldıran 3 video. Kurucu son reddi (2026-12-19): konuşmasız + yalnız stok müzik + siyah kutu/sarı kelime yazı = "AI slop". Bu akış o hataları kapıyla önler.
-Bağlayıcı kurallar: `zevk/video/KURAL.md`. Kancalar: `bilgi/10-kancalar/` (önce `_top10.md`, klişeler `_kliseler.md`).
+Bağlayıcı kurallar: `zevk/video/KURAL.md` (süre, dört soru); kalıplar: `zevk/video/iyi/ORNEKLER.md`. Kancalar: `bilgi/10-kancalar/` (önce `_top10.md`, klişeler `_kliseler.md`).
 
 ## Kapılar — sırayla, atlamadan
 

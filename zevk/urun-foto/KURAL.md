@@ -18,7 +18,7 @@
 | `foto-4-olcek.png` | Ne kadar büyük, kutudan ne çıkıyor? | el ya da bilinen nesne + kutu içeriği |
 | `foto-5-beyaz.png` | Tam olarak ne alıyorum? | düz beyaz zemin, ürün kadrajın %70-85'i; galeride sonda |
 
-Üretmeden önce 5 karenin tek cümlelik cevabını yaz. İki kare aynı cümleyi söylüyorsa biri değişir.
+Önce `zevk/urun-foto/iyi/ORNEKLER.md` listesinden ürüne en yakın iki galeriyi çek ve bak. Üretmeden önce 5 karenin tek cümlelik cevabını yaz. İki kare aynı cümleyi söylüyorsa biri değişir.
 
 ## Kontrol (her kare)
 1. En az 1200×1200 (`sips -g pixelWidth -g pixelHeight`).

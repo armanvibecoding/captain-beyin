@@ -2,6 +2,10 @@
 
 Yeni duyuru en üste eklenir. Biçim: `## <kimlik> · <başlık>` ve altında 1-3 satır. Nabız her bilgisayarda yeni duyuruyu bir kez gösterir.
 
+## 2026-12-24-video · Reklam videoları kısaldı
+Milyonluk 115 videonun ortancası 12 saniye. Captain artık 8-20 saniyelik metin yazıyor, her video için "bunu kime gönderirim?" sorusunu cevaplıyor ve ürün fotoğrafından önce iyi galerilere bakıyor.
+Yeni video isterken Captain'a "3 yeni konu öner" de.
+
 ## 2026-12-24-yon · Hazır mağaza kılığı kalktı
 Aynı nişteki mağazalar birbirinin kopyası çıkıyordu. Captain artık önce alıcının neden almayacağını buluyor, renk, font, fotoğraf ve sayfa sırasını ona göre seçiyor. Denetim eski hazır stili yakalıyor.
 Mağazan varsa Captain'a "mağazamın yönünü yeniden kur" de; taslakta hazırlar, sen yayınlarsın.
@@ -11,7 +15,7 @@ Kurucu bir mağazayı reddetti: varsayılan mağaza adı, beyaz kutulu logo, rak
 Mağazan varsa Captain'a "mağazamı yeni kurallarla denetle ve düzelt" de.
 
 ## 2026-12-18-video · Video kalitesi: 3 yeni kural
-Kurucu iki danışmanın videolarını reddetti. Yeni kurallar `zevk/video/KURAL.md`'de: her video ayrı konu ve klip seti; ürün her karede aynı (ürün kartı + referans foto); dokunuşun sonucu görünür, yazı yüzü/ürünü örtmez.
+Kurucu iki danışmanın videolarını reddetti. Kural: her video ayrı konu ve klip seti; ürün her karede aynı (ürün kartı + referans foto); dokunuşun sonucu görünür, yazı yüzü/ürünü örtmez.
 Video üretmeden önce Captain'a "video kurallarını oku" de; seri ürettiysen "mevcut videoları yeni kurallarla tara" de.
 
 ## 2026-12-16-tema35 · Tema güncellemesi v3.5: güven bölümleri

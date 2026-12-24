@@ -2,10 +2,12 @@
 """Bir mağazanın telefon ve masaüstü görüntüsünü alır (yalnız standart kütüphane + Chrome).
 
 Kullanım: python3 araclar/ornek-cek.py https://ornek.com https://baska.com/products/x [--klasor musteri/<marka>/ornek]
+Ürün fotoğrafları: python3 araclar/ornek-cek.py --galeri https://ornek.com/products/x (ilk 8 kare, yalnız Shopify mağazaları)
 Çıkış kodu: 0 hepsi alındı · 1 en az biri alınamadı.
 Çerez ya da açılır pencere sayfayı kapatıyorsa o görüntüye göre hüküm verme; siteyi Chrome'da aç.
 """
 import argparse
+import json
 import os
 import re
 import shutil
@@ -13,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.request
 from pathlib import Path
 
 ADAYLAR = ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -37,11 +40,38 @@ def cek(chrome, url, dosya, en, boy):
     return dosya.exists() and dosya.stat().st_size > 20000
 
 
+def indir(url):
+    istek = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    return urllib.request.urlopen(istek, timeout=20).read()
+
+
+def galeri(url, klasor, ad):
+    """Shopify ürününün ilk 8 fotoğrafını indirir; alınan sayıyı döndürür."""
+    try:
+        resimler = json.loads(indir(url.split("?")[0].rstrip("/") + ".js"))["images"][:8]
+        for i, r in enumerate(resimler, 1):
+            r = "https:" + r if r.startswith("//") else r
+            f = klasor / ("%s-foto-%d.jpg" % (ad, i))
+            f.write_bytes(indir(r.split("?")[0] + "?width=900&format=jpg"))
+            print("tamam   %s" % f)
+        return len(resimler)
+    except (OSError, ValueError, KeyError) as e:
+        print("ALINAMADI %s (%s)" % (url, e))
+        return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description="Örnek mağaza görüntüsü")
     ap.add_argument("adres", nargs="+")
     ap.add_argument("--klasor", default="musteri/_ornek")
+    ap.add_argument("--galeri", action="store_true", help="sayfa görüntüsü yerine ürün fotoğraflarını indir")
     a = ap.parse_args()
+    if a.galeri:
+        k = Path(a.klasor).resolve()
+        k.mkdir(parents=True, exist_ok=True)
+        adresler = [u if "//" in u else "https://" + u for u in a.adres]
+        alinan = [galeri(u, k, re.sub(r"[^a-z0-9]+", "-", u.split("//", 1)[1].lower()).strip("-")[:60]) for u in adresler]
+        sys.exit(0 if all(alinan) else 1)
     chrome = next((x for x in ADAYLAR if x and os.path.exists(x)), None)
     if not chrome:
         sys.exit("Chrome bulunamadı")
