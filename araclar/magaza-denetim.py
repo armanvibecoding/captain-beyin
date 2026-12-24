@@ -439,13 +439,26 @@ def k_kilik(ev, _):
     return True, "hazır niş stili yok"
 
 
+def k_politika(ev, _):
+    """İade, kargo ve şartlar sayfası boşsa Shopify 404 verir; ödeme sayfasında bağlantısı da çıkmaz."""
+    d = ev.get("politika")
+    if not d:
+        return None, "politika sayfaları ölçülmedi (dosyayla sınama ya da mağaza yanıt vermedi)"
+    yok = [ad for ad, durum in d.items() if durum == 404]
+    if yok:
+        return False, "politika boş: " + ", ".join(yok) + " (politikalar/<pazar>/ şablonunu doldur)"
+    if None in d.values():
+        return None, "bazı politika sayfaları okunamadı, elle aç: " + ", ".join(a for a, x in d.items() if x is None)
+    return True, "iade, kargo ve şartlar sayfası açılıyor"
+
+
 KONTROLLER = [("Hazır kılık", k_kilik), ("Menü", k_menu), ("Footer", k_footer), ("Fiyat biçimi", k_fiyat),
               ("Kesik çizgi", k_kesik), ("Metin uzunluğu", k_metin),
               ("Yer tutucu", k_yertutucu), ("Galeri ilk görsel", k_gorsel),
               ("Mağaza adı", k_ad), ("Dil karışması", k_dil), ("Karşılaştırma", k_karsilastirma),
               ("Tekrar eden fotoğraf", k_tekrar_foto), ("Tekrar eden bölüm", k_tekrar_bolum),
               ("Logo", k_logo), ("Kayan şerit", k_serit), ("Dolu ana sayfa", k_dolu_ana),
-              ("Temadan kalan söz", k_hazir_soz)]
+              ("Temadan kalan söz", k_hazir_soz), ("Politikalar", k_politika)]
 
 
 def linkle(h):
@@ -454,10 +467,10 @@ def linkle(h):
     return p.liste
 
 
-def denetle(ana, urun, logo=None, ek=()):
+def denetle(ana, urun, logo=None, ek=(), politika=None):
     ham = [ana] + ([urun] if urun else [])
     ev = {"links": linkle(ana), "sayfalar": [metin_temiz(x) for x in ham], "ham": ham, "urun": urun,
-          "logo": logo, "ek": list(ek)}
+          "logo": logo, "ek": list(ek), "politika": politika}
     sonuc = []
     for ad, fn in KONTROLLER:
         d, kanit = fn(ev, None)
@@ -475,7 +488,7 @@ def main():
     ap.add_argument("--ek-dosya", action="append", default=[], help="iletişim gibi ek sayfa HTML dosyası")
     ap.add_argument("--urun-dosya", help="ürün sayfası HTML dosyası")
     a = ap.parse_args()
-    logo, ek = None, []
+    logo, ek, politika = None, [], None
     try:
         if a.dosya:
             ana = open(a.dosya, encoding="utf-8", errors="replace").read()
@@ -517,6 +530,13 @@ def main():
                     ek.append(c.al(urllib.parse.urljoin(taban, yol))[1])
                 except Denetlenemedi:
                     pass
+            politika = {}
+            for ad in ("refund-policy", "shipping-policy", "terms-of-service"):
+                try:
+                    c.al(taban + "/policies/" + ad)
+                    politika[ad] = 200
+                except Denetlenemedi as e:
+                    politika[ad] = 404 if str(e).startswith("HTTP 404") else None
         else:
             ap.error("adres ya da --dosya ver")
     except Denetlenemedi as e:
@@ -524,7 +544,7 @@ def main():
         sys.exit(2)
     if not urun:
         print("UYARI: ürün sayfası yok (--urun-dosya verilmedi ya da /products/ linki bulunamadı); ürün kontrolleri eksik kalır.", file=sys.stderr)
-    sonuc = denetle(ana, urun, logo, ek)
+    sonuc = denetle(ana, urun, logo, ek, politika)
     print("| Kontrol | Sonuç | Kanıt |")
     print("|---|---|---|")
     for ad, d, k in sonuc:

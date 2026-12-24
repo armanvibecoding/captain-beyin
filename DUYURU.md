@@ -2,6 +2,10 @@
 
 Yeni duyuru en üste eklenir. Biçim: `## <kimlik> · <başlık>` ve altında 1-3 satır. Nabız her bilgisayarda yeni duyuruyu bir kez gösterir.
 
+## 2026-12-24-kanit · Önce ürün sözünü tutuyor mu
+Captain artık mağazadan önce ürünün ana sözünü hesapla sınıyor ve eksik rakam için tedarikçi mesajını en başta veriyor. İade, kargo ve kullanım şartları şablonları geldi; denetim boş politika sayfasını yakalıyor.
+Mağazan varsa Captain'a "politikalarımı doldur ve mağazamı denetle" de.
+
 ## 2026-12-24-video · Reklam videoları kısaldı
 Milyonluk 115 videonun ortancası 12 saniye. Captain artık 8-20 saniyelik metin yazıyor, her video için "bunu kime gönderirim?" sorusunu cevaplıyor ve ürün fotoğrafından önce iyi galerilere bakıyor.
 Yeni video isterken Captain'a "3 yeni konu öner" de.

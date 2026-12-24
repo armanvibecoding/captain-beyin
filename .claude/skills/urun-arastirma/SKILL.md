@@ -20,12 +20,13 @@ Hedef: danışman 30 saniyede "bu ürün nerede, kaça, kim satıyor, biz nasıl
 2. Kaynaklar (Chrome araçlarıyla, sırayla): Trendyol, Hepsiburada, AliExpress, Alibaba, Amazon (.com.tr ve .com), Temu. Bir pazarda yoksa öbüründe ara; yokluk da bilgidir.
 3. Görsel karşılaştırma: her adayın ürün fotoğrafını danışmanın fotoğrafıyla yan yana koy, sekmede gör. "Aynı ürün / benzer / farklı" de; aynı demek için şekil + detay eşleşmeli. Benzer ürün aynı ürün değildir.
 4. Her eşleşme için: adres, fiyat, satış/yorum sayısı (görünüyorsa), satıcı. Görünmeyen sayıyı yazma.
-5. Kaydet: `musteri/<marka>/arastirma.md` (tam tablo, adresler).
+5. Ürün ana sözünü tutuyor mu? Sözü tek cümle yaz, rakamını bul (süre, derece, pil, ölçü) ve kaba hesapla sına. Tutmuyorsa ya da rakam yoksa tedarikçi mesajını şimdi ver: en fazla 5 soru + düzenlenmemiş kullanım videosu. Bilinmeyen rakam sayfaya yazılmaz.
+6. Kaydet: `musteri/<marka>/arastirma.md` (tam tablo, adresler, ürün sözü ve kanıtı).
 
 Danışmana giden özet (en fazla 5 satır):
 - Nerede var: "Trendyol ✓ (3 satıcı, 249-399 TL) · AliExpress ✓ ($3-5) · Amazon US ✓ ($19-24)"
 - Tedarikçi: en iyi aday + birim fiyat
 - Fiyat: maliyet × 2,5 = önerilen satış fiyatı, rakiplere göre yeri
 - Fırsat: tek cümle (ör. "TR'de premium sunan yok")
-- Risk: tek cümle, varsa
+- Risk: tek cümle, varsa; ürün sözünü tutmuyor olabilirse ilk bu yazılır
 - Sonraki adım
