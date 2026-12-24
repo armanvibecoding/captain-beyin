@@ -6,7 +6,7 @@ böylece beceri metninin Claude'a hangi yollarla ulaştığı ölçülür.
 Kullanım: python3 .github/sinama/sina.py <pazar-kaynağı> <klasör-kurulumu-için-depo>
   örn.    python3 .github/sinama/sina.py armanvibecoding/captain-beyin#eklenti .
 """
-import json, os, shutil, subprocess, sys, tempfile, threading
+import json, os, shutil, subprocess, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -117,6 +117,15 @@ try:
             r = subprocess.run(komut, shell=True, cwd=is_yeri, env=ortam, capture_output=True, text=True, encoding="utf-8", errors="replace")
             print(r.stdout.strip(), r.stderr.strip())
             bak("beceri metnindeki komut boşluklu yolda aynen çalışıyor", r.returncode == 0 and '"kurulum": "eklenti"' in r.stdout)
+    # açılış kancası: arka plandaki güncelleme işçisi bu sistemde gerçekten koşup hatasız bitiyor mu
+    d, son = {}, time.time() + 90
+    while time.time() < son and "ust_uste" not in d:
+        time.sleep(1)
+        try:
+            d = json.loads((ev / ".captain/eklenti.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            pass
+    bak("açılışta kendini güncelleme koştu ve hatasız bitti", d.get("ust_uste") == 0 and not d.get("hata"), str(d))
     bak("sıradan soruda Captain kuralları yüklenmiyor", "Canlı (yayındaki) temaya doğrudan yazma" not in sor("merhaba", is_yeri)[1])
     c = kos(claude, "mcp", "list", yer=is_yeri)[1]
     bak("eklentinin iki MCP'si var", "context7" in c and "shopify-dev" in c)
