@@ -1,14 +1,6 @@
 {
  "urun": "kameralı kulaklık",
  "is": "elin doluyken gözünün gördüğünü videoya çeker",
- "is_kelimeleri": [
-  "çek",
-  "kaydet",
-  "kayıt",
-  "kamera",
-  "video"
- ],
- "kor_izleyici": "Kulağa takılan bir kamera; berber iki eli doluyken gördüğünü kaydediyor.",
  "sahneler": [
   {
    "bas": 0,
@@ -64,5 +56,20 @@
    "soz": "Elin işte, videon hazır.",
    "ses": ""
   }
- ]
+ ],
+ "kor": {
+  "video": {
+   "iz": "9ea612fc008cafd6",
+   "cevap": {
+    "is": "Kulaklığa yerleştirilmiş kamera sayesinde, elleriniz doluyken telefon tutmadan yaptığınız işi kendi gözünüzden videoya çekmeye yarıyor (düğmeyle kayıt başlıyor, görüntü telefonda izlenip paylaşılabiliyor)."
+   }
+  },
+  "video_hukum": {
+   "iz": "5ee94e13edd186cd",
+   "cevap": {
+    "anlamis": true,
+    "neden": "Eller doluyken, telefon tutmadan kişinin kendi gözünden video çekme işini tam olarak yakalamış."
+   }
+  }
+ }
 }

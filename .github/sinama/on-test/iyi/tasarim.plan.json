@@ -1,0 +1,183 @@
+{
+ "marka": "Tavo",
+ "urun": "ısıtmalı yemek kabı",
+ "urun_kelimeleri": [
+  "yemek kabı"
+ ],
+ "is": "prize takmadan, 15 dakikada yemeği kendi içinde ısıtır",
+ "supheler": [
+  "Prizsiz gerçekten ısıtır mı?",
+  "Şarjı bir gün yeter mi?",
+  "Ucuz fişli model varken neden bu?"
+ ],
+ "zemin": "#20262b",
+ "zemin_neden": "",
+ "vurgu": "#ff7a1a",
+ "fontlar": [
+  "Archivo",
+  "Archivo"
+ ],
+ "renkler": [
+  {
+   "hex": "#20262b",
+   "nereden": "kabın gövde rengi"
+  },
+  {
+   "hex": "#ff7a1a",
+   "nereden": "ısınınca yanan ekran rengi"
+  }
+ ],
+ "akilda_kalan": "ekranda 74°C yazan, prizsiz buharlı kap",
+ "ilk_ekran": {
+  "baslik": "Prizsiz, 15 dakikada sıcak öğle yemeği",
+  "alt": "Düğmeye bas, kendi içinde ısıtsın",
+  "foto": "foto-1-kanit.png",
+  "gorunen": "kamyonet kasasında kapağı açık kap, pilavdan buhar çıkıyor, kabın ekranında 74°C",
+  "dugme": "Hemen al"
+ },
+ "ana": [
+  {
+   "bolum": "Öğle molası, dört yer",
+   "bicim": "yatay şerit foto",
+   "gorunen": "şantiye, kamyonet, okul servisi ve tarlada aynı kaptan buharlı yemek yiyen dört kişi",
+   "suphe": "Benim iş yerimde olur mu?",
+   "kanit": "prizi olmayan dört gerçek yer",
+   "foto": "foto-2-kullanim.png",
+   "dugme": false,
+   "ozel": false
+  },
+  {
+   "bolum": "07:00 koy, 12:00 ye",
+   "bicim": "saat çizgisi",
+   "gorunen": "saat çizgisinde 07:00 dolaptan kaba, 11:45 düğme, 12:00 74°C ekran",
+   "suphe": "Günüme uyar mı?",
+   "kanit": "üç saatli kare",
+   "foto": "sayfa-2.png",
+   "dugme": true,
+   "ozel": true
+  },
+  {
+   "bolum": "Tek düğme",
+   "bicim": "yan yana",
+   "gorunen": "parmak düğmede, ekranda 15:00 sayacı",
+   "suphe": "Kullanması zor mu?",
+   "kanit": "ekrandaki geri sayım",
+   "foto": "foto-3-nasil.png",
+   "dugme": false,
+   "ozel": false
+  },
+  {
+   "bolum": "Çantana sığar mı",
+   "bicim": "gerçek boy çizim",
+   "gorunen": "telefon ekranında gerçek boyda kap silueti, yanında 1 litre su şişesi",
+   "suphe": "Çok mu büyük?",
+   "kanit": "24x17x10 cm ölçü",
+   "foto": "foto-4-olcek.png",
+   "dugme": false,
+   "ozel": false
+  },
+  {
+   "bolum": "Sorular",
+   "bicim": "açılır liste",
+   "gorunen": "şarj süresi, uçak, bulaşık makinesi, garanti soruları",
+   "suphe": "Kalan küçük sorular",
+   "kanit": "tedarikçi belgesi",
+   "foto": "",
+   "dugme": false,
+   "ozel": false
+  },
+  {
+   "bolum": "Soğuk öğlen bitti",
+   "bicim": "tam ekran foto",
+   "gorunen": "boş kap ve kaşık, ekranda 74°C sönüyor, altında fiyat",
+   "suphe": "Almaya değer mi?",
+   "kanit": "fiyat ve bitmiş yemek",
+   "foto": "foto-6-bos.png",
+   "dugme": true,
+   "ozel": false
+  }
+ ],
+ "urun_sayfasi": [
+  {
+   "bolum": "9 dereceden 74 dereceye",
+   "bicim": "tam ekran foto",
+   "gorunen": "iki termometre aynı yemekte, 9°C ve 74°C",
+   "suphe": "Prizsiz gerçekten ısıtır mı?",
+   "kanit": "termometre ölçümü",
+   "foto": "sayfa-1.png",
+   "dugme": false,
+   "ozel": true
+  },
+  {
+   "bolum": "Bir şarj, iki öğün",
+   "bicim": "büyük rakam",
+   "gorunen": "pil göstergesi: 1. öğün, 2. öğün, akşam hâlâ %12",
+   "suphe": "Şarjı bir gün yeter mi?",
+   "kanit": "iki ısıtma sonrası pil göstergesi",
+   "foto": "pil.png",
+   "dugme": false,
+   "ozel": false
+  },
+  {
+   "bolum": "Fişli modelle yan yana",
+   "bicim": "iki sütun foto",
+   "gorunen": "solda priz arayan kablo, sağda kamyonette buharlı kap",
+   "suphe": "Ucuz fişli model varken neden bu?",
+   "kanit": "priz yok, araba yok",
+   "foto": "fisli.png",
+   "dugme": true,
+   "ozel": false
+  },
+  {
+   "bolum": "İç kap musluğun altında",
+   "bicim": "yan yana",
+   "gorunen": "çelik iç kap yıkanıyor, gövde tezgâhta kuru",
+   "suphe": "Temizlemesi zor mu?",
+   "kanit": "çıkan iç kap",
+   "foto": "sayfa-3.png",
+   "dugme": false,
+   "ozel": false
+  },
+  {
+   "bolum": "Şarjın bitti mi?",
+   "bicim": "açılır liste",
+   "gorunen": "araç çakmağından şarj, yedek süre, garanti",
+   "suphe": "Yolda kalır mıyım?",
+   "kanit": "araç kablosu kutuda",
+   "foto": "",
+   "dugme": true,
+   "ozel": false
+  }
+ ],
+ "ekran": {
+  "bizim_ana": "ekran/bizim-ana.png",
+  "bizim_urun": "ekran/bizim-urun.png",
+  "rakip_ana": "ekran/rakip-ana.png",
+  "rakip_urun": "ekran/rakip-urun.png"
+ },
+ "kor": {
+  "ilk_ekran": {
+   "iz": "8f8afd0a13225c20",
+   "cevap": {
+    "satilan": "Kendi kendini ısıtan bir yemek kabı (sefer tası) satılıyor: priz olmayan yerde, örneğin işte ya da araçta, düğmeye basınca yemeğini 15 dakikada ısıtıp sıcak öğle yemeği yemeni sağlıyor (ekranından şarjlı pille çalıştığını tahmin ediyorum ama sayfanın bu ekranında yazmıyor)."
+   }
+  },
+  "ilk_ekran_hukum": {
+   "iz": "67bff24c09b2798d",
+   "cevap": {
+    "anlamis": true,
+    "neden": "Priz olmayan yerde düğmeye basınca yemeği 15 dakikada kendi kendine ısıtan sefer tası olduğunu anlamış; bu, ürünün asıl işiyle aynı."
+   }
+  },
+  "takas": {
+   "iz": "4d0b8d7b70e86b18",
+   "cevap": {
+    "tahmin": "Pille çalışan, prizsiz, yemeği 74°C'ye ısıtan buharlı yemek kabı (sefer tası)",
+    "tasinabilir": [
+     "Şarjın bitti mi?"
+    ],
+    "neden": "Araç çakmağından şarj, yedek süre ve garanti, pilli herhangi bir ürüne (ör. kamp lambası, hoparlör) aynen uyar. Diğer bölümler yemek, kap, öğün, sıcaklık veya yıkama ayrıntılarına bağlı; ürün adı dışında içerik de değişmeden taşınamaz."
+   }
+  }
+ }
+}

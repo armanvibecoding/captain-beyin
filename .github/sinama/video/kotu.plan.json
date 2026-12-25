@@ -1,14 +1,6 @@
 {
  "urun": "kameralı kulaklık",
  "is": "elin doluyken gözünün gördüğünü videoya çeker",
- "is_kelimeleri": [
-  "çek",
-  "kaydet",
-  "kayıt",
-  "kamera",
-  "video"
- ],
- "kor_izleyici": "Berberin müzik dinlediği kablosuz bir spor kulaklığı.",
  "sahneler": [
   {
    "bas": 0,

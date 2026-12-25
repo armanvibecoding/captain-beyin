@@ -1,6 +1,6 @@
 # site — kural
 
-Görünüş, renk, font ve bölüm sırası `zevk/YON.md` ile yazılan `musteri/<marka>/yon.md`'den gelir. Burada yalnız her mağazada geçerli olanlar var. Başka bir dosya bununla çelişirse bu dosya ve `YON.md` geçerlidir.
+Görünüş, renk, font ve bölüm sırası `zevk/YON.md` ile yazılan `musteri/<marka>/yon.md`'den gelir. Burada yalnız her mağazada geçerli olanlar var. Başka bir dosya bununla çelişirse bu dosya ve `YON.md` geçerlidir. Ölçen kapı: `araclar/on-test/tasarim.py`.
 
 ## Ana sayfa
 - 6-8 bölüm, en az 5 farklı fotoğraf. Fazlası uzun, azı boş kalır. Her bölüm bir şüpheyi giderir; son bölüm fiyat ve düğmedir.

@@ -28,11 +28,10 @@ Her şüphenin yanına onu gözle gideren tek görüntüyü ya da tek rakamı ya
 - Satın alma düğmesi ilk ekranda, sayfanın ortasında ve sonunda bulunur. Sondaki düğme "sorular + genel çağrı bandı" değil, açılıştaki fikrin sonucunu gösteren bu ürüne ait bir sahnedir.
 
 ## 5. İki sınama
-1. Marka adını sil, aynı nişten başka bir ürün koy. Yön hâlâ uyuyorsa geneldir: 4'ü yeniden yaz.
+1. Marka adını sil, aynı nişten başka bir ürün koy. Yön hâlâ uyuyorsa geneldir: 4'ü yeniden yaz. Bunu `araclar/on-test/tasarim.py` ayrı bir Claude'a sorarak ölçer.
 2. `musteri/*/yon.md` ve `zevk/site/kotu/` ile karşılaştır. Zemin, font ve sahne üçlüsü aynıysa değiştir. Krem zemin + serif başlık + kiremit/koyu yeşil, yapay zekânın kendiliğinden kaydığı kılıktır; danışman istemediyse seçme.
 
 ## 6. Kör kapı (yayın önizlemesinden önce)
-Siteyi kurmamış ayrı bir alt ajana yalnız görüntüleri ver: bizim ana sayfa + ürün sayfası ve en güçlü rakibinki, "A" ve "B" adıyla. Hangisinin bizim olduğunu söyleme. Sor:
-"Bu ürüne ihtiyacın var, reklamdan geldin. Hangisinden alırdın? Diğerinden almaktan seni ne vazgeçirdi? Cevabını bulamadığın soru ne?"
-- Rakip seçildiyse en ağır 3 nedeni düzelt, bir kez daha sor. İkinci turda da olmadıysa sonucu olduğu gibi danışmana göster.
+Kendi işini kendin yargılama. `musteri/<marka>/ekran/` içine telefon görünümünde 4 görüntü koy: bizim ana sayfa ve ürün sayfası, en güçlü rakibin ana sayfası ve ürün sayfası. Rakibin açılır penceresini kapat, sonra çek. `python3 araclar/on-test/tasarim.py musteri/<marka>/tasarim.plan.json --bitti` ikisini hangisinin bizim olduğunu söylemeden ayrı bir Claude'a gösterir.
+- Rakip seçilirse yazdığı 3 nedeni düzelt, görüntüleri yeniden al, bir kez daha koş. İkinci turda da olmadıysa sonucu olduğu gibi danışmana göster.
 - `magaza-denetim.py` yalnız hatayı yakalar. "Denetim geçti" iyi site demek değildir.

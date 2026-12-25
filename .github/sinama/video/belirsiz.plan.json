@@ -1,0 +1,75 @@
+{
+ "urun": "kameralı kulaklık",
+ "is": "elin doluyken gözünün gördüğünü videoya çeker",
+ "sahneler": [
+  {
+   "bas": 0,
+   "son": 1.6,
+   "gorev": "kanca",
+   "kadraj": "göz hizası",
+   "goruntu": "berber saç kesiyor, kulağında kulaklık",
+   "soz": "Abi, kulağında ne var?",
+   "ses": ""
+  },
+  {
+   "bas": 1.6,
+   "son": 3.4,
+   "gorev": "dert",
+   "kadraj": "ikili",
+   "goruntu": "müşteri aynaya bakıyor",
+   "soz": "Yeni aldım.",
+   "ses": ""
+  },
+  {
+   "bas": 3.4,
+   "son": 5.4,
+   "gorev": "urun",
+   "kadraj": "kulak yakın",
+   "goruntu": "kulaklık yakın plan, siyah plastik",
+   "soz": "",
+   "ses": "tık"
+  },
+  {
+   "bas": 5.4,
+   "son": 8.4,
+   "gorev": "kanit",
+   "kadraj": "telefon ekranı",
+   "goruntu": "müşteri yeni saçını aynada görüyor",
+   "soz": "Çok iyi olmuş.",
+   "ses": ""
+  },
+  {
+   "bas": 8.4,
+   "son": 10.4,
+   "gorev": "tepki",
+   "kadraj": "müşteri yakın",
+   "goruntu": "müşteri gülüyor",
+   "soz": "Bana da lazım!",
+   "ses": ""
+  },
+  {
+   "bas": 10.4,
+   "son": 12.6,
+   "gorev": "kapanis",
+   "kadraj": "berber önden",
+   "goruntu": "berber kameraya bakıyor",
+   "soz": "Sen de al, rahat et.",
+   "ses": ""
+  }
+ ],
+ "kor": {
+  "video": {
+   "iz": "54614f53b4b9f552",
+   "cevap": {
+    "is": "Emin değilim: kulağa takılan siyah bir kulaklık olduğu ve takana rahatlık vaat ettiği anlaşılıyor, ancak görüntü ve sözlerden tam olarak ne işe yaradığı (müzik, arama, gürültü engelleme, işitme desteği vb.) belli olmuyor."
+   }
+  },
+  "video_hukum": {
+   "iz": "c48516b46ba078d7",
+   "cevap": {
+    "anlamis": false,
+    "neden": "Ürünün elleri doluyken gördüklerini videoya çektiğini anlamamış; video kaydından hiç söz etmiyor, işlevin belli olmadığını söyleyip müzik, arama gibi tahminler sıralıyor."
+   }
+  }
+ }
+}

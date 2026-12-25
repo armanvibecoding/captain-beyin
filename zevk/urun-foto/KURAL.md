@@ -18,13 +18,11 @@
 | `foto-4-olcek.png` | Ne kadar büyük, kutudan ne çıkıyor? | el ya da bilinen nesne + kutu içeriği |
 | `foto-5-beyaz.png` | Tam olarak ne alıyorum? | düz beyaz zemin, ürün kadrajın %70-85'i; galeride sonda |
 
-Önce `zevk/urun-foto/iyi/ORNEKLER.md` listesinden ürüne en yakın iki galeriyi çek ve bak. Üretmeden önce 5 karenin tek cümlelik cevabını yaz. İki kare aynı cümleyi söylüyorsa biri değişir.
+Önce `zevk/urun-foto/iyi/ORNEKLER.md` listesinden ürüne en yakın iki galeriyi çek ve bak. Ölçen kapı: `araclar/on-test/foto.py` (üretmeden önce plan, sonra `--bitti`).
 
 ## Kontrol (her kare)
-1. En az 1200×1200 (`sips -g pixelWidth -g pixelHeight`).
-2. Büyüt: el 5 parmak, yüz doğal, uydurma yazı yok, ürün referansla aynı.
-3. Yazıları kapatıp bak: kare kendi sorusuna cevap veriyor mu?
-4. 5 kareyi panoda yan yana koy: tek çekim gibi, ama beş ayrı bilgi.
+1. Büyüt: el 5 parmak, yüz doğal, uydurma yazı yok, ürün referansla aynı.
+2. 5 kareyi panoda yan yana koy: tek çekim gibi, ama beş ayrı bilgi.
 Bir kare 3 denemede geçmezse "zayıf: <neden>" diye işaretle, danışmana söyle.
 
 ## Fotoğraf üstüne yazı

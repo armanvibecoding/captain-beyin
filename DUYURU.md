@@ -2,6 +2,10 @@
 
 Yeni duyuru en üste eklenir. Biçim: `## <kimlik> · <başlık>` ve altında 1-3 satır. Nabız her bilgisayarda yeni duyuruyu bir kez gösterir.
 
+## 2026-12-26-on-test · Fotoğraf ve tasarım da çekimden önce sınanıyor
+Captain ürünü hiç bilmeyen ayrı bir Claude'a planı gösteriyor: fotoğraf ne anlattığını, ilk ekran ne satıldığını belli etmiyorsa üretmiyor. Site bitince de seninkiyle rakibi yan yana koyup hangisinden alınacağını soruyor.
+Bir şey yapmana gerek yok.
+
 ## 2026-12-25-kendiliginden · "Güncelle" demek bitti
 Yeni sürüm artık açık sohbette kendiliğinden devreye giriyor. Komut yazmana ya da uygulamayı kapatmana gerek yok.
 

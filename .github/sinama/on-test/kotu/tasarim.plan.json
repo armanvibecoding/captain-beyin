@@ -1,0 +1,193 @@
+{
+ "marka": "Tavo",
+ "urun": "ısıtmalı yemek kabı",
+ "urun_kelimeleri": [
+  "yemek kabı"
+ ],
+ "is": "prize takmadan, 15 dakikada yemeği kendi içinde ısıtır",
+ "supheler": [
+  "Prizsiz gerçekten ısıtır mı?",
+  "Şarjı bir gün yeter mi?",
+  "Ucuz fişli model varken neden bu?"
+ ],
+ "zemin": "#ffffff",
+ "zemin_neden": "",
+ "vurgu": "#c2410c",
+ "fontlar": [
+  "Sora",
+  "Sora"
+ ],
+ "renkler": [
+  {
+   "hex": "#ffffff",
+   "nereden": "kabın gövde rengi"
+  },
+  {
+   "hex": "#c2410c",
+   "nereden": "ısınınca yanan ekran rengi"
+  }
+ ],
+ "akilda_kalan": "sade ve şık bir marka",
+ "ilk_ekran": {
+  "baslik": "Hayatın ritmine eşlik eder",
+  "alt": "Şıklık ve konfor bir arada",
+  "foto": "foto-1-kanit.png",
+  "gorunen": "ahşap masada siyah bir kutu, sabah ışığı",
+  "dugme": "Hemen al"
+ },
+ "ana": [
+  {
+   "bolum": "Neden biz",
+   "bicim": "yatay şerit foto",
+   "gorunen": "üç memnun insan gülümsüyor",
+   "suphe": "Benim iş yerimde olur mu?",
+   "kanit": "prizi olmayan dört gerçek yer",
+   "foto": "foto-2-kullanim.png",
+   "dugme": false,
+   "ozel": false
+  },
+  {
+   "bolum": "Günün her anı",
+   "bicim": "saat çizgisi",
+   "gorunen": "sabah, öğle, akşam kareleri",
+   "suphe": "Günüme uyar mı?",
+   "kanit": "üç saatli kare",
+   "foto": "sayfa-2.png",
+   "dugme": true,
+   "ozel": true
+  },
+  {
+   "bolum": "Kolay kullanım",
+   "bicim": "yan yana",
+   "gorunen": "elinde ürünü tutan kişi",
+   "suphe": "Kullanması zor mu?",
+   "kanit": "ekrandaki geri sayım",
+   "foto": "foto-3-nasil.png",
+   "dugme": false,
+   "ozel": false
+  },
+  {
+   "bolum": "Boyutlar",
+   "bicim": "gerçek boy çizim",
+   "gorunen": "ürün ve ölçü çizgileri",
+   "suphe": "Çok mu büyük?",
+   "kanit": "24x17x10 cm ölçü",
+   "foto": "foto-4-olcek.png",
+   "dugme": false,
+   "ozel": false
+  },
+  {
+   "bolum": "Merak edilenler",
+   "bicim": "açılır liste",
+   "gorunen": "kargo, iade, garanti",
+   "suphe": "Kalan küçük sorular",
+   "kanit": "tedarikçi belgesi",
+   "foto": "",
+   "dugme": false,
+   "ozel": false
+  },
+  {
+   "bolum": "Hemen başla",
+   "bicim": "tam ekran foto",
+   "gorunen": "ürün ve fiyat",
+   "suphe": "Almaya değer mi?",
+   "kanit": "fiyat ve bitmiş yemek",
+   "foto": "foto-6-bos.png",
+   "dugme": true,
+   "ozel": false
+  }
+ ],
+ "urun_sayfasi": [
+  {
+   "bolum": "Kalite farkı",
+   "bicim": "tam ekran foto",
+   "gorunen": "ürünün yakın planı",
+   "suphe": "Prizsiz gerçekten ısıtır mı?",
+   "kanit": "termometre ölçümü",
+   "foto": "sayfa-1.png",
+   "dugme": false,
+   "ozel": true
+  },
+  {
+   "bolum": "Uzun ömürlü",
+   "bicim": "büyük rakam",
+   "gorunen": "malzeme dokusu",
+   "suphe": "Şarjı bir gün yeter mi?",
+   "kanit": "iki ısıtma sonrası pil göstergesi",
+   "foto": "pil.png",
+   "dugme": false,
+   "ozel": false
+  },
+  {
+   "bolum": "Diğerlerinden farkı",
+   "bicim": "iki sütun foto",
+   "gorunen": "ürün ve sıradan bir ürün",
+   "suphe": "Ucuz fişli model varken neden bu?",
+   "kanit": "priz yok, araba yok",
+   "foto": "fisli.png",
+   "dugme": true,
+   "ozel": false
+  },
+  {
+   "bolum": "Bakımı kolay",
+   "bicim": "yan yana",
+   "gorunen": "ürün bezle siliniyor",
+   "suphe": "Temizlemesi zor mu?",
+   "kanit": "çıkan iç kap",
+   "foto": "sayfa-3.png",
+   "dugme": false,
+   "ozel": false
+  },
+  {
+   "bolum": "Yanındayız",
+   "bicim": "açılır liste",
+   "gorunen": "destek ekibi",
+   "suphe": "Yolda kalır mıyım?",
+   "kanit": "araç kablosu kutuda",
+   "foto": "",
+   "dugme": true,
+   "ozel": false
+  }
+ ],
+ "ekran": {
+  "bizim_ana": "ekran/bizim-ana.png",
+  "bizim_urun": "ekran/bizim-urun.png",
+  "rakip_ana": "ekran/rakip-ana.png",
+  "rakip_urun": "ekran/rakip-urun.png"
+ },
+ "kor": {
+  "ilk_ekran": {
+   "iz": "3718b9f88a3f2305",
+   "cevap": {
+    "satilan": "Emin değilim: ekranda ne satıldığı da benim için ne yaptığı da yazmıyor; yalnızca siyah bir kutu ile \"şıklık ve konfor\" vaadi var, bu yüzden saat, kulaklık, takı ya da başka bir ürün olabilir."
+   }
+  },
+  "ilk_ekran_hukum": {
+   "iz": "97a7fce434eb1d26",
+   "cevap": {
+    "anlamis": false,
+    "neden": "Ne satıldığını bilmediğini söylüyor; yemek ısıtma işlevine, hatta yemekle ilgili bir ürün olduğuna dair hiçbir fikri yok."
+   }
+  },
+  "takas": {
+   "iz": "f8221dec12ad3bc9",
+   "cevap": {
+    "tahmin": "taşınabilir Bluetooth hoparlör",
+    "tasinabilir": [
+     "Neden biz",
+     "Günün her anı",
+     "Kolay kullanım",
+     "Boyutlar",
+     "Merak edilenler",
+     "Hemen başla",
+     "Kalite farkı",
+     "Uzun ömürlü",
+     "Diğerlerinden farkı",
+     "Bakımı kolay",
+     "Yanındayız"
+    ],
+    "neden": "11 bölümün başlıkları ve görselleri genel kalıplar; örneğin bir hava nemlendirici veya masa lambası mağazasında yalnız ad değişerek kullanılabilir. Ürüne dair ipucu neredeyse yalnız ilk ekrandaki 'ritim' sözü ve siyah kutu; tahmin de buna dayandığı için kesin değil."
+   }
+  }
+ }
+}

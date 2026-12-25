@@ -6,28 +6,25 @@ Kullanım:
   python3 araclar/video-kontrol/plan_kontrol.py --ornek                  # doldurulacak boş plan
 Çıkış kodu: 0 = GEÇTİ, 1 = KALDI. KALDI olan plan için klip üretilmez.
 
-kor_izleyici: ürünü bilmeyen bir alt ajana yalnız sahnelerin "goruntu" satırları verilir (ürün adı, "is" ve
-"kanit" görevi söylenmez), "Bu ürün ne işe yarıyor?" diye sorulur, cevabı aynen yazılır. Cevap uydurulmaz.
+Ürünü bilmeyen izleyiciye soruyu betik kendisi sorar (`araclar/on-test/kor.py`); cevap elle yazılmaz.
 """
-import json, sys
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "on-test"))
+import kor
+from kor import kucuk
 
 GOREV = {"kanca", "dert", "urun", "kanit", "tepki", "kapanis"}
 ORNEK = {
     "urun": "ürünün adı",
     "is": "ürünün yaptığı iş, tek cümle",
-    "is_kelimeleri": ["cevapta aranan kök", "eş anlamlısı"],
-    "kor_izleyici": "alt ajanın cevabı, aynen",
     "sahneler": [{"bas": 0, "son": 1.5, "gorev": "kanca | dert | urun | kanit | tepki | kapanis", "kadraj": "kısa ad: yan yakın",
                   "goruntu": "ne görünüyor", "soz": "söylenen söz ya da boş", "ses": "söz yoksa duyulan eylem sesi"}],
 }
 
 
-def kucuk(s):
-    return str(s or "").replace("İ", "i").replace("I", "ı").lower().strip()
-
-
-def denetle(p):
+def denetle(p, yer=None, bitti=False):
     """Planın kusurlarını [(etiket, mesaj)] olarak döndürür; boş liste = geçti."""
     B, S = [], p.get("sahneler") or []
     try:
@@ -67,35 +64,24 @@ def denetle(p):
         B.append(("KAPANIS", "son sahnede faydayı söyleyen bir cümle yok; ürün + marka adı tek başına kapanış değildir"))
     elif sure("kapanis") > top * 0.25:
         B.append(("KAPANIS", f"kapanış {sure('kapanis'):g} sn; videonun en çok dörtte biri"))
-    cevap, kok = kucuk(p.get("kor_izleyici")), [kucuk(k) for k in p.get("is_kelimeleri") or [] if kucuk(k)]
-    if not cevap or not kok:
-        B.append(("KOR", "kör izleyici cevabı ya da is_kelimeleri yok"))
-    elif cevap == kucuk(p.get("is")):
-        B.append(("KOR", "cevap 'is' satırının kopyası; alt ajana gerçekten sor"))
-    elif not any(k in cevap for k in kok):
-        B.append(("KOR", f"ürünü bilmeyen izleyici ne işe yaradığını anlamadı: '{p['kor_izleyici']}'"))
-    return B
+    if B:
+        return B   # ucuz kusurlar düzelmeden kör izleyiciye sorulmaz
+    c = kor.sor(p, "video", "Bir reklam videosunun görüntüleri sırayla aşağıda. Ürünü bilmiyorsun.\n"
+                + "\n".join(f"{s['bas']:g}-{s['son']:g} sn: {s.get('goruntu')}. Söz: {s.get('soz') or 'yok'}" for s in S)
+                + '\nBu ürün ne işe yarıyor? Emin değilsen öyle yaz. Yalnız JSON: {"is":"tek cümle"}')
+    h = c and kor.ayni_is(p, "video_hukum", c.get("is"), p["is"])
+    if h is None:
+        return [("KOR", "kör izleyici cevabı bekleniyor (yukarıdaki soru)")]
+    return [] if h[0] else [("KOR", f"ürünü bilmeyen izleyici ne işe yaradığını anlamadı: '{c.get('is')}'")]
 
 
 def oku(yol):
-    try:
-        p = json.loads(Path(yol).read_text(encoding="utf-8"))
-        return denetle(p) if isinstance(p, dict) else [("PLAN", "dosya bir plan nesnesi değil")]
-    except (OSError, ValueError) as e:
-        return [("PLAN", f"okunamadı: {e}")]
+    p, hata = kor.oku(yol)
+    if hata:
+        return [("PLAN", hata)]
+    B = denetle(p); kor.yaz(yol, p)
+    return B
 
 
 if __name__ == "__main__":
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    if sys.argv[1:] == ["--ornek"]:
-        print(json.dumps(ORNEK, ensure_ascii=False, indent=1)); sys.exit(0)
-    if len(sys.argv) < 2:
-        print(__doc__); sys.exit(2)
-    kaldi = False
-    for y in sys.argv[1:]:
-        B = oku(y); kaldi |= bool(B)
-        print(f"\n== {Path(y).name}  {'KALDI' if B else 'GEÇTİ'}")
-        for t, m in B:
-            print(f"  [KALDI] {t}: {m}")
-    sys.exit(1 if kaldi else 0)
+    kor.calis(denetle, ORNEK, __doc__)

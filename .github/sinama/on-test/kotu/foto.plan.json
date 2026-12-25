@@ -1,0 +1,157 @@
+{
+ "urun": "ısıtmalı yemek kabı",
+ "is": "prize takmadan, 15 dakikada yemeği kendi içinde ısıtır",
+ "referans": "girdi/urun.jpg",
+ "klasor": "gorsel",
+ "kareler": [
+  {
+   "dosya": "foto-1-kanit.png",
+   "gorunen": "siyah kutu ahşap masada duruyor, arkada sabah ışığı",
+   "cevap": "Gerçekten ısıtıyor mu? Evet, prizsiz 74 derece",
+   "eylem": "ışık vuruyor",
+   "kadraj": "yandan",
+   "mesafe": "yakın",
+   "insan": false,
+   "nesneler": []
+  },
+  {
+   "dosya": "foto-2-kullanim.png",
+   "gorunen": "kadın masada gülümseyerek kutuya bakıyor",
+   "cevap": "Nerede kullanırım? Mutfağı olmayan iş yerinde",
+   "eylem": "gülümsüyor",
+   "kadraj": "göz hizası",
+   "mesafe": "geniş",
+   "insan": true,
+   "nesneler": [
+    {
+     "ad": "baret",
+     "neden": "alıcı öğle molasında şantiyede"
+    }
+   ]
+  },
+  {
+   "dosya": "foto-3-nasil.png",
+   "gorunen": "kutunun köşesi ve mat yüzeyi yakından",
+   "cevap": "Nasıl çalışıyor? Tek düğme, 15 dakika",
+   "eylem": "ışık vuruyor",
+   "kadraj": "tepeden",
+   "mesafe": "yakın",
+   "insan": true,
+   "nesneler": []
+  },
+  {
+   "dosya": "foto-4-olcek.png",
+   "gorunen": "kutu bir elin içinde, arkada mutfak",
+   "cevap": "Ne kadar büyük, kutudan ne çıkıyor?",
+   "eylem": "el tutuyor",
+   "kadraj": "tepeden",
+   "mesafe": "orta",
+   "insan": true,
+   "nesneler": [
+    {
+     "ad": "1 litrelik su şişesi",
+     "neden": "boyutu gösteren bilinen nesne"
+    }
+   ]
+  },
+  {
+   "dosya": "foto-5-beyaz.png",
+   "gorunen": "kutu düz beyaz zeminde önden görünüyor",
+   "cevap": "Tam olarak ne alıyorum?",
+   "eylem": "",
+   "kadraj": "göz hizası",
+   "mesafe": "orta",
+   "insan": false,
+   "nesneler": []
+  },
+  {
+   "dosya": "sayfa-1.png",
+   "gorunen": "kutu mutfak tezgâhında, yanında bir tabak",
+   "cevap": "Soğuk yemekle farkı ne?",
+   "eylem": "tabak yanında duruyor",
+   "kadraj": "göz hizası",
+   "mesafe": "yakın",
+   "insan": false,
+   "nesneler": []
+  },
+  {
+   "dosya": "sayfa-2.png",
+   "gorunen": "kadın kutuyu elinde tutuyor, mutfakta",
+   "cevap": "Günüme nasıl girer? Sabah koy, öğlen ısıt",
+   "eylem": "kutuyu tutuyor",
+   "kadraj": "yandan",
+   "mesafe": "geniş",
+   "insan": true,
+   "nesneler": [
+    {
+     "ad": "iş çantası",
+     "neden": "kutu her gün işe bununla gidiyor"
+    }
+   ]
+  },
+  {
+   "dosya": "sayfa-3.png",
+   "gorunen": "kutu ahşap masada başka açıdan",
+   "cevap": "Temizlemesi zor mu? İç kap çıkıyor, yıkanıyor",
+   "eylem": "ışık vuruyor",
+   "kadraj": "alçak",
+   "mesafe": "orta",
+   "insan": true,
+   "nesneler": []
+  }
+ ],
+ "kor": {
+  "foto_plan": {
+   "iz": "312fe7ad1c4ffd9d",
+   "cevap": {
+    "kareler": [
+     {
+      "no": 1,
+      "anlatilan": "BOŞ"
+     },
+     {
+      "no": 2,
+      "anlatilan": "BOŞ"
+     },
+     {
+      "no": 3,
+      "anlatilan": "Kutunun yüzeyi mat."
+     },
+     {
+      "no": 4,
+      "anlatilan": "Kutu elde tutulabilecek boyutta."
+     },
+     {
+      "no": 5,
+      "anlatilan": "Kutunun önden görünüşü ve biçimi böyle."
+     },
+     {
+      "no": 6,
+      "anlatilan": "Kutunun tabağa göre boyutu anlaşılıyor."
+     },
+     {
+      "no": 7,
+      "anlatilan": "BOŞ"
+     },
+     {
+      "no": 8,
+      "anlatilan": "BOŞ"
+     }
+    ]
+   }
+  },
+  "foto_plan_hukum": {
+   "iz": "4ad87c3252458650",
+   "cevap": {
+    "uymayan": [
+     1,
+     2,
+     3,
+     6,
+     7,
+     8
+    ]
+   }
+  }
+ }
+}

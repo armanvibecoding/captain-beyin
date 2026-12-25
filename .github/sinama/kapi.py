@@ -39,11 +39,44 @@ def coz(p):
 bozuk = [x for x in (derle(p) for p in dosyalar if p.suffix == ".py") if x]
 bak("Python dosyaları derleniyor", not bozuk, "; ".join(bozuk))
 
-VP = K / "araclar/video-kontrol/plan_kontrol.py"
-k1, c1 = kos(sys.executable, VP, K / ".github/sinama/video/iyi.plan.json")
-k2, c2 = kos(sys.executable, VP, K / ".github/sinama/video/kotu.plan.json")
-bak("Video planı: iyi plan geçiyor", k1 == 0, c1)
-bak("Video planı: sonucu göstermeyen plan kalıyor", k2 == 1 and all(x in c2 for x in ("KANIT", "SURE", "KAPANIS", "KOR")), c2)
+# Ön testler: kör izleyicinin cevabı örnek planlarda kayıtlı. Soru metni değişirse iz tutmaz ve burası KALDI verir:
+# örnekleri gerçek cevapla yenile (betiği örnek plan üstünde bir kez koş).
+os.environ["CAPTAIN_KOR_KAPALI"] = "1"
+with tempfile.TemporaryDirectory() as gt:
+    G = Path(gt)
+    shutil.copytree(K / ".github/sinama/video", G / "video")
+    shutil.copytree(K / ".github/sinama/on-test", G / "on-test")
+    VP, FP, TP = (K / "araclar" / x for x in ("video-kontrol/plan_kontrol.py", "on-test/foto.py", "on-test/tasarim.py"))
+    def sina(ad, betik, plan, kod, *etiket):
+        k, c = kos(sys.executable, betik, G / plan)
+        bak(ad, k == kod and all(f"] {x}:" in c for x in etiket) and (kod or "GEÇTİ" in c), c[-600:])
+    sina("Video planı: iyi plan geçiyor", VP, "video/iyi.plan.json", 0)
+    sina("Video planı: sonucu göstermeyen plan kalıyor", VP, "video/kotu.plan.json", 1, "KANIT", "SURE", "KAPANIS")
+    sina("Video planı: ne işe yaradığı anlaşılmayan plan kalıyor", VP, "video/belirsiz.plan.json", 1, "KOR")
+    sina("Fotoğraf planı: iyi plan geçiyor", FP, "on-test/iyi/foto.plan.json", 0)
+    sina("Fotoğraf planı: güzel ama boş kareler kalıyor", FP, "on-test/kotu/foto.plan.json", 1, "KOR")
+    sina("Tasarım planı: iyi plan geçiyor", TP, "on-test/iyi/tasarim.plan.json", 0)
+    sina("Tasarım planı: her ürüne uyan plan kalıyor", TP, "on-test/kotu/tasarim.plan.json", 1, "ILK", "GENEL")
+    def boz(kaynak, yeni, f):
+        p = json.loads((G / kaynak).read_text(encoding="utf-8")); f(p)
+        (G / yeni).parent.mkdir(exist_ok=True); (G / yeni).write_text(json.dumps(p, ensure_ascii=False), encoding="utf-8")
+    boz("on-test/iyi/foto.plan.json", "f2/foto.plan.json", lambda p: (p["kareler"][0].update(eylem="", gorunen="keten örtüde limonların yanında duran kapalı kutu"),
+        [x.update(kadraj="yandan", mesafe="yakın", insan=False) for x in p["kareler"]]))
+    sina("Fotoğraf planı: süs, tek açı ve insansız set kalıyor", FP, "f2/foto.plan.json", 1, "SUS", "KANIT", "KADRAJ", "INSAN")
+    boz("on-test/iyi/tasarim.plan.json", "t2/tasarim.plan.json", lambda p: (p.update(zemin="#f7f1e6", vurgu="#b5532d", fontlar=["Playfair Display", "Inter"]),
+        p["ana"].append(dict(p["urun_sayfasi"][0])), p["urun_sayfasi"].reverse()))
+    sina("Tasarım planı: krem kılık, kopya bölüm ve yanlış sıra kalıyor", TP, "t2/tasarim.plan.json", 1, "ZEMIN", "KILIK", "KOPYA", "SIRA")
+    k, c = kos(sys.executable, TP, G / "on-test/iyi/tasarim.plan.json", "--bitti")
+    bak("Tasarım bitişi: fotoğraf testi geçmeden olmuyor", k == 1 and "] FOTO:" in c, c[-200:])
+    boz("on-test/iyi/tasarim.plan.json", "on-test/ikiz/tasarim.plan.json", lambda p: None)
+    sina("Tasarım planı: öteki mağazanın ikizi kalıyor", TP, "on-test/ikiz/tasarim.plan.json", 1, "IKIZ")
+    boz("on-test/iyi/foto.plan.json", "f3/foto.plan.json", lambda p: p["kareler"][1].update(gorunen="bir kadın mutfakta kutuyu elinde tutuyor, gülümsüyor"))
+    k, c = kos(sys.executable, FP, G / "f3/foto.plan.json")
+    bak("Plan değişince eski kör cevap geçmiyor", k == 1 and "KÖR SORU [foto_plan]" in c, c[-300:])
+    (G / "f3/c.txt").write_text('{"kareler":[{"no":1,"anlatilan":"x"}]}', encoding="utf-8")
+    k, c = kos(sys.executable, FP, G / "f3/foto.plan.json", "--cevap", "foto_plan", G / "f3/c.txt")
+    bak("Claude komutu yoksa cevap elle girilebiliyor", "KÖR SORU [foto_plan_hukum]" in c and "KÖR SORU [foto_plan]" not in c, c[-300:])
+del os.environ["CAPTAIN_KOR_KAPALI"]
 bozuk = [x for x in (coz(p) for p in dosyalar if p.suffix == ".json") if x]
 bak("JSON dosyaları okunuyor", not bozuk, "; ".join(bozuk))
 if os.name != "nt" and shutil.which("bash"):
