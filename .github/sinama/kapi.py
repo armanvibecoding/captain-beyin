@@ -58,7 +58,7 @@ kanca = json.dumps(json.loads((K / "hooks/hooks.json").read_text(encoding="utf-8
 bak("Eklenti kancaları bağlı", "eklenti-guncelle.py" in kanca and "canli-tema-kapisi.py" in kanca)
 oku = (K / "README.md").read_text(encoding="utf-8")
 beceri = (K / "skills/captain/SKILL.md").read_text(encoding="utf-8")
-bak("Sohbetteki Claude terminal kurulumunu tarif ediyor", all("claude plugin install captain@captain-beyin" in t and "/resume" in t and "Add marketplace" in t and "armanvibecoding/captain-beyin" in t and "Zenit" in t for t in (oku, beceri)))
+bak("Sohbetteki Claude terminal kurulumunu tarif ediyor", all("claude plugin install captain@captain-beyin" in t and "/resume" in t and "Add marketplace" in t and "armanvibecoding/captain-beyin" in t and "Zenit" in t and "CLAUDE_CODE_EXECPATH" in t for t in (oku, beceri)))
 with tempfile.TemporaryDirectory() as ev:
     def gunc(kurulu):
         for ad in (".captain", ".claude/plugins"):
@@ -70,6 +70,8 @@ with tempfile.TemporaryDirectory() as ev:
         return subprocess.run([sys.executable, str(K / "araclar/eklenti-guncelle.py")], env=o, capture_output=True, text=True, encoding="utf-8").stdout
     bak("Güncelleme uyarısı yalnız terminal kurulumunda", "güncelleyemiyor" in gunc(True) and not gunc(False).strip())
 sys.path.insert(0, str(K / "araclar"))
+_yol = __import__("eklenti-guncelle").surec_yolu(os.getpid())
+bak("Güncelleyici Claude'u süreç numarasından buluyor", "python" in Path(_yol).name.lower(), _yol)
 denetim = __import__("magaza-denetim")
 bak("Denetim yayında olmayan ürünü yakalıyor", denetim.k_satis({"urun_yok": "/products/x", "urun": ""}, None)[0] is False
     and denetim.k_satis({"urun": '<form action="/cart/add">'}, None)[0] is True and denetim.k_satis({"urun": ""}, None)[0] is None)

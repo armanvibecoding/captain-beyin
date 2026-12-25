@@ -50,8 +50,42 @@ def kapali():
     return bool(os.environ.get("CAPTAIN_GUNCELLEME_KAPALI")) or tercih == "kapali"
 
 
+def surec_yolu(pid):
+    """Çalışan programın dosya yolu; bulunamazsa boş."""
+    try:
+        if os.name == "nt":
+            import ctypes
+            from ctypes import wintypes
+            k = ctypes.WinDLL("kernel32", use_last_error=True)
+            k.OpenProcess.restype = wintypes.HANDLE
+            k.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+            k.QueryFullProcessImageNameW.argtypes = (wintypes.HANDLE, wintypes.DWORD, wintypes.LPWSTR, ctypes.POINTER(wintypes.DWORD))
+            k.CloseHandle.argtypes = (wintypes.HANDLE,)
+            h = k.OpenProcess(0x1000, False, int(pid))
+            if not h:
+                return ""
+            ad, n = ctypes.create_unicode_buffer(32768), wintypes.DWORD(32768)
+            tamam = k.QueryFullProcessImageNameW(h, 0, ad, ctypes.byref(n))
+            k.CloseHandle(h)
+            return ad.value if tamam else ""
+        if os.path.exists(f"/proc/{int(pid)}/exe"):
+            return os.readlink(f"/proc/{int(pid)}/exe")
+        return subprocess.run(["ps", "-o", "comm=", "-p", str(int(pid))], capture_output=True, text=True, timeout=5).stdout.strip()
+    except Exception:
+        return ""
+
+
+def claude_yolu():
+    """Önce `claude` komutu. Yoksa (yalnız masaüstü uygulaması kurulu) bu kancayı çalıştıran Claude'un kendisi."""
+    yol = shutil.which("claude")
+    if yol:
+        return yol
+    yol = surec_yolu(os.environ.get("CLAUDE_PID") or 0)
+    return yol if Path(yol).name.lower() in ("claude", "claude.exe") and os.path.isfile(yol) else ""
+
+
 def isci():
-    claude, hata = shutil.which("claude"), ""
+    claude, hata = os.environ.get("CAPTAIN_CLAUDE") or claude_yolu(), ""
     if not claude:
         hata = "claude komutu bulunamadı"
     for k in KOMUTLAR if claude else ():
@@ -84,6 +118,7 @@ def main():
         return yaz(surum=surum)
     yaz(surum=surum, deneme=simdi)
     ek = {"creationflags": 0x08000000 | 0x00000200} if os.name == "nt" else {"start_new_session": True}
+    ek["env"] = {**os.environ, "CAPTAIN_CLAUDE": claude_yolu()}  # pencere kapanırsa süreçten okunamaz
     subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "--isci"], stdin=subprocess.DEVNULL,
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, cwd=str(Path.home()), **ek)
 

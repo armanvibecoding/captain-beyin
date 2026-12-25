@@ -2,7 +2,16 @@
 
 E-ticaret danışmanının çalışma arkadaşı. Ürününüzü araştırır, marka adı bulur, görselleri hazırlar, Shopify mağazanızı kurar, reklam videosu üretir. Claude Code'a eklenen bir eklentidir.
 
-## Kurulum: bir kez, terminalden
+## Kurulum: masaüstü uygulamasından, terminalsiz
+
+1. Claude masaüstü uygulamasını açın. Sol üstte sohbet simgesinin yanındaki `</>` simgesine basın.
+2. Yazı kutusunun altında **Local** seçili olsun.
+3. Şunu yapıştırın: "github.com/armanvibecoding/captain-beyin sayfasını oku ve Captain'ı bu bilgisayara kur."
+4. Kurulum bitince uygulamayı tamamen kapatıp açın, yine `</>` bölümünde "Captain, yeni mağaza açalım" yazın.
+
+Uygulama Claude Code'u içinde getirir; PowerShell ya da ayrı kurulum gerekmez. Bilgisayar 64 bit olmalıdır.
+
+## Kurulum: terminalden
 
 1. Terminali açın. Windows: Başlat'a `powershell` yazın. Mac: Terminal.
 2. Şu iki satırı sırayla yapıştırın, her birinde Enter'a basın:
@@ -48,6 +57,15 @@ Sonra Claude Code kapatılıp açılır. Windows'ta "git bulunamadı" hatası ç
 **Kontrol:** `claude plugin list` çıktısında `captain@captain-beyin` ve `enabled` yazmalı. Ardından kullanıcı "Captain, yeni mağaza açalım" yazar.
 
 **Tarayıcı işleri için:** Chrome'a "Claude" uzantısı eklenir (kullanıcı ekler) ve Claude `claude --chrome` ile açılır.
+
+**`claude` komutu yoksa** (yalnız masaüstü uygulaması kurulu) aynı komutları uygulamanın kendi programıyla çalıştır:
+
+- Mac: `"$CLAUDE_CODE_EXECPATH" plugin marketplace add armanvibecoding/captain-beyin`, sonra `"$CLAUDE_CODE_EXECPATH" plugin install captain@captain-beyin`
+- Windows PowerShell: `& $env:CLAUDE_CODE_EXECPATH plugin marketplace add armanvibecoding/captain-beyin`, sonra `& $env:CLAUDE_CODE_EXECPATH plugin install captain@captain-beyin`
+- Git şarttır. Yoksa önce kur (Windows: `winget install --id Git.Git -e --source winget`). Kurduktan sonra komut hâlâ git'i bulamazsa kullanıcıya uygulamayı tamamen kapatıp açmasını ve "Captain kurulumuna devam et" yazmasını söyle.
+- Otomatik güncelleme Python 3 ister. Yoksa kur (Windows: `winget install --id Python.Python.3.12 -e --source winget`).
+
+Bitince `plugin list` çıktısını göster ve kullanıcıya uygulamayı kapatıp açmasını söyle.
 
 ### Klasör olarak kurulum (eğitimdeki yol)
 

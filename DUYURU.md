@@ -2,6 +2,10 @@
 
 Yeni duyuru en üste eklenir. Biçim: `## <kimlik> · <başlık>` ve altında 1-3 satır. Nabız her bilgisayarda yeni duyuruyu bir kez gösterir.
 
+## 2026-12-25-masaustu · Captain masaüstü uygulamasında da kurulup güncelleniyor
+Terminal açmadan, Claude uygulamasının `</>` bölümünden kurulabiliyor. Yalnız uygulaması olan bilgisayarda da kendini güncelliyor.
+Bir şey yapmana gerek yok.
+
 ## 2026-12-25-urun-sayfasi · Ürün sayfası artık tek başına satıyor
 Reklamdan gelen kişi çoğu zaman yalnız ürün sayfasını görür. Captain artık satın alma kutusunun altına da fotoğraflı kanıt ve kullanım bölümleri kuruyor, denetim boş kalan ürün sayfasını yakalıyor.
 Mağazan varsa Captain'a "ürün sayfamı yeni kurala göre geliştir" de.
