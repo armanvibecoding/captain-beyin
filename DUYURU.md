@@ -2,6 +2,10 @@
 
 Yeni duyuru en üste eklenir. Biçim: `## <kimlik> · <başlık>` ve altında 1-3 satır. Nabız her bilgisayarda yeni duyuruyu bir kez gösterir.
 
+## 2026-12-25-video-kanit · Video artık ürünün ne yaptığını göstermek zorunda
+Captain çekimden önce planı sınıyor: ürünün yaptığı işin sonucu görünmüyorsa ya da ürünü bilmeyen biri ne işe yaradığını anlamıyorsa kredi harcamıyor.
+Videon varsa Captain'a "reklam videomu yeni kapıdan geçir, geçmezse baştan kur" de.
+
 ## 2026-12-25-masaustu · Captain masaüstü uygulamasında da kurulup güncelleniyor
 Terminal açmadan, Claude uygulamasının `</>` bölümünden kurulabiliyor. Yalnız uygulaması olan bilgisayarda da kendini güncelliyor.
 Bir şey yapmana gerek yok.

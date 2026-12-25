@@ -11,10 +11,11 @@ Biri "hayır" ise fikir değişir, kredi harcanmaz.
 4. Bu fikir başka ürüne aynen uyar mı? Uyuyorsa ürüne ait değildir.
 
 ## Ölçüler
-- Süre 8-20 sn. Milyonluk 115 videoda ortanca 12 sn, 30 sn'yi geçen yok (`bilgi/60-urun-avi/milyonluk-markalardan-dersler-2026-12-23.md`). Uzun süre yalnız dizi ya da hikâyede.
+- Süre 10-20 sn. Milyonluk 115 videoda ortanca 12 sn, 30 sn'yi geçen yok (`bilgi/60-urun-avi/milyonluk-markalardan-dersler-2026-12-23.md`). Uzun süre yalnız dizi ya da hikâyede.
 - Ürünün en güçlü görüntüsü ilk 1,5 saniyede. Kanca bir soru açtıysa video onu cevaplar.
+- Ürünün yaptığı işin sonucu en az 2 sn ekranda, videonun ilk %60'ında başlar. Ürünü takan ya da tutan kişi sonuç değildir. Ölçen kapı: `araclar/video-kontrol/plan_kontrol.py`.
 - Ürün en az 1,5 sn yakın planda; dokunuşun sonucu (sayı, ışık, şekil) görünür. Görünmeyen fayda (ısı, koku, rahatlık) yüzden ve tepkiden okunur.
-- Yazı y 270-1250, x 65-920 (1080×1920); yüzü ve ürünü örtmez. Altyazı stili A: Montserrat 900, kelime kelime, yeşil kutu. Hareket kendini anlatıyorsa kanca yazısı konmaz.
+- Yazı y 270-1250, x 65-920 (1080×1920); yüzü ve ürünü örtmez. Altyazı stili A: Montserrat 900, 2-3 kelimelik grup sabit yerde, söylenen kelime yeşil kutuda. Hareket kendini anlatıyorsa kanca yazısı konmaz.
 - Ses `zevk/ses/KURAL.md`. Konuşmanın altında müzik yok.
 
 ## Değişmez

@@ -1,0 +1,50 @@
+{
+ "urun": "kameralı kulaklık",
+ "is": "elin doluyken gözünün gördüğünü videoya çeker",
+ "is_kelimeleri": [
+  "çek",
+  "kaydet",
+  "kayıt",
+  "kamera",
+  "video"
+ ],
+ "kor_izleyici": "Berberin müzik dinlediği kablosuz bir spor kulaklığı.",
+ "sahneler": [
+  {
+   "bas": 0,
+   "son": 2.7,
+   "gorev": "kanca",
+   "kadraj": "yan yakın",
+   "goruntu": "berber saç kesiyor, kulağında kulaklık",
+   "soz": "Abi çekiyor musun? Çekiyorum.",
+   "ses": ""
+  },
+  {
+   "bas": 2.7,
+   "son": 5.1,
+   "gorev": "tepki",
+   "kadraj": "ikili",
+   "goruntu": "müşteri şaşkın bakıyor",
+   "soz": "E telefon nerede?",
+   "ses": ""
+  },
+  {
+   "bas": 5.1,
+   "son": 7.1,
+   "gorev": "tepki",
+   "kadraj": "yan yakın",
+   "goruntu": "berber saç kesiyor",
+   "soz": "Kulağımda.",
+   "ses": ""
+  },
+  {
+   "bas": 7.1,
+   "son": 8.8,
+   "gorev": "kapanis",
+   "kadraj": "ürün",
+   "goruntu": "kulaklık taş zeminde",
+   "soz": "",
+   "ses": ""
+  }
+ ]
+}

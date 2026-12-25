@@ -38,6 +38,12 @@ def coz(p):
 
 bozuk = [x for x in (derle(p) for p in dosyalar if p.suffix == ".py") if x]
 bak("Python dosyaları derleniyor", not bozuk, "; ".join(bozuk))
+
+VP = K / "araclar/video-kontrol/plan_kontrol.py"
+k1, c1 = kos(sys.executable, VP, K / ".github/sinama/video/iyi.plan.json")
+k2, c2 = kos(sys.executable, VP, K / ".github/sinama/video/kotu.plan.json")
+bak("Video planı: iyi plan geçiyor", k1 == 0, c1)
+bak("Video planı: sonucu göstermeyen plan kalıyor", k2 == 1 and all(x in c2 for x in ("KANIT", "SURE", "KAPANIS", "KOR")), c2)
 bozuk = [x for x in (coz(p) for p in dosyalar if p.suffix == ".json") if x]
 bak("JSON dosyaları okunuyor", not bozuk, "; ".join(bozuk))
 if os.name != "nt" and shutil.which("bash"):

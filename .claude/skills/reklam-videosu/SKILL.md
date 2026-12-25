@@ -23,12 +23,12 @@ Bağlayıcı kurallar: `zevk/video/KURAL.md` (süre, dört soru); kalıplar: `ze
 |---|---|---|---|
 | 1 | Bak | Ürünün nişinde en çok izlenen 5 video (TikTok/Reels/Meta Reklam Kütüphanesi): her biri için kanca, ilk söz, dönüş tek satır → `video/referans.md` | 5 gerçek bağlantı var. |
 | 2 | 5 konu öner | Her konu: açılış karesi (yazısız da durduran görüntü) · ilk söz · dönüş · kapanış. Konular o pazarda herkesin yaşadığı ev anından gelir. | Danışman 3'ünü seçti. |
-| 3 | Metin | Seçilen 3 konu için saniye saniye tablo: görüntü · söylenen söz = ekran yazısı. Türkiye'de "sokakta böyle konuşulur mu?" sınavı; çeviri kokan espri, kalıp cümle yok. | Danışman metni onayladı. |
+| 3 | Metin | Seçilen 3 konu için saniye saniye tablo: görüntü · söylenen söz = ekran yazısı. Türkiye'de "sokakta böyle konuşulur mu?" sınavı; çeviri kokan espri, kalıp cümle yok. Her video için `video/<ad>.plan.json` doldurulur (boş örnek: `python3 araclar/video-kontrol/plan_kontrol.py --ornek`). **Kanıt sahnesi** ürünün yaptığı işin sonucudur: kameraysa çektiği görüntü, temizleyiciyse temizlenen yer. **Kör izleyici:** bir alt ajana yalnız görüntü satırlarını ver, ürünü söyleme, "Bu ürün ne işe yarıyor?" diye sor; cevabını aynen yaz. | `plan_kontrol.py` çıkış 0 **ve** danışman metni onayladı. KALDI olan planla kredi harcanmaz; fikir değişir, betik gevşetilmez. |
 | 4 | Ses örneği | Konuşan her karakter için 2 ses örneği (aynı cümle). TTS gibi duyulan ses elenir. | Danışman sesi seçti. |
 | 5 | Yazı örneği | Kanca yazısı için 3 stil, ilk karenin üstünde tek kare. Siyah kutu + sarı kelime şablonu önerilmez. Altyazı stili A. | Danışman stili seçti (ya da "sen seç" dedi). |
 | 6 | Klip | Google Flow, tek kare = tek klip; ürün fotoğrafı her klipte **referans** olarak yüklenir; başlangıç karesi yalnız sahne o fotoğrafın çekildiği yerse (mutfak fotoğrafıyla başlayan kamp klibi mutfakta açılıyor, kanca kaçıyor). 3 sn klip = 9 kredi; ücretsiz günde 50, AI Plus ayda 200, AI Pro 1.000 (23 Aralık 2026 ölçümü). Kredi biterse yenilenme saatini `DURUM.md`'ye yaz, dur. Kredi tavanını `DURUM.md`'ye yaz, bakiyeyi önce/sonra ölç. Yüz tutarsızsa el/omuz arkası kadraj. | Her klip 4 kare/sn panoda: ürün aynı, yazı/logo yok, el bozuk değil, sıçrama yok. |
 | 7 | Kurgu | HyperFrames (örnek kalıp `araclar/kreatif/kurgu.py`, başka ürüne ait; tablolarını kopyalama): konuşma zamanı whisper ile; kesim kelime bitişinden ≥120 ms sonra; konuşmanın altında müzik yok, müzik son sözden sonra; ortam/efekt sesi var; kapanış ≤ %20, fiyat YOK. | Aşağıdaki YAPMA listesi. |
-| 8 | Kontrol | Önce `python3 araclar/video-kontrol/teslim_kontrol.py <video>` (çıkış 0 olmalı), sonra Gemini (Neon): döküm, doğallık, AI belli mi, nerede sıkılır. Bulgu ölçümle çapraz doğrulanır, düzeltilir, ikisi de tekrar koşulur. | Betik GEÇTİ + Gemini temiz → danışmana video + tek kare panel gider. KALDI varsa gönderilmez. |
+| 8 | Kontrol | Planı videonun yanına `<video adı>.plan.json` olarak koy, `python3 araclar/video-kontrol/teslim_kontrol.py <video>` koş (çıkış 0 olmalı). Sonra kör izleyiciyi bitmiş videonun kareleriyle bir kez daha sor; anlamıyorsa kurgu değişir. Ardından Gemini (Neon): döküm, doğallık, AI belli mi, nerede sıkılır. Bulgu ölçümle çapraz doğrulanır, düzeltilir, ikisi de tekrar koşulur. | Betik GEÇTİ + Gemini temiz → danışmana video + tek kare panel gider. KALDI varsa gönderilmez. |
 
 ## YAPMA (2026-12-20 kurucu reddi, 3 terlik videosu; örnek `zevk/video/kotu/ornek-2026-12-20/`)
 Her madde ölçülür; [ETİKET] = `teslim_kontrol.py` kapısı, (göz) = 4 kare/sn panoda elle.
@@ -43,7 +43,7 @@ Her madde ölçülür; [ETİKET] = `teslim_kontrol.py` kapısı, (göz) = 4 kare
 9. Çarpıcı anı gömme: ürünün en güçlü görüntüsü (parlama, ısınma, sonuç) 0–1,5 sn içinde; ilk kare ayakta duran/oturan insanlar + yerde duran ürün = KALDI. (göz, 0–3 sn panosu)
 10. Ürün yakın planı olmadan teslim etme: her videoda ürün ≥1,5 sn yakın plan (kadrajın ≥%30'u); tek sabit geniş kadraj yok. (göz)
 11. Gerekçesiz sıçrama yapma: kesim öncesi/sonrası karede kişinin yeri, saçı, kıyafeti, ürünü kimin giydiği aynı; değişiyorsa geçiş görünür. (göz, kesim kareleri yan yana)
-12. Altyazı stili A dışına çıkma: beyaz serif + kırmızı kelime değil; Montserrat 900, kelime kelime, yeşil kutu. (göz)
+12. Altyazı stili A dışına çıkma: beyaz serif + kırmızı kelime değil; Montserrat 900, 2-3 kelimelik grup aynı yerde durur, söylenen kelime yeşil kutuda; tek başına "E" gibi parça ve sahneden sahneye zıplayan yazı yok. (göz)
 13. Seri içinde aynı kapanışı, aynı repliği ("Ohh…") ve aynı CTA kartını kullanma. (göz, 3 videonun son karesi yan yana)
 14. Müziksiz kapanış teslim etme; müzik (danışman onaylı) son sözden sonra girer, konuşmanın altında olmaz. [MUZIK uyarısı]
 

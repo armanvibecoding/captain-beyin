@@ -31,6 +31,7 @@ Aşağıdaki tablo betiğin yapamadığı bir şey kalırsa tek tek bakmak için
 | Node.js + npx | MCP'ler ve HyperFrames | `npx -v` | `brew install node` | `winget install OpenJS.NodeJS.LTS` |
 | Python 3 | `araclar/*.py` | `python3 -V` | `brew install python` | `winget install Python.Python.3.12` |
 | ffmpeg | video kurgu, ses ölçümü | `ffmpeg -version` | `brew install ffmpeg` | `winget install Gyan.FFmpeg` |
+| numpy | video teslim kontrolü | `python3 -c "import numpy"` | `python3 -m pip install --user numpy` | `python -m pip install --user numpy` |
 | Shopify CLI | tema yükleme/denetim | `shopify version` | `npm i -g @shopify/cli@latest` | aynı |
 | Context7 MCP | güncel kütüphane/Shopify belgesi | `claude mcp list` içinde `context7` | `.mcp.json`'da hazır, ilk açılışta otomatik | aynı |
 | Shopify Dev MCP | Liquid/şema doğrulama, Shopify belgeleri | `claude mcp list` içinde `shopify-dev` | `.mcp.json`'da hazır | aynı |

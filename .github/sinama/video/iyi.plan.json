@@ -1,0 +1,68 @@
+{
+ "urun": "kameralı kulaklık",
+ "is": "elin doluyken gözünün gördüğünü videoya çeker",
+ "is_kelimeleri": [
+  "çek",
+  "kaydet",
+  "kayıt",
+  "kamera",
+  "video"
+ ],
+ "kor_izleyici": "Kulağa takılan bir kamera; berber iki eli doluyken gördüğünü kaydediyor.",
+ "sahneler": [
+  {
+   "bas": 0,
+   "son": 1.6,
+   "gorev": "kanca",
+   "kadraj": "göz hizası",
+   "goruntu": "kulaklığın çektiği görüntü: berberin iki eli ve makas, köşede kayıt işareti",
+   "soz": "Abi, telefon nerede?",
+   "ses": ""
+  },
+  {
+   "bas": 1.6,
+   "son": 3.4,
+   "gorev": "dert",
+   "kadraj": "ikili",
+   "goruntu": "müşteri boş telefon ayağına bakıyor, berberin iki eli dolu",
+   "soz": "Kim çekiyor bizi?",
+   "ses": ""
+  },
+  {
+   "bas": 3.4,
+   "son": 5.4,
+   "gorev": "urun",
+   "kadraj": "kulak yakın",
+   "goruntu": "kulaklıktaki mercek, parmak düğmeye basıyor, ışık yanıyor",
+   "soz": "Kulağım çekiyor.",
+   "ses": "tık"
+  },
+  {
+   "bas": 5.4,
+   "son": 8.4,
+   "gorev": "kanit",
+   "kadraj": "telefon ekranı",
+   "goruntu": "telefonda az önceki tıraş berberin gözünden oynuyor",
+   "soz": "Bak, benim gözümden.",
+   "ses": ""
+  },
+  {
+   "bas": 8.4,
+   "son": 10.4,
+   "gorev": "tepki",
+   "kadraj": "müşteri yakın",
+   "goruntu": "müşteri telefonu kapıp gülüyor",
+   "soz": "Bunu bana at!",
+   "ses": ""
+  },
+  {
+   "bas": 10.4,
+   "son": 12.6,
+   "gorev": "kapanis",
+   "kadraj": "berber önden",
+   "goruntu": "berber makası bırakmadan kameraya bakıyor",
+   "soz": "Elin işte, videon hazır.",
+   "ses": ""
+  }
+ ]
+}

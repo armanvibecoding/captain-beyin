@@ -14,6 +14,9 @@ Kullanım:
   SEVIYE    entegre ses -15 ±1,5 LUFS dışı ya da tepe > -1 dBTP         -> KALDI
   ALAN      yazı güvenli alan dışında (y 270-1250, x 65-920, 1080x1920'de) -> KALDI
   SOZ       ekrandaki yazının kelimeleri konuşmada yok (whisper varsa)   -> KALDI
+  PLAN      yanında <ad>.plan.json yok ya da plan_kontrol.py'den geçmiyor -> KALDI
+  SURE      video 10-20 sn dışında ya da plandan 1,5 sn'den çok sapıyor -> KALDI
+  BOSLUK    0,9 sn'den uzun yerde ses, videonun söz seviyesinin 12 dB altında (ortam sesi var ama olay yok) -> KALDI
   DELIK/ORTAM kesimde dijital sessizlik ya da ortam sesinde ≥12 dB sıçrama -> UYARI
 Gereken: ffmpeg/ffprobe (PATH'te), macOS 'swift' (OCR için), numpy.
 Whisper: CAPTAIN_WHISPER_PY ortam değişkeni faster-whisper kurulu bir python'u gösterirse SOZ ölçülür.
@@ -22,6 +25,9 @@ import json, os, re, shutil, subprocess, sys, tempfile, unicodedata
 from pathlib import Path
 
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import plan_kontrol
 
 KOK = Path(__file__).resolve().parent
 OCR = KOK / "ocr.swift"
@@ -118,6 +124,37 @@ def whisper_kelimeler(video, tmp):
         return None
 
 
+def bosluklar(db, w, dur, esik=0.9):
+    """Sözün olmadığı, yerine olay sesinin de konmadığı aralıklar. Seviye videonun kendi söz seviyesine göredir."""
+    n = max(1, int(0.1 / w)); k = len(db) // n
+    if not k:
+        return []
+    blok = db[:k * n].reshape(k, n).max(1); sinir = np.percentile(blok, 90) - 12
+    out, bas = [], None
+    for i, sessiz in enumerate(list(blok < sinir) + [False]):
+        if sessiz and bas is None:
+            bas = i
+        elif not sessiz and bas is not None:
+            s, e = bas * n * w, i * n * w
+            if e - s >= esik and e < dur - 0.4:   # kapanış kuyruğu MUZIK uyarısında
+                out.append((s, e))
+            bas = None
+    return out
+
+
+def kontrol_plan(v, dur):
+    y = Path(v).with_suffix(".plan.json")
+    if not y.exists():
+        return [("KALDI", "PLAN", f"{y.name} yok; önce plan_kontrol.py ile plan sınanır")]
+    B = [("KALDI", t, f"planda: {m}") for t, m in plan_kontrol.oku(y)]
+    if not B:
+        S = json.loads(y.read_text(encoding="utf-8"))["sahneler"]
+        hedef = float(S[-1]["son"]) - float(S[0]["bas"])
+        if abs(hedef - dur) > 1.5:
+            B.append(("KALDI", "SURE", f"plan {hedef:g} sn, video {dur:.1f} sn: video plana göre kurulmamış"))
+    return B
+
+
 def kontrol_metin(yol):
     bulgu = []
     for i, ln in enumerate(Path(yol).read_text(errors="ignore").splitlines(), 1):
@@ -131,6 +168,11 @@ def kontrol_video(v):
     B = []
     dur = sure(v)
     db, w = ses_dizi(v)
+    B += kontrol_plan(v, dur)
+    if not 10 <= dur <= 20.5:
+        B.append(("KALDI", "SURE", f"{dur:.1f} sn (10-20 olmalı)"))
+    for s, e in bosluklar(db, w, dur):
+        B.append(("KALDI", "BOSLUK", f"{s:.1f}-{e:.1f} sn: söz yok, olay sesi de yok"))
     # SEVIYE
     I, P = seviye(v)
     if I is None or abs(I + 15) > 1.5 or (P is not None and P > -1):
