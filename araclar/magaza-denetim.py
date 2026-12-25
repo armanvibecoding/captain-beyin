@@ -410,6 +410,25 @@ def k_dolu_ana(ev, _):
     return (not sorun), "; ".join(sorun) or "%d bölüm, %d fotoğraf, sonda satın alma yolu var" % (len(b), len(foto))
 
 
+def k_dolu_urun(ev, _):
+    """Reklamdan gelen yalnız ürün sayfasını görür; kutunun altı yazı ve tabloyla kalırsa satmaz."""
+    if not ev["urun"]:
+        return False, "ürün sayfası alınamadı"
+    b = [(ad, x) for ad, x in bolumler(ev["urun"]) if not re.search(r"recommend|recently", ad)]
+    kutu = next((i for i, (ad, x) in enumerate(b) if ad == "main" or "/cart/add" in x), None)
+    if kutu is None:
+        return None, "[göz kontrolü] satın alma bölümü bulunamadı"
+    bul = lambda x: set(re.findall(r'<img[^>]*?\bsrc="[^"]*?/files/([^"?]+)', x))
+    alt = "".join(x for _, x in b[kutu + 1:])
+    foto = len(bul(alt) - bul(b[kutu][1])) + len(re.findall(r"<(?:video|iframe)\b", alt))
+    n, sorun = len(b) - kutu - 1, []
+    if n < 5:
+        sorun.append("satın alma kutusunun altında %d bölüm (en az 5)" % n)
+    if foto < 3:
+        sorun.append("galeride olmayan %d fotoğraf/video (en az 3)" % foto)
+    return (not sorun), "; ".join(sorun) or "kutunun altında %d bölüm, %d yeni fotoğraf/video" % (n, foto)
+
+
 def k_hazir_soz(ev, _):
     """Temayla gelen örnek sözler: danışman teyit edip kendi koşuluyla değiştirmeden yayına çıkamaz."""
     rx = (r"16:00'ya kadar verilen sipariş aynı gün yolda|30 gün içinde iade, kargo bizden|30 gün koşulsuz iade garantisi|"
@@ -499,7 +518,7 @@ KONTROLLER = [("Satın alınabilir", k_satis), ("Hazır kılık", k_kilik), ("Me
               ("Yer tutucu", k_yertutucu), ("Galeri ilk görsel", k_gorsel),
               ("Mağaza adı", k_ad), ("Dil karışması", k_dil), ("Karşılaştırma", k_karsilastirma),
               ("Tekrar eden fotoğraf", k_tekrar_foto), ("Tekrar eden bölüm", k_tekrar_bolum),
-              ("Logo", k_logo), ("Kayan şerit", k_serit), ("Dolu ana sayfa", k_dolu_ana),
+              ("Logo", k_logo), ("Kayan şerit", k_serit), ("Dolu ana sayfa", k_dolu_ana), ("Dolu ürün sayfası", k_dolu_urun),
               ("Temadan kalan söz", k_hazir_soz), ("Politikalar", k_politika), ("Teslim süresi", k_teslim)]
 
 

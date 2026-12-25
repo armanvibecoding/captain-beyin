@@ -2,6 +2,10 @@
 
 Yeni duyuru en üste eklenir. Biçim: `## <kimlik> · <başlık>` ve altında 1-3 satır. Nabız her bilgisayarda yeni duyuruyu bir kez gösterir.
 
+## 2026-12-25-urun-sayfasi · Ürün sayfası artık tek başına satıyor
+Reklamdan gelen kişi çoğu zaman yalnız ürün sayfasını görür. Captain artık satın alma kutusunun altına da fotoğraflı kanıt ve kullanım bölümleri kuruyor, denetim boş kalan ürün sayfasını yakalıyor.
+Mağazan varsa Captain'a "ürün sayfamı yeni kurala göre geliştir" de.
+
 ## 2026-12-25-guncel · Captain artık kendini güncelliyor
 Claude'u her açtığında yeni sürüm kendiliğinden gelir, komut yazmana gerek yok. Mağaza denetimi artık ürünün gerçekten satın alınabildiğini de ölçüyor.
 Mağazan yayındaysa Captain'a "canlı mağazamı denetle" de.

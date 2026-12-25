@@ -73,6 +73,13 @@ sys.path.insert(0, str(K / "araclar"))
 denetim = __import__("magaza-denetim")
 bak("Denetim yayında olmayan ürünü yakalıyor", denetim.k_satis({"urun_yok": "/products/x", "urun": ""}, None)[0] is False
     and denetim.k_satis({"urun": '<form action="/cart/add">'}, None)[0] is True and denetim.k_satis({"urun": ""}, None)[0] is None)
+_b = lambda ad, ic="": '<div id="shopify-section-t__%s">%s</div>' % (ad, ic)
+_f = lambda x: '<img src="//c/files/%s.jpg?v=1">' % x
+_kutu = _b("main", _f("a") + '<form action="/cart/add">')
+_du = lambda h: denetim.k_dolu_urun({"urun": h}, None)[0]
+bak("Denetim boş ürün sayfasını yakalıyor", _du(_kutu + _b("size") + _b("compare") + _b("faq") + _b("closing")) is False
+    and _du(_kutu + "".join(_b("s%d" % i, _f("a")) for i in range(5))) is False
+    and _du(_kutu + "".join(_b("s%d" % i, _f("n%d" % i) if i < 3 else "") for i in range(5))) is True)
 ts = lambda u, k: denetim.k_teslim({"urun": u, "kargo": k}, None)[0]
 bak("Denetim çelişen teslim süresini yakalıyor", ts("<p>Delivery in 2-3 weeks</p>", "<p>Shipping takes 3 to 5 business days</p>") is False
     and ts("<p>Teslim süresi 7-14 iş günü</p><p>30 gün içinde iade</p>", "<p>2 iş günü içinde kargoya verilir</p><p>Teslimat 10–15 gün sürer</p>") is True

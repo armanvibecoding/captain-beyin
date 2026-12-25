@@ -23,8 +23,8 @@ Her şüphenin yanına onu gözle gideren tek görüntüyü ya da tek rakamı ya
 - Font: temadaki listeden, markanın sesine göre 1-2 aile. Türkçe satışta ı, İ, ğ, ş sınanır.
 - Fotoğraf dünyası: tek yer, tek ışık; alıcının ürünü gerçekten kullandığı yer.
 - Akılda kalan TEK şey: sayfayı kapatan kişi neyi hatırlayacak?
-- Bölümler: her satır "bölüm → giderdiği şüphe → kanıtı". Şüphe gidermeyen bölüm yazılmaz.
-- Kalıp iskelete düşme: "üç adım + karşılaştırma tablosu + kutu içeriği + iki sütun soru" dizisi her mağazada aynı çıkıyor. Bunlardan en çok ikisini ana sayfaya koy, kalanı ürün sayfasına iner. En az bir bölümün biçimi yalnız bu ürüne ait olsun (ör. günün saatleri, gerçek boyda ölçü, tek ekranı kaplayan kanıt).
+- Bölümler: ana sayfa ve ürün sayfası için iki ayrı liste; her satır "bölüm → giderdiği şüphe → kanıtı" (sayılar `zevk/site/KURAL.md`). Şüphe gidermeyen bölüm yazılmaz.
+- Kalıp iskelete düşme: "üç adım + karşılaştırma tablosu + kutu içeriği + iki sütun soru" dizisi her mağazada aynı çıkıyor. Bir sayfada en çok ikisi bulunur; ana sayfadan çıkanı ürün sayfasına yığma. En az bir bölümün biçimi yalnız bu ürüne ait olsun (ör. günün saatleri, gerçek boyda ölçü, tek ekranı kaplayan kanıt).
 - Satın alma düğmesi ilk ekranda, sayfanın ortasında ve sonunda bulunur. Sondaki düğme "sorular + genel çağrı bandı" değil, açılıştaki fikrin sonucunu gösteren bu ürüne ait bir sahnedir.
 
 ## 5. İki sınama

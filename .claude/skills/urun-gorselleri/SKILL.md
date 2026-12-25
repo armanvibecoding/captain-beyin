@@ -36,6 +36,9 @@ Square 1:1. No added text, no logo, no watermark, plain unprinted packaging. Kee
 ```
 Kare 5 (`foto-5-beyaz.png`) sahnesi: "pure white seamless studio background, soft natural shadow, product centered filling 75% of the frame".
 
+## 2b. Ürün sayfası kareleri (3 adet: `sayfa-1.png`, `sayfa-2.png`, `sayfa-3.png`)
+Satın alma kutusunun altındaki bölümler içindir, galeriye girmez. Aynı yer, ışık ve ürün; 4:5 ya da 16:9. Konusu yon.md'deki ürün sayfası listesinden gelir: 1. şüphenin kanıt anı, alıcının gününde kullanım, elin ürünle yaptığı iş. Galerideki kareyi başka açıdan tekrarlama. Gerçek video varsa birinin yerine o konur.
+
 ## 3. Banner arka planları (4 adet)
 Prompt kalıbı: kare 2'nin sahnesi + `16:9 wide. Keep the <left|right> third empty and calm (plain wall or soft blur) for text. No text, no letters, no logo.` Sahne ürünün kullanıldığı yer ve o pazarın gerçek hayatı; ışık ve renk yon.md'den. Taraflar: `-1` sol, `-2` sağ.
 Arka plan inince başlığı bas: `zevk/banner/KURAL.md` içindeki komut + başlık kuralı. Çıktıyı aç, kontrol listesine göre oku.
@@ -53,4 +56,4 @@ Başlamadan önce bir kez: `bash araclar/indirme-izni.sh --kontrol` (Windows: `i
 3. Dosyayı aç, ilgili KURAL.md kontrol listesinden geçir. Geçmeyeni aynı sohbette düzeltme notuyla yeniden üret ("The product color changed; keep it exactly as reference." gibi). En fazla 3 deneme.
 
 ## 6. Bitiş
-Tüm görselleri tek panoda birleştir (`pano.png`: üstte 5 foto, ortada 4 banner, altta logo + favicon), danışmana göster. Raporda her dosya: ad · çözünürlük · geçti / zayıf + neden. Banner başlıklarını ve marka renklerini `musteri/<marka>/DURUM.md`'ye yaz; tema bunları kullanır.
+Tüm görselleri tek panoda birleştir (`pano.png`: üstte 5 foto, altında 3 sayfa karesi, ortada 4 banner, altta logo + favicon), danışmana göster. Raporda her dosya: ad · çözünürlük · geçti / zayıf + neden. Banner başlıklarını ve marka renklerini `musteri/<marka>/DURUM.md`'ye yaz; tema bunları kullanır.
