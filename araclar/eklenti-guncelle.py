@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""eklenti-guncelle: eklenti kurulumunda Captain'ı her Claude açılışında günceller (hooks/hooks.json çağırır).
+"""eklenti-guncelle: Captain'ı kendiliğinden günceller (hooks/hooks.json çağırır). Danışman bir şey yazmaz, uygulamayı kapatmaz.
 
-Açılışı bekletmez: güncelleme arka planda iner, bir SONRAKİ açılışta geçerli olur. Yeni sürüme geçilmişse
+Açılışta ve (en çok saatte bir) yazılan mesajda arka planda indirir, kimseyi bekletmez. Yeni sürüm inince `--istem`
+kancası açık sohbete bir kez yeni klasörü bildirir; Claude o andan sonra oradan okur. Yeni sürüme geçilmişse
 ya da güncelleme üst üste 3 kez olmadıysa Claude'a tek satır yazar, yoksa sessizdir.
 Yalnız Claude'un kendi iki komutunu çalıştırır; yazdığı tek dosya ~/.captain/eklenti.json. Hiçbir bilgi göndermez.
 Claude hesabına eklenmiş kopyada çalışmaz; onu hesap kendisi eşitler.
@@ -13,6 +14,7 @@ from pathlib import Path
 DEPO = Path(__file__).resolve().parent.parent
 EV = Path.home() / ".captain"
 DURUM = EV / "eklenti.json"
+ARA_ISTEM = 3600  # sn: açık kalan uygulamada yeni sürüme bakma aralığı
 ARA = 600  # sn: art arda açılan pencereler aynı anda güncelleme başlatmasın
 KOMUTLAR = (["plugin", "marketplace", "update", "captain-beyin"], ["plugin", "update", "captain@captain-beyin"])
 
@@ -40,6 +42,49 @@ def yerel():
         return "captain@captain-beyin" in json.loads((kok / "plugins/installed_plugins.json").read_text(encoding="utf-8"))["plugins"]
     except (OSError, ValueError, KeyError, TypeError):
         return False
+
+
+def inen():
+    """Diskte kurulu olan sürüm ve klasörü. Açık sohbet eski klasörden çalışırken burada yenisi durabilir."""
+    kok = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
+    try:
+        k = json.loads((kok / "plugins/installed_plugins.json").read_text(encoding="utf-8"))["plugins"]["captain@captain-beyin"]
+        yol = Path((k[0] if isinstance(k, list) else k)["installPath"])
+        return json.loads((yol / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))["version"], yol
+    except (OSError, ValueError, KeyError, TypeError, IndexError):
+        return "", None
+
+
+def sayi(s):
+    return tuple(int(x) if x.isdigit() else 0 for x in s.split("."))
+
+
+def baslat(surum):
+    yaz(surum=surum, deneme=time.time())
+    ek = {"creationflags": 0x08000000 | 0x00000200} if os.name == "nt" else {"start_new_session": True}
+    ek["env"] = {**os.environ, "CAPTAIN_CLAUDE": claude_yolu()}  # pencere kapanırsa süreçten okunamaz
+    subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "--isci"], stdin=subprocess.DEVNULL,
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, cwd=str(Path.home()), **ek)
+
+
+def istem(surum):
+    """Her mesajda çalışır: yeni sürüm indiyse açık sohbete bir kez söyler, inmediyse saatte bir bakar."""
+    if kapali() or not yerel():
+        return
+    yeni, yol = inen()
+    if yeni and sayi(yeni) > sayi(surum):
+        try:
+            sohbet = str(json.load(sys.stdin).get("session_id", ""))
+        except (ValueError, AttributeError):
+            sohbet = ""
+        iz, eski = f"{sohbet}:{yeni}", oku().get("soylenen") or []
+        if iz not in eski:
+            yaz(soylenen=(eski + [iz])[-30:])
+            print(f"[nabız] Captain {yeni} indi, bu sohbette de geçerli. Beyin kökü artık: {yol}. E-ticaret işinde beceri, bilgi ve araçları "
+                  f"bu klasörden oku; uyan beceriyi eski sürümden okuduysan {yol / '.claude/skills'} altından yeniden oku. Danışmandan güncelleme ya da yeniden başlatma isteme.")
+        return
+    if not 0 <= time.time() - oku().get("deneme", 0) < ARA_ISTEM:
+        baslat(surum)
 
 
 def kapali():
@@ -105,6 +150,8 @@ def main():
     if "--isci" in sys.argv:
         return isci()
     surum = json.loads((DEPO / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))["version"]
+    if "--istem" in sys.argv:
+        return istem(surum)
     d = oku()
     if d.get("surum") and d["surum"] != surum:
         print(f"[nabız] Captain güncellendi: {d['surum']} → {surum}. E-ticaret işi açılırsa danışmana tek cümleyle söyle.")
@@ -116,11 +163,7 @@ def main():
     simdi = time.time()
     if kapali() or 0 <= simdi - d.get("deneme", 0) < ARA:
         return yaz(surum=surum)
-    yaz(surum=surum, deneme=simdi)
-    ek = {"creationflags": 0x08000000 | 0x00000200} if os.name == "nt" else {"start_new_session": True}
-    ek["env"] = {**os.environ, "CAPTAIN_CLAUDE": claude_yolu()}  # pencere kapanırsa süreçten okunamaz
-    subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "--isci"], stdin=subprocess.DEVNULL,
-                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, cwd=str(Path.home()), **ek)
+    baslat(surum)
 
 
 if __name__ == "__main__":

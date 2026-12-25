@@ -61,7 +61,7 @@ bak("Kapı gerçek kanca girdisinde durduruyor", '"deny"' in c, c[:80])
 ayar = json.loads((K / ".claude/settings.json").read_text(encoding="utf-8"))
 bak("Kapı ayarlarda bağlı", "canli-tema-kapisi.py" in json.dumps(ayar.get("hooks", {}).get("PreToolUse", [])))
 kanca = json.dumps(json.loads((K / "hooks/hooks.json").read_text(encoding="utf-8"))["hooks"])
-bak("Eklenti kancaları bağlı", "eklenti-guncelle.py" in kanca and "canli-tema-kapisi.py" in kanca)
+bak("Eklenti kancaları bağlı", "eklenti-guncelle.py" in kanca and "--istem" in kanca and "canli-tema-kapisi.py" in kanca)
 oku = (K / "README.md").read_text(encoding="utf-8")
 beceri = (K / "skills/captain/SKILL.md").read_text(encoding="utf-8")
 bak("Sohbetteki Claude terminal kurulumunu tarif ediyor", all("claude plugin install captain@captain-beyin" in t and "/resume" in t and "Add marketplace" in t and "armanvibecoding/captain-beyin" in t and "Zenit" in t and "CLAUDE_CODE_EXECPATH" in t for t in (oku, beceri)))
@@ -76,6 +76,24 @@ with tempfile.TemporaryDirectory() as ev:
         return subprocess.run([sys.executable, str(K / "araclar/eklenti-guncelle.py")], env=o, capture_output=True, text=True, encoding="utf-8").stdout
     bak("Güncelleme uyarısı yalnız terminal kurulumunda", "güncelleyemiyor" in gunc(True) and not gunc(False).strip())
 sys.path.insert(0, str(K / "araclar"))
+with tempfile.TemporaryDirectory() as g2:
+    G = Path(g2); eski, yeni = G / "p/1.0.0", G / "p/99.0.0"
+    for kl, sr in ((eski, "1.0.0"), (yeni, "99.0.0")):
+        (kl / ".claude-plugin").mkdir(parents=True); (kl / "araclar").mkdir()
+        (kl / ".claude-plugin/plugin.json").write_text(json.dumps({"version": sr}), encoding="utf-8")
+        shutil.copy(K / "araclar/eklenti-guncelle.py", kl / "araclar")
+    (G / "c/plugins").mkdir(parents=True)
+    def istem(calisan, sohbet, kurulu=yeni):
+        (G / "c/plugins/installed_plugins.json").write_text(json.dumps({"plugins": {"captain@captain-beyin": [{"installPath": str(kurulu)}]}}), encoding="utf-8")
+        o = {**os.environ, "HOME": g2, "USERPROFILE": g2, "CLAUDE_CONFIG_DIR": str(G / "c"), "PYTHONUTF8": "1"}
+        o.pop("CAPTAIN_GUNCELLEME_KAPALI", None)
+        (G / ".captain").mkdir(exist_ok=True)
+        if not (G / ".captain/eklenti.json").exists():
+            (G / ".captain/eklenti.json").write_text(json.dumps({"deneme": time.time()}), encoding="utf-8")
+        return subprocess.run([sys.executable, str(calisan / "araclar/eklenti-guncelle.py"), "--istem"], env=o, input=json.dumps({"session_id": sohbet}),
+                              capture_output=True, text=True, encoding="utf-8").stdout
+    ilk, tekrar, baska, guncel, geri = istem(eski, "a"), istem(eski, "a"), istem(eski, "b"), istem(yeni, "c"), istem(yeni, "d", eski)
+    bak("Yeni sürüm açık sohbette bir kez bildiriliyor", str(yeni) in ilk and not tekrar and "99.0.0" in baska and not guncel and not geri, ilk + tekrar + guncel + geri)
 _yol = __import__("eklenti-guncelle").surec_yolu(os.getpid())
 bak("Güncelleyici Claude'u süreç numarasından buluyor", "python" in Path(_yol).name.lower(), _yol)
 denetim = __import__("magaza-denetim")

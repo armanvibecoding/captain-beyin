@@ -87,7 +87,7 @@ Bitince terminal kapatılıp açılır ve yalnız `claude` yazılır. İkisi bir
 | İki yardımcı bağlantı (MCP): Context7 ve Shopify Dev, güncel belgelere bakmak için | Eklentiyle gelir, Claude açılınca `npx` ile çalışır, internete bağlanır |
 | Marka dosyalarınız (`musteri/`) | Claude'u açtığınız klasör; Captain'ın merkezine gönderilmez |
 
-Eklenti iki kanca kurar. Biri Claude her açıldığında Captain'ı arka planda günceller (yalnız Claude'un kendi `plugin update` komutuyla). Öteki, Claude'un yayındaki Shopify temasına yazmasını, tema yayınlamasını ve silmesini durdurur; bu işleri siz Shopify panelinden yaparsınız. Merkeze sinyal gönderilmez.
+Eklenti iki iş için kanca kurar. Biri açılışta ve siz yazarken (en çok saatte bir) Captain'ı arka planda günceller (yalnız Claude'un kendi `plugin update` komutuyla). Öteki, Claude'un yayındaki Shopify temasına yazmasını, tema yayınlamasını ve silmesini durdurur; bu işleri siz Shopify panelinden yaparsınız. Merkeze sinyal gönderilmez.
 
 ### İsteğe bağlı: gerekli programlar
 
@@ -106,7 +106,7 @@ claude plugin marketplace update captain-beyin
 claude plugin update captain@captain-beyin
 ```
 
-Hesabınıza eklediyseniz bunlara gerek yok; Plugins sayfasındaki **Check for updates** yeter. Terminalden kurduysanız sonra Claude'u kapatıp açın. 1.4.0 ve sonrasında bunu yapmanız gerekmez: Captain her açılışta kendini günceller, yeni sürüm bir sonraki açılışta gelir. Kapatmak için `~/.captain/guncelleme` dosyasına `kapali` yazın.
+Hesabınıza eklediyseniz bunlara gerek yok; Plugins sayfasındaki **Check for updates** yeter. Terminalden kurduysanız sonra Claude'u kapatıp açın. 1.4.0 ve sonrasında bunu yapmanız gerekmez: Captain kendini günceller; 1.4.7'den sonra yeni sürüm açık sohbette de devreye girer, uygulamayı kapatmanız gerekmez. Kapatmak için `~/.captain/guncelleme` dosyasına `kapali` yazın.
 
 ### Kaldırma
 

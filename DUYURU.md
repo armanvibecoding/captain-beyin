@@ -2,6 +2,9 @@
 
 Yeni duyuru en üste eklenir. Biçim: `## <kimlik> · <başlık>` ve altında 1-3 satır. Nabız her bilgisayarda yeni duyuruyu bir kez gösterir.
 
+## 2026-12-25-kendiliginden · "Güncelle" demek bitti
+Yeni sürüm artık açık sohbette kendiliğinden devreye giriyor. Komut yazmana ya da uygulamayı kapatmana gerek yok.
+
 ## 2026-12-25-video-kanit · Video artık ürünün ne yaptığını göstermek zorunda
 Captain çekimden önce planı sınıyor: ürünün yaptığı işin sonucu görünmüyorsa ya da ürünü bilmeyen biri ne işe yaradığını anlamıyorsa kredi harcamıyor.
 Videon varsa Captain'a "reklam videomu yeni kapıdan geçir, geçmezse baştan kur" de.

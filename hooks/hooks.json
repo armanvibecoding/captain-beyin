@@ -1,5 +1,5 @@
 {
-  "description": "Captain: açılışta kendini günceller, yayındaki temaya yazmayı durdurur",
+  "description": "Captain: kendini günceller, yayındaki temaya yazmayı durdurur",
   "hooks": {
     "SessionStart": [
       {
@@ -20,6 +20,17 @@
           {
             "type": "command",
             "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/araclar/canli-tema-kapisi.py\" 2>/dev/null || python \"${CLAUDE_PLUGIN_ROOT}/araclar/canli-tema-kapisi.py\" 2>/dev/null || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/araclar/eklenti-guncelle.py\" --istem 2>/dev/null || python \"${CLAUDE_PLUGIN_ROOT}/araclar/eklenti-guncelle.py\" --istem 2>/dev/null || true",
             "timeout": 10
           }
         ]
