@@ -60,6 +60,11 @@ with tempfile.TemporaryDirectory() as gt:
     def boz(kaynak, yeni, f):
         p = json.loads((G / kaynak).read_text(encoding="utf-8")); f(p)
         (G / yeni).parent.mkdir(exist_ok=True); (G / yeni).write_text(json.dumps(p, ensure_ascii=False), encoding="utf-8")
+    sina("Organik video: tek çekim ve sözsüz plan geçiyor", VP, "video/organik.plan.json", 0)
+    boz("video/organik.plan.json", "v2/a.plan.json", lambda p: p.update(tur="reklam"))
+    sina("Aynı plan reklam olarak kalıyor (reklam kapısı gevşemedi)", VP, "v2/a.plan.json", 1, "KADRAJ", "KAPANIS", "TEMPO", "URUN")
+    boz("video/organik.plan.json", "v3/a.plan.json", lambda p: (p.update(motor="", kime="herkese", yazi="yok"), p["sahneler"][0].update(son=4), p["sahneler"][1].update(bas=4)))
+    sina("Organik video: motoru ve kişisi olmayan, geç başlayan plan kalıyor", VP, "v3/a.plan.json", 1, "FORMUL", "KIME", "KANIT")
     boz("on-test/iyi/foto.plan.json", "f2/foto.plan.json", lambda p: (p["kareler"][0].update(eylem="", gorunen="keten örtüde limonların yanında duran kapalı kutu"),
         [x.update(kadraj="yandan", mesafe="yakın", insan=False) for x in p["kareler"]]))
     sina("Fotoğraf planı: süs, tek açı ve insansız set kalıyor", FP, "f2/foto.plan.json", 1, "SUS", "KANIT", "KADRAJ", "INSAN")

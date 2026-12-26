@@ -15,6 +15,7 @@ description: Ürünü pazarlarda arar, fotoğrafları görsel olarak karşılaş
 # Ürün araştırması
 
 Hedef: danışman 30 saniyede "bu ürün nerede, kaça, kim satıyor, biz nasıl farklılaşırız" bilsin.
+Karar formülü: `bilgi/05-formuller/urun-ve-teklif.md` (değişim × alıcı × pay × kanıt; sipariş başına kalan). Raporun sonuna dört çarpanı ve kalan tutarı yaz.
 
 1. Arama: ürünü önce görselden tanımla (ne, malzeme, ayırt edici şekil), sonra TR ve EN anahtar kelimeleri çıkar.
 2. Kaynaklar (Chrome araçlarıyla, sırayla): Trendyol, Hepsiburada, AliExpress, Alibaba, Amazon (.com.tr ve .com), Temu. Bir pazarda yoksa öbüründe ara; yokluk da bilgidir.

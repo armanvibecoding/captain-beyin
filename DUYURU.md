@@ -2,6 +2,10 @@
 
 Yeni duyuru en üste eklenir. Biçim: `## <kimlik> · <başlık>` ve altında 1-3 satır. Nabız her bilgisayarda yeni duyuruyu bir kez gösterir.
 
+## 2026-12-26-formuller · Her işin formülü geldi
+Milyonluk 102 videodan çıkan video formülleri ile ürün, fiyat, paket, sayfa, metin, reklam ve mesaj formülleri Captain'ın içinde. Captain artık organik Reels için sözsüz, tek çekim video da planlıyor.
+"Bu ürüne formülle 10 video fikri çıkar" demen yeterli.
+
 ## 2026-12-26-on-test · Fotoğraf ve tasarım da çekimden önce sınanıyor
 Captain ürünü hiç bilmeyen ayrı bir Claude'a planı gösteriyor: fotoğraf ne anlattığını, ilk ekran ne satıldığını belli etmiyorsa üretmiyor. Site bitince de seninkiyle rakibi yan yana koyup hangisinden alınacağını soruyor.
 Bir şey yapmana gerek yok.

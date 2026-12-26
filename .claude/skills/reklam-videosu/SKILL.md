@@ -15,6 +15,7 @@ description: Ürün için AI reklam videosu üretir; konu, metin, ses ve yazı s
 # Reklam videosu
 
 Hedef: izleyenin ilk saniyede durduğu, gerçek bir ev anı gibi görünen, AI olduğu belli olmayan, ürünü satın aldıran 3 video. Kurucu son reddi (2026-12-19): konuşmasız + yalnız stok müzik + siyah kutu/sarı kelime yazı = "AI slop". Bu akış o hataları kapıyla önler.
+Fikirden önce formül: `bilgi/05-formuller/video.md` (motor × yazı × kişi, saniye haritaları). Danışman organik/Reels için kısa seri isterse plan `"tur": "organik"` olur: tek çekim ve sözsüz olabilir, hareketin kendi sesi şarttır; ses ve altyazı adımları (4, 5) atlanır.
 Bağlayıcı kurallar: `zevk/video/KURAL.md` (süre, dört soru); kalıplar: `zevk/video/iyi/ORNEKLER.md`. Kancalar: `bilgi/10-kancalar/` (önce `_top10.md`, klişeler `_kliseler.md`).
 
 ## Kapılar — sırayla, atlamadan
@@ -22,7 +23,7 @@ Bağlayıcı kurallar: `zevk/video/KURAL.md` (süre, dört soru); kalıplar: `ze
 | # | Adım | Çıktı | Kapı |
 |---|---|---|---|
 | 1 | Bak | Ürünün nişinde en çok izlenen 5 video (TikTok/Reels/Meta Reklam Kütüphanesi): her biri için kanca, ilk söz, dönüş tek satır → `video/referans.md` | 5 gerçek bağlantı var. |
-| 2 | 5 konu öner | Her konu: açılış karesi (yazısız da durduran görüntü) · ilk söz · dönüş · kapanış. Konular o pazarda herkesin yaşadığı ev anından gelir. | Danışman 3'ünü seçti. |
+| 2 | 5 konu öner | Her konu bir formül harfi (A-H) ve motorla başlar, en az 3 farklı motor. Her konu: açılış karesi (yazısız da durduran görüntü) · ilk söz · dönüş · kapanış. Konular o pazarda herkesin yaşadığı ev anından gelir. | Danışman 3'ünü seçti. |
 | 3 | Metin | Seçilen 3 konu için saniye saniye tablo: görüntü · söylenen söz = ekran yazısı. Türkiye'de "sokakta böyle konuşulur mu?" sınavı; çeviri kokan espri, kalıp cümle yok. Her video için `video/<ad>.plan.json` doldurulur (boş örnek: `python3 araclar/video-kontrol/plan_kontrol.py --ornek`). **Kanıt sahnesi** ürünün yaptığı işin sonucudur: kameraysa çektiği görüntü, temizleyiciyse temizlenen yer. Kör izleyiciye soruyu betik kendisi sorar; cevabı sen yazma. | `plan_kontrol.py` çıkış 0 **ve** danışman metni onayladı. KALDI olan planla kredi harcanmaz; fikir değişir, betik gevşetilmez. |
 | 4 | Ses örneği | Konuşan her karakter için 2 ses örneği (aynı cümle). TTS gibi duyulan ses elenir. | Danışman sesi seçti. |
 | 5 | Yazı örneği | Kanca yazısı için 3 stil, ilk karenin üstünde tek kare. Siyah kutu + sarı kelime şablonu önerilmez. Altyazı stili A. | Danışman stili seçti (ya da "sen seç" dedi). |
@@ -49,7 +50,7 @@ Her madde ölçülür; [ETİKET] = `teslim_kontrol.py` kapısı, (göz) = 4 kare
 
 ## Asla
 - Onaylanmamış konu/metin/ses için kredi harcama.
-- Konuşmasız, yalnız müzikli video teslim etme; müziği danışman onayı olmadan seçme.
+- Yalnız müzikli video teslim etme (sözsüz organik videoda hareketin kendi sesi duyulur); müziği danışman onayı olmadan seçme.
 - Gemini puanını kalite kanıtı sayma; danışmanın gözü son karardır.
 - Bir videonun klibini ya da sahnesini başka videoda yeniden kullanma.
 

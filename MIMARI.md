@@ -27,6 +27,7 @@ Bu depo Captain'ın beynidir: karakter, kurallar, akışlar ve zevk. Kod değil,
 | `zevk/<tür>/{iyi,kotu}/` + `KURAL.md` | kurucunun beğendiği/beğenmediği örnek görseller ve kuralı | merkez |
 | `zevk/YON.md` | her mağazanın yönü: şüphe → kanıt → görünüş → kör kapı; hazır niş tablosunun yerine geçti | merkez |
 | `arsiv/` | geçerli kurallarla çelişen eski notlar; iş yaparken okunmaz | merkez |
+| `bilgi/05-formuller/` | her işin denklemi ve kalıbı; beceriler önce buraya bakar | merkez |
 | `bilgi/` | kanıtlı bilgi: kancalar, video, web, foto, ürün avı, reklam dersleri | merkez |
 | `politikalar/<tr,us,eu>/` | iade, kargo, kullanım şartları şablonları; yalnız `{{…}}` yer tutucuları doldurulur | merkez |
 | `araclar/banner.py` | Yazısız banner arka planına marka tipografisiyle başlık basar (Chrome ile, her işletim sisteminde) | merkez |

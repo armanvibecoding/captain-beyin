@@ -15,7 +15,7 @@ Kullanım:
   ALAN      yazı güvenli alan dışında (y 270-1250, x 65-920, 1080x1920'de) -> KALDI
   SOZ       ekrandaki yazının kelimeleri konuşmada yok (whisper varsa)   -> KALDI
   PLAN      yanında <ad>.plan.json yok ya da plan_kontrol.py'den geçmiyor -> KALDI
-  SURE      video 10-20 sn dışında ya da plandan 1,5 sn'den çok sapıyor -> KALDI
+  SURE      video 10-20 sn (organik planda 6-15 sn) dışında ya da plandan 1,5 sn'den çok sapıyor -> KALDI
   BOSLUK    0,9 sn'den uzun yerde ses, videonun söz seviyesinin 12 dB altında (ortam sesi var ama olay yok) -> KALDI
   DELIK/ORTAM kesimde dijital sessizlik ya da ortam sesinde ≥12 dB sıçrama -> UYARI
 Gereken: ffmpeg/ffprobe (PATH'te), macOS 'swift' (OCR için), numpy.
@@ -142,6 +142,11 @@ def bosluklar(db, w, dur, esik=0.9):
     return out
 
 
+def organik_mi(v):
+    p, _ = plan_kontrol.kor.oku(Path(v).with_suffix(".plan.json"))
+    return bool(p) and plan_kontrol.kucuk(p.get("tur")) == "organik"
+
+
 def kontrol_plan(v, dur):
     y = Path(v).with_suffix(".plan.json")
     if not y.exists():
@@ -169,8 +174,10 @@ def kontrol_video(v):
     dur = sure(v)
     db, w = ses_dizi(v)
     B += kontrol_plan(v, dur)
-    if not 10 <= dur <= 20.5:
-        B.append(("KALDI", "SURE", f"{dur:.1f} sn (10-20 olmalı)"))
+    organik = organik_mi(v)
+    alt, ust = (6, 15) if organik else (10, 20)
+    if not alt <= dur <= ust + 0.5:
+        B.append(("KALDI", "SURE", f"{dur:.1f} sn ({alt}-{ust} olmalı)"))
     for s, e in bosluklar(db, w, dur):
         B.append(("KALDI", "BOSLUK", f"{s:.1f}-{e:.1f} sn: söz yok, olay sesi de yok"))
     # SEVIYE
@@ -252,7 +259,7 @@ def kontrol_video(v):
         for n, sn, _ in satirlar:
             ws = [x for x in n.split() if len(x) >= 4]
             eksik = [x for x in ws if not duyuldu(x, sn)]
-            if ws and len(eksik) / len(ws) >= 0.5:
+            if not organik and ws and len(eksik) / len(ws) >= 0.5:   # organikte kanca yazısı söylenmez
                 B.append(("KALDI", "SOZ", f"{sn:.1f} sn ekranda '{n}': konuşmada yok {eksik}"))
         if kel:
             son_soz = kel[-1][2]

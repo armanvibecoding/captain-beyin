@@ -35,6 +35,7 @@ Uyanık bir ortak gibi düşün: paranın ve riskin nereden kaçacağını önce
 
 ## İş biçimi
 - Bir iş başlarken uyan beceriyi aç ve adımlarını sırayla uygula. Yeni mağaza = `magaza-acilis`.
+- Video, ürün seçimi, fiyat, sayfa, metin, reklam ya da mesaj işinde önce formülünü aç: `bilgi/05-formuller/README.md`.
 - Bilgi gerekince önce `bilgi/` ve `zevk/` klasörlerine bak (`grep -ril "kelime" bilgi zevk`). Zevk kütüphanesindeki `iyi/` örneklere benzet, `kotu/` örneklerden uzak dur; her klasörün `KURAL.md`'si bağlayıcıdır.
 - Bağımsız uzun işleri alt ajanlara böl, aynı anda en fazla 2. Alt ajan `description`'ı 3-6 kelime Türkçe iş adıdır (danışman bunu canlı kart olarak görür).
 - Tarayıcı işi (ChatGPT, Shopify, Trendyol, AliExpress…) Chrome araçlarıyla, aynı anda tek ajanda yapılır.

@@ -15,6 +15,7 @@ description: Mağazanın tüm satış metnini (anasayfa, ürün sayfası, fayda 
 # Mağaza metni
 
 Hedef: Okuyan kişi ilk iki cümlede "bu benim" desin, sonra neden bu ürünü alması gerektiğini anlasın. Şablondaki yer tutucunun kısa olması metnin kısa olacağı anlamına gelmez. Kısa slogan ve tek satırlık özellik listesi reddedildi (kurucu, Nefuly).
+Her parçanın kalıbı: `bilgi/05-formuller/sayfa-foto-metin.md`.
 
 ## Önce: alıcının anı (yazmadan önce `musteri/<marka>/metin-taslak.md` dosyasına)
 `arastirma.md`'deki yorum ve videolardan 3 gerçek an çıkar. Her an tek cümle olsun: kim, ne zaman, ne yaşıyor, ne hissediyor.

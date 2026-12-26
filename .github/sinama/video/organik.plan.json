@@ -1,0 +1,55 @@
+{
+ "tur": "organik",
+ "motor": "donusum",
+ "yazi": "iddia",
+ "kime": "karanlıkta uyuyamayan kızına",
+ "urun": "tavana ay yansıtan gece lambası",
+ "is": "karanlık odanın tavanına büyük ve gerçekçi ay görüntüsü yansıtır",
+ "sahneler": [
+  {
+   "bas": 0,
+   "son": 2.5,
+   "gorev": "kanca",
+   "kadraj": "tek çekim",
+   "goruntu": "el, avuç kadar küçük bir cihazı yatağın yanındaki prize takıyor, oda loş; ekranda yazı: Alt tarafı bir gece lambası",
+   "soz": "",
+   "ses": "prize oturma sesi"
+  },
+  {
+   "bas": 2.5,
+   "son": 8,
+   "gorev": "kanit",
+   "kadraj": "tek çekim",
+   "goruntu": "ışık kapanıyor, kamera yukarı kalkıyor: cihazdan çıkan ışıkla tavanın tamamında kraterleri görünen dev bir ay beliriyor",
+   "soz": "",
+   "ses": "ışık düğmesi, çocuğun nefesini tutması"
+  },
+  {
+   "bas": 8,
+   "son": 10,
+   "gorev": "tepki",
+   "kadraj": "tek çekim",
+   "goruntu": "yataktaki çocuk elini tavandaki aya uzatıyor, kamera yeniden prizdeki cihaza iniyor",
+   "soz": "",
+   "ses": "çocuğun gülüşü"
+  }
+ ],
+ "kor": {
+  "video": {
+   "iz": "f9b11cb2d263604a",
+   "cevap": {
+    "is": "Prize takılan bu küçük cihaz, gece lambası gibi görünse de ışık kapanınca tavana kraterleri görünen dev bir ay görüntüsü yansıtıyor."
+   }
+  },
+  "video_hukum": {
+   "iz": "288627b1c897279f",
+   "cevap": {
+    "anlamis": true,
+    "neden": "Karanlıkta tavana kraterleri görünen büyük bir ay görüntüsü yansıttığını doğru anlatmış; gece lambası benzetmesi asıl işi gölgelemiyor."
+   }
+  }
+ },
+ "sonuc": {
+  "plan": "GEÇTİ"
+ }
+}

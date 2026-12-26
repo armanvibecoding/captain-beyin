@@ -15,6 +15,7 @@ description: Kurulu mağazayı müşterinin gözünden gezip satış kaybettiren
 # Mağazayı geliştir
 
 Hedef: tanımadığı bir siteye reklamdan gelen kişi, telefonda birkaç saniyede ne satıldığını anlasın, güvensin, düğmeyi bulsun.
+Bölüm formülü (şüphe → kanıt → düğme): `bilgi/05-formuller/sayfa-foto-metin.md`. Reklam sonucu varsa kırılan halkayı `bilgi/05-formuller/reklam-hesap-mesaj.md` ile bul.
 
 1. Bağlı mağazayı doğrula, yayınlanmamış kopyada çalış. Değişmeden önce ana sayfa ve ürün sayfasının 390 px görüntüsünü al (`musteri/<marka>/gelistir/once/`).
 2. Sayfayı müşteri gibi baştan sona gez, ödeme sayfasına kadar git, ödeme yapma. Her ekranda sor: Bu ne? Benim hangi derdimi çözüyor? Neden buradan alayım? Beğenmezsem ne olacak, ne zaman gelir? Şimdi neye basacağım?
