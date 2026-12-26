@@ -25,14 +25,28 @@ Hook rate = 3 sn izleyen ÷ gösterim. Hold rate = 15 sn ya da sonuna kadar izle
 Kaydetme/izlenme ortanca %0,32; %1'i geçen ürün istek uyandırıyor demektir (ÖLÇÜLDÜ, 78 video).
 
 ## Müşteriye mesaj
-**Cevap + tek bilgi + tek soru**, en çok 20 kelime (ÖNERİ; kısalık 990 mesajın ölçümünden).
-| Gelen | Kalıp |
-|---|---|
-| "Fiyat?" | "[Fiyat] TL, kargo dahil. [Kullanım sorusu]?" |
-| "Güvenilir mi?" | "[İade koşulu]. [Kanıt videosu] atayım mı?" |
-| "Ne zaman gelir?" | "[Tarih aralığı]. Hangi şehirdesiniz?" |
-| "Düşüneyim" | "Tabii. Aklınıza takılan ne kaldı?" |
-Karşıdakinden uzun yazma, cümlesini tekrar etme, "harika soru" deme.
+**Selam (yalnız ilk mesajda) + sorunun cevabı + riski silen tek bilgi + kolay sonraki adım.** 15-35 kelime, iki üç kısa cümle.
+Basit bilgi sorusunda (şarj kaç saat, faturalı mı) yalnız cevap ve tek ek bilgi yeter; iade ve sipariş çağrısı eklenince satış şablonu gibi durur.
+Riski silen bilgi müşterinin korkusuna göre seçilir: iade süresi, kartla ödeme, kargo süresi. Hepsini birden sayma, en çok ikisi.
+| Gelen | Korku | Cevabın iskeleti |
+|---|---|---|
+| "Fiyat?" | sonradan ek ücret | selam + fiyat, kargo dahil + iade süresi + "buradan yazmanız yeterli" |
+| "Güvenilir mi?" | param gider | "sormakta haklısınız" + iade süresi + kargo süresi + kartla ödeme en güvenlisi. Soru sorma |
+| "Ne zaman gelir?" | geç kalır | gün aralığı + yetişmesi gereken bir tarih var mı? |
+| "Başka yerde ucuz" | kazıklanıyorum | "olabilir" + aynı model mi, kargo dahil mi bakın + bizde ne var. Rakibi kötüleme |
+| "Bozuk gelirse?" | tek başıma kalırım | "fotoğrafını buradan atın, biz ilgilenelim" + iade süresi. Banka itirazından söz etme, sorunu üstlen |
+| "İndirim var mı?" | fazla ödüyorum | "şu an yok" + fiyatın içinde ne var (kargo, iade) |
+| "Bana uygun mu?" | yanlış alırım | ölçü ya da sınır neyse dürüstçe; uygun değilse satma, nedenini söyle |
+| "Siparişim gelmedi" | unutuldum | gecikmeyi kabul et ("2-4 gün demiştik, geçmiş") + sipariş numarasını özelden iste + ne zaman döneceğini söyle |
+| "Düşüneyim" | pişman olurum | "tabii, acele yok" + iade süresi + "aklınıza takılan olursa buradayım". Soru sorma, sıkıştırma |
+| Olumsuz cevap ("yok") | kapı kapandı | "maalesef" + olan seçenek + neden güvenli |
+- Kuru bilgi vermez, üstlenir: "iade hakkınız var" yerine "beğenmezseniz 14 gün içinde geri alıyoruz".
+- Soru yalnız cevabı işine yarayacaksa sorulur. "Nerede kullanacaksınız?" satışı ilerletmiyorsa sorulmaz.
+- "Çok iyi anlıyoruz", "harika soru" yok. Emoji en çok bir tane.
+- Bilmediğin bilgiyi müşteriye not gibi yazma ("kargo bilgisi olmadan" gibi); önce danışmana sor.
+- Yalnız mağazada gerçekten olan iade, ödeme ve kargo bilgisi yazılır.
+Sınama (26 Ara 2026, kör): hiç görülmemiş 6 soruda 3 kez seçildi, yani formülsüz cevaptan iyi olduğu kanıtlı değil. Kalıp değil kontrol listesi gibi kullan.
+Danışmanlık adayıyla yazışma ayrıdır ve daha kısadır: `bilgi/80-satis/dm-mesaj-yazma-ve-ton.md`.
 
 ## Dizi (ürün satmayan, izlensin diye çekilen)
 **Tek eşya × üç anlam değişimi × baştaki sözün sahibine dönmesi.** İzleyici hep karakterden bir adım önde olur.
