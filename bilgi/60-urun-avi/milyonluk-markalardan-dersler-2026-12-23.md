@@ -151,3 +151,19 @@ Milyonluk videosu olan hesapların ürün sayfaları telefonda ABD müşterisi g
 - Yapay zekâ görüntüsündeki ürün: çamaşır katlayan makine 14,1 milyon izlendi, ürünün var olduğu görülmedi. Önce satan sayfa ve tedarikçi.
 - Lisanslı karakter ve araba logosu: 10 hesapta var. Kalıp alınır, karakter alınmaz.
 - Olmayan mağaza rafı ya da sahte iş birliği: gelen kişi yanlış beklentiyle geliyor.
+
+## İlk 104 videonun ölçümü: paylaşım ve izlenme ayrı şeylerdir
+- **Kanca paylaşımı, görüntü izlenmeyi büyütür.** Birini işaret eden kancada paylaşım/izlenme %1,47, diğerlerinde %0,78. Dönüşen ya da yazısız anlaşılan ürün yaklaşık 2 kat izleniyor.
+- "Yorum yaz, link gelsin" yorum oranını artırmıyor (1,01 kat). Linki dağıtmak için kullan, etkileşim bekleme.
+- Kanıt testi videosu izlenir ama paylaşılmaz (%0,32). Reklamda güven için işe yarar, yayılmak için değil.
+- Hesap başına tutan video oranı %2-8. Milyonluk hesapların yarısı 110 gönderinin altında. Tutan kalıbı tekrar et; tutmuyorsa önce ürünü değiştir, aynı hesapta ürün değişince sonuç 30-1000 kat oynuyor.
+- Gerçek çekim ortanca 4,0 milyon, yapay zekâ 2,1 milyon. Yapay zekâ mağaza ve kalabalık sahnesinde zayıf, gerçekte çekilemeyecek sevimli harekette güçlü.
+
+## Winner kontrol listesi (7 ölçütten en az 4)
+1. Tek karede anlaşılan dönüşüm ya da sürpriz.
+2. Bir kimliğe bağlanıyor (kedi annesi, araba tutkunu, meslek).
+3. "Bunu birine gönder" dedirtiyor: hediye, şaka, ortak dert.
+4. ABD fiyatı 25-70 dolar (incelenen mağazalarda ortanca 47 dolar). Türkiye fiyatına çevirme, yerel fiyata bak.
+5. Markasız tedariki var.
+6. Sezon kancası var.
+7. Sessiz izlenince anlaşılıyor.
