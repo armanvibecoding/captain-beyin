@@ -51,3 +51,8 @@ Danışmanlık adayıyla yazışma ayrıdır ve daha kısadır: `bilgi/80-satis/
 ## Dizi (ürün satmayan, izlensin diye çekilen)
 **Tek eşya × üç anlam değişimi × baştaki sözün sahibine dönmesi.** İzleyici hep karakterden bir adım önde olur.
 0-4 sn kavga ya da skandal cümlesi · 4-15 eşya görünür · 15-40 her 4-8 saniyede ipucu · 40-60 suçlu daha çok batar · son 2-4 sn ilk söz geri döner. Plan başına 1,5-2,2 sn. Aynı şakanın üçüncü tekrarı 8,3 milyondan 0,15 milyona indi (tek hesap, 376 videonun ölçümü).
+Üretimden kalan dersler (4 deneme dizisi, yayın sonucu yok):
+- 40-60 sn. 166 sn'lik bölüm 57 sn'ye inince aktı. İlk saniyede replik; 1. bölüm karakter tanıtmaz, merak ettirir; sahnede en çok 2 kişi.
+- Ürün en çok 6-8 sn ve yaşanan bir derdi çözdüğü için görünür; kancada ürün yok.
+- Duran resme kamera hareketi vermek dizi yapmaz. Gerçek hareket üretilemiyorsa bölüme başlama.
+- Önce ses kadrosu, sonra tek örnek sahne, onay gelince bölüm. İki turda düzelmiyorsa metni ya da yöntemi değiştir.
