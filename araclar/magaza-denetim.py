@@ -489,6 +489,8 @@ def k_kirpinti(ev, _):
         for ad, b in bolumler(h):
             if re.search(r"recommend|recently", ad):
                 continue
+            if ad != "main" and len(set(re.findall(r'href="[^"]*?/products/([\w%-]+)', b))) >= 3:
+                continue   # ürün listesi: kartta ürünün kendi fotoğrafı durur, tekrar sayılmaz
             for f in re.findall(r'<img[^>]*?\bsrc="[^"]*?/files/([^"?]+)', b):
                 yer.setdefault(f, set()).add((ad, "/cart/add" in b))
         adlar = [f for f in yer if f in olcu]

@@ -204,6 +204,9 @@ _kr = lambda h, f: denetim.k_kirpinti({"ham": [h], "fotolar": f}, None)[0]
 _ks = {"a.jpg": tam, "b.jpg": kirpik, "c.jpg": ayri}
 bak("Denetim kırpılmış tekrarı içerikten buluyor", _kr(_b("ust", _f("a")) + _b("alt", _f("b")), _ks) is False and _kr(_b("main", _f("a") + _f("b") + "/cart/add"), _ks) is False
     and _kr(_b("ust", _f("a")) + _b("alt", _f("c")), _ks) is True and _kr(_b("ust", _f("a") + _f("b")), _ks) is True and _kr(_b("ust", _f("a")), {}) is None)
+_ur = lambda n: "".join('<a href="/products/u%d">u</a>' % i for i in range(n))
+bak("Denetim ürün listesindeki kart görselini tekrar saymıyor, ana galeriyi sayıyor", _kr(_b("ust", _f("a")) + _b("liste", _f("b") + _ur(3)), _ks) is True
+    and _kr(_b("ust", _f("a")) + _b("liste", _f("b") + _ur(2)), _ks) is False and _kr(_b("main", _f("a") + _f("b") + "/cart/add" + _ur(3)), _ks) is False)
 _yo = lambda ic, ek="": denetim.k_yorum({"ham": [_b("yorum", ic) + ek]}, None)[0]
 bak("Denetim elle yazılmış yıldızlı yorumu yakalıyor", _yo("<p>⭐⭐⭐⭐⭐ Ad S.</p><p>Çok iyi</p>") is False and _yo("<p>★★★★★</p>") is False and _yo("<p>Çok iyi ★ yeni</p>") is True
     and _yo("<p>★★★★★ Ad S.</p>", '<script type="application/ld+json">{"@type":"Product","aggregateRating":{"ratingValue":"4.7"}}</script>') is True
