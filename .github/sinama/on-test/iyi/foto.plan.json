@@ -16,7 +16,7 @@
   },
   {
    "dosya": "foto-2-kullanim.png",
-   "gorunen": "şantiyede baretli bir işçi kamyonet kasasında oturmuş, dizindeki açık kutudan sıcak yemek yiyor",
+   "gorunen": "şantiyede baretli bir işçi kamyonet kasasında oturmuş, yüzü kameraya dönük, dizindeki açık kutudan sıcak yemek yiyor",
    "cevap": "Nerede kullanırım? Mutfağı olmayan iş yerinde",
    "eylem": "kaşığı ağzına götürüyor",
    "kadraj": "göz hizası",
@@ -76,7 +76,7 @@
   },
   {
    "dosya": "sayfa-2.png",
-   "gorunen": "sabah 07:00 mutfakta kadın dolaptan aldığı yemeği kutuya koyuyor, kutu iş çantasının ağzında duruyor",
+   "gorunen": "sabah 07:00 mutfakta kadın gülümseyerek dolaptan aldığı yemeği kutuya koyuyor, yüzü yandan görünüyor, kutu iş çantasının ağzında duruyor",
    "cevap": "Günüme nasıl girer? Sabah koy, öğlen ısıt",
    "eylem": "yemeği kaşıkla kutuya aktarıyor",
    "kadraj": "yandan",
@@ -91,7 +91,7 @@
   },
   {
    "dosya": "sayfa-3.png",
-   "gorunen": "çelik iç kap kutudan çıkarılmış, bir el onu musluğun altında yıkıyor, elektrikli gövde tezgâhta kuru duruyor",
+   "gorunen": "aynı kadın lavaboda, yüzü ve elleri karede, kutudan çıkardığı çelik iç kabı musluğun altında yıkıyor, elektrikli gövde tezgâhta kuru duruyor",
    "cevap": "Temizlemesi zor mu? İç kap çıkıyor, yıkanıyor",
    "eylem": "iç kap akan suyun altında",
    "kadraj": "alçak",
@@ -102,24 +102,24 @@
  ],
  "kor": {
   "foto_plan": {
-   "iz": "fa01d64419462f5d",
+   "iz": "5e09b93b015b0d70",
    "cevap": {
     "kareler": [
      {
       "no": 1,
-      "anlatilan": "Kutu, prize ya da kabloya bağlı olmadan yemeği 74°C'ye kadar ısıtıp sıcak sunuyor."
+      "anlatilan": "Kutu, prize veya kabloya bağlı olmadan yemeği buharı tütecek kadar (74°C) sıcak sunuyor."
      },
      {
       "no": 2,
-      "anlatilan": "BOŞ"
+      "anlatilan": "Şantiye gibi dış ortamdaki bir işte sıcak yemek doğrudan kutudan yenebiliyor."
      },
      {
       "no": 3,
-      "anlatilan": "Isıtma tek düğmeyle başlıyor ve ekrandaki 15 dakikalık geri sayımla ilerliyor."
+      "anlatilan": "Tek düğmeyle 15 dakikalık bir geri sayım başlıyor."
      },
      {
       "no": 4,
-      "anlatilan": "Sette çelik iç kap, çatal ve şarj kablosu var; kutunun boyutu 1 litrelik su şişesiyle kıyaslanabiliyor."
+      "anlatilan": "Sette çelik iç kap, kapak, çatal ve şarj kablosu var; kutunun boyu 1 litrelik şişeyle kıyaslanabiliyor."
      },
      {
       "no": 5,
@@ -127,7 +127,7 @@
      },
      {
       "no": 6,
-      "anlatilan": "Kutu, yağı donmuş 9°C'lik soğuk yemeği 74°C'ye getirip buharı tüten hale sokuyor."
+      "anlatilan": "Kutu, soğuk ve yağı donmuş yemeği 9°C'den 74°C'ye ısıtıyor."
      },
      {
       "no": 7,
@@ -135,20 +135,32 @@
      },
      {
       "no": 8,
-      "anlatilan": "Çelik iç kap çıkarılıp elektrikli gövde ıslanmadan musluk altında yıkanabiliyor."
+      "anlatilan": "Çelik iç kap çıkarılıp muslukta yıkanabiliyor, elektrikli gövde ise suya sokulmadan kuru kalıyor."
      }
     ]
    }
   },
   "foto_plan_hukum": {
-   "iz": "4c3a388874e73100",
+   "iz": "29426ab931748618",
    "cevap": {
     "uymayan": [
-     2,
-     5,
-     7
+     5
     ]
    }
+  },
+  "foto_poz": {
+   "iz": "8d63c0605816edb3",
+   "cevap": {
+    "yuz": [
+     2,
+     7,
+     8
+    ],
+    "ayni_poz": []
+   }
   }
+ },
+ "sonuc": {
+  "plan": "GEÇTİ"
  }
 }

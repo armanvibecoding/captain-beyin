@@ -1,0 +1,160 @@
+{
+ "urun": "ısıtmalı yemek kabı",
+ "is": "prize takmadan, 15 dakikada yemeği kendi içinde ısıtır",
+ "referans": "girdi/urun.jpg",
+ "klasor": "gorsel",
+ "kareler": [
+  {
+   "dosya": "foto-1-kanit.png",
+   "gorunen": "kapağı açık kutunun içindeki pilavdan buhar çıkıyor, kutunun ekranında 74°C yazıyor, çevrede priz ya da kablo yok",
+   "cevap": "Gerçekten ısıtıyor mu? Evet, prizsiz 74 derece",
+   "eylem": "kapak yeni açılmış, buhar yükseliyor",
+   "kadraj": "yandan",
+   "mesafe": "yakın",
+   "insan": false,
+   "nesneler": []
+  },
+  {
+   "dosya": "foto-2-kullanim.png",
+   "gorunen": "iki el, içinden buhar çıkan açık kutuyu iki yandan tutup öne uzatıyor, kollar dirsekten kesik, arkada şantiye",
+   "cevap": "Nerede kullanırım? Mutfağı olmayan iş yerinde",
+   "eylem": "kutu öne uzatılıyor",
+   "kadraj": "göz hizası",
+   "mesafe": "geniş",
+   "insan": true,
+   "nesneler": []
+  },
+  {
+   "dosya": "foto-3-nasil.png",
+   "gorunen": "bir parmak kutunun önündeki tek düğmeye basıyor, ekranda 15:00 geri sayımı başlıyor",
+   "cevap": "Nasıl çalışıyor? Tek düğme, 15 dakika",
+   "eylem": "düğmeye basılıyor, ekran yanıyor",
+   "kadraj": "tepeden",
+   "mesafe": "yakın",
+   "insan": true,
+   "nesneler": []
+  },
+  {
+   "dosya": "foto-4-olcek.png",
+   "gorunen": "kutu, çelik iç kap, kapak, çatal ve şarj kablosu yan yana; bir el kutuyu yanındaki 1 litrelik su şişesiyle karşılaştırıyor",
+   "cevap": "Ne kadar büyük, kutudan ne çıkıyor?",
+   "eylem": "el kutuyu şişenin yanına koyuyor",
+   "kadraj": "tepeden",
+   "mesafe": "orta",
+   "insan": true,
+   "nesneler": [
+    {
+     "ad": "1 litrelik su şişesi",
+     "neden": "boyutu gösteren bilinen nesne"
+    }
+   ]
+  },
+  {
+   "dosya": "foto-5-beyaz.png",
+   "gorunen": "kapalı kutu düz beyaz zeminde, önden, ekranı ve taşıma kulpu görünüyor",
+   "cevap": "Tam olarak ne alıyorum?",
+   "eylem": "",
+   "kadraj": "göz hizası",
+   "mesafe": "orta",
+   "insan": false,
+   "nesneler": []
+  },
+  {
+   "dosya": "sayfa-1.png",
+   "gorunen": "yan yana iki tabak: solda donmuş yağlı soğuk yemek, sağda kutudan çıkan aynı yemek buharlı, ortada iki termometre 9°C ve 74°C",
+   "cevap": "Soğuk yemekle farkı ne?",
+   "eylem": "termometreler iki yemeğe aynı anda batırılmış",
+   "kadraj": "göz hizası",
+   "mesafe": "yakın",
+   "insan": false,
+   "nesneler": []
+  },
+  {
+   "dosya": "sayfa-2.png",
+   "gorunen": "iki el, içinden buhar çıkan açık kutuyu iki yandan tutup öne uzatıyor, kollar dirsekten kesik, arkada mutfak dolapları",
+   "cevap": "Günüme nasıl girer? Sabah koy, öğlen ısıt",
+   "eylem": "kutu öne uzatılıyor",
+   "kadraj": "yandan",
+   "mesafe": "geniş",
+   "insan": true,
+   "nesneler": []
+  },
+  {
+   "dosya": "sayfa-3.png",
+   "gorunen": "iki el, içinden buhar çıkan açık kutuyu iki yandan tutup öne uzatıyor, kollar dirsekten kesik, arkada ofis masası",
+   "cevap": "Temizlemesi zor mu? İç kap çıkıyor, yıkanıyor",
+   "eylem": "kutu öne uzatılıyor",
+   "kadraj": "alçak",
+   "mesafe": "orta",
+   "insan": true,
+   "nesneler": []
+  }
+ ],
+ "kor": {
+  "foto_plan": {
+   "iz": "783f044dbdd22356",
+   "cevap": {
+    "kareler": [
+     {
+      "no": 1,
+      "anlatilan": "Kutu, prize veya kabloya bağlı olmadan yemeği 74°C'ye kadar ısıtabiliyor."
+     },
+     {
+      "no": 2,
+      "anlatilan": "Şantiye gibi bir iş sahasında da sıcak yemek yenebiliyor."
+     },
+     {
+      "no": 3,
+      "anlatilan": "Isıtma tek düğmeyle başlıyor ve 15 dakikalık geri sayımla ilerliyor."
+     },
+     {
+      "no": 4,
+      "anlatilan": "Sette çelik iç kap, kapak, çatal ve şarj kablosu var; kutunun boyutu 1 litrelik şişeyle kıyaslanabiliyor."
+     },
+     {
+      "no": 5,
+      "anlatilan": "Kutunun taşıma kulpu var."
+     },
+     {
+      "no": 6,
+      "anlatilan": "Kutu, 9°C'deki soğuk ve yağı donmuş yemeği 74°C'ye getiriyor."
+     },
+     {
+      "no": 7,
+      "anlatilan": "BOŞ"
+     },
+     {
+      "no": 8,
+      "anlatilan": "Ofiste, çalışma masasında da kullanılabiliyor."
+     }
+    ]
+   }
+  },
+  "foto_plan_hukum": {
+   "iz": "0a30069c0f9da620",
+   "cevap": {
+    "uymayan": [
+     5,
+     7,
+     8
+    ]
+   }
+  },
+  "foto_poz": {
+   "iz": "c444c4a4e92a973f",
+   "cevap": {
+    "yuz": [],
+    "ayni_poz": [
+     [
+      2,
+      7,
+      8
+     ]
+    ]
+   }
+  }
+ },
+ "sonuc": {
+  "plan": "KALDI"
+ }
+}

@@ -4,7 +4,7 @@
 - LCP'yi en çok toplam bayt belirler (Spearman 0,71), sonra uzun görev ve JS; sunucu yanıtı (TTFB) ilişkisiz (0,09): tema değil yüklenen şey belirler. Her yeni uygulama bütçeden düşer.
 - En ucuz kazançlar: LCP görselinde `loading=lazy` olmasın, `fetchpriority=high` olsun (ölçülen sette %16 hâlâ lazy, yalnız %56 high); hero görseli image_url ile boyutlu + srcset, doğal genişlik gösterim genişliğinin 2,5 katını geçmesin.
 - Core Web Vitals: LCP <=2,5 sn, CLS <=0,1, INP <=200 ms; yeni mağazada alan verisi yoktur, PageSpeed laboratuvar sonucunu 'laboratuvar' diye yaz.
-- Tek yazı sistemi: galeri görselinin başlık ailesi = sitenin başlık fontu (aynı ad, aynı ağırlık sınıfı). Varsayılan çift: Barlow Condensed SemiBold başlık + Inter gövde, yedek Oswald; ikisi de Shopify font kütüphanesinde ve Türkçe harfleri kapsar.
+- Tek yazı sistemi: galeri görselinin başlık ailesi = sitenin başlık fontu (aynı ad, aynı ağırlık sınıfı). Varsayılan font yok: aile `zevk/YON.md` 4. maddeye göre markanın sesinden seçilir, Shopify font kütüphanesinde olmalı ve Türkçe harfleri kapsamalı.
 - Yüklenen font ailesi <=2 (başlık + gövde); sınır performanstan gelir. Başlık BÜYÜK HARF yalnız başlık/kısa etikette; Türkçe büyük harfte sayfada `lang=tr` yoksa i->I olur, kontrol et.
 - Ölçek referansı (392 site): başlık 1440 px'te medyan 40 px, ağırlık medyanı 400, aile sayısı medyan 2, başlık ve gövde aynı aile %55; en sık başlık aileleri Poppins ve Montserrat.
 - Uyum kapısı: ürün sayfası ilk ekranında galeri görseli ile H1 yan yana iki ayrı aile görünüyorsa hata; düzeltme siteyi değiştirmek (görseli yeniden üretmek pahalı).

@@ -10,6 +10,8 @@ import subprocess, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import foto_olcu
 import kor
 from kor import kucuk
 
@@ -59,6 +61,24 @@ def boyut(yol):
     return tuple(int(x) for x in r[:2]) if len(r) >= 2 and r[0].isdigit() else (0, 0)
 
 
+def ham(yol, suzgec):
+    return subprocess.run(["ffmpeg", "-v", "error", "-i", str(yol), "-vf", suzgec, "-frames:v", "1", "-pix_fmt", "gray", "-f", "rawvideo", "-"],
+                          capture_output=True).stdout
+
+
+def ayrinti(yol, en, boy):
+    """Dosyanın gerçek ayrıntısı (bkz. foto_olcu.ayrinti); ölçülemezse None."""
+    asil, yumusak = ham(yol, "null"), ham(yol, f"scale={en // 2}:{boy // 2}:flags=lanczos,scale={en}:{boy}:flags=lanczos")
+    return foto_olcu.ayrinti(asil, yumusak, en, boy) if len(asil) == len(yumusak) == en * boy > 0 else None
+
+
+def kare(yol, en, boy):
+    o = foto_olcu.UZUN / max(en, boy, 1)
+    e, b = max(1, round(en * o)), max(1, round(boy * o))
+    g = ham(yol, f"scale={e}:{b}:flags=area")
+    return foto_olcu.Kare(g, e, b) if len(g) == e * b else None
+
+
 def iz64(yol):
     g = gri(yol)
     return [g[s * 9 + i] > g[s * 9 + i + 1] for s in range(8) for i in range(8)] if len(g) == 72 else []
@@ -68,6 +88,23 @@ def kenar_beyaz(yol):
     g = gri(yol, 12, 12)
     k = [g[i] for i in range(144) if i < 12 or i >= 132 or i % 12 in (0, 11)] if len(g) == 144 else [0]
     return sum(x >= 238 for x in k) / len(k) >= 0.85
+
+
+def poz(p, K):
+    """Sette gerçekten insan var mı, aynı duruş kaç kez geçiyor? Planı yazan değil, ayrı bir okuyucu sayar."""
+    c = kor.sor(p, "foto_poz", "Bir ürünün fotoğraf setinin tarifi aşağıda. Yalnız yazana bak.\n"
+                + "\n".join(f"{i}. {k['gorunen']}. {k.get('eylem', '')}" for i, k in enumerate(K, 1))
+                + "\n1) yuz: insan yüzünün görüneceği kareler. Yalnız el, kol ya da arkadan görünen kişi yüz sayılmaz. Ürün hayvan içinse hayvanın yüzü de sayılır.\n"
+                "2) ayni_poz: elin, kişinin ya da ürünün duruşu aynı olan kareler; yer, zemin ya da ışık farkı pozu değiştirmez. Aynı işi başka duruşla yapan kareler aynı poz değildir.\n"
+                'Yalnız JSON: {"yuz":[numaralar],"ayni_poz":[[aynı pozdaki numaralar]]}')
+    if c is None:
+        return None
+    ad = lambda n: [K[int(x) - 1]["dosya"] for x in dict.fromkeys(n) if 1 <= int(x) <= len(K)]
+    B, yuz = [], ad(c.get("yuz", []))
+    if len(yuz) < 3:
+        B.append(("YUZ", f"yüzü görünen {len(yuz)} kare ({', '.join(yuz) or 'yok'}); en az 3 olmalı, kesik el insan yerine geçmez"))
+    B += [("POZ", f"aynı poz tekrar ediyor: {', '.join(g)}; her karede başka bir şey olsun") for g in ([d for d in ad(x) if d != "foto-5-beyaz.png"] for x in c.get("ayni_poz", [])) if len(g) > 1]
+    return B
 
 
 def plan(p):
@@ -126,9 +163,10 @@ def denetle(p, yer, bitti):
         c = kor.sor(p, "foto_plan", "Bir ürünün satış fotoğraflarının tarifi aşağıda; ürünü bilmiyorsun. Her kare sana ürün hakkında ne öğretiyor?\n"
                     + "\n".join(f"{i}. {k['gorunen']}. {k.get('eylem', '')}" for i, k in enumerate(K, 1)) + "\n" + KURAL)
         f = c and cevap_farki(p, "foto_plan_hukum", K, c)
-        if f is None:
+        z = poz(p, K)
+        if f is None or z is None:
             return [("KOR", "kör izleyici cevabı bekleniyor (yukarıdaki soru)")]
-        return kor_hukmu(f, [k["dosya"] for k in K])
+        return kor_hukmu(f, [k["dosya"] for k in K]) + z
     D = [yer / p.get("klasor", "gorsel") / k["dosya"] for k in K]
     yok = [d.name for d in D if not d.exists()]
     if yok:
@@ -137,15 +175,24 @@ def denetle(p, yer, bitti):
         izler = {d.name: iz64(d) for d in D}
     except OSError:
         return [("ARAC", "ffmpeg yok; `kurulum` becerisiyle kur")]
+    kareler = {}
     for d in D:
         en, boy = boyut(d)
         if min(en, boy) < (1200 if d.name.startswith("foto") else 1000):
-            B.append(("BOYUT", f"{d.name}: {en}x{boy} küçük"))
+            B.append(("BOYUT", f"{d.name}: {en}x{boy} küçük; büyütme, yeniden üret"))
+        pay = ayrinti(d, en, boy)
+        if pay is None:
+            kor.UYARI.append(f"{d.name}: büyütülmüş mü ölçülemedi (yeterli doku yok), %100 yakınlaştırıp bak")
+        elif pay < foto_olcu.BUYUK_ESIK:
+            B.append(("BUYUTULMUS", f"{d.name}: {en}x{boy} ama gerçek ayrıntısı bunun yarısından az ({pay:.2f}); küçük kaynak büyütülmüş, yeniden üret"))
+        kareler[d.name] = kare(d, en, boy)
     ad = [d.name for d in D]
     for i, a in enumerate(ad):
         for b in ad[i + 1:]:
             if izler[a] and izler[b] and sum(x != y for x, y in zip(izler[a], izler[b])) <= 8:
                 B.append(("TEKRAR", f"{a} ile {b} neredeyse aynı kare"))
+            elif kareler[a] and kareler[b] and foto_olcu.benzerlik(kareler[a], kareler[b]) >= foto_olcu.AYNI_ESIK:
+                B.append(("KIRPINTI", f"{a} ile {b} aynı fotoğrafın kırpılmışı"))
     if not kenar_beyaz(D[ad.index("foto-5-beyaz.png")]):
         B.append(("BEYAZ", "foto-5-beyaz.png zemini beyaz değil"))
     if kenar_beyaz(D[ad.index("foto-1-kanit.png")]):

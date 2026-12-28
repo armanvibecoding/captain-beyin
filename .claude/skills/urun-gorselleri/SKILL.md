@@ -24,7 +24,7 @@ Bağlayıcı kurallar: `zevk/urun-foto/KURAL.md`, `zevk/banner/KURAL.md`, `zevk/
 - Referans fotoğraf yoksa ürün sayfasındaki en net fotoğrafı indir ve referans yap; o da yoksa "Referans yok, ürün şeklini doğrulayamadım" yaz ve danışmandan 1 fotoğraf iste.
 
 ## 0b. Fotoğraf ön testi (üretmeden önce)
-`musteri/<marka>/foto.plan.json` yaz: 5 galeri + 3 sayfa karesi (boş örnek: `python3 araclar/on-test/foto.py --ornek`). `gorunen` alanına yalnız gözle görüleni yaz. Sonra `python3 araclar/on-test/foto.py musteri/<marka>/foto.plan.json`. Betik soruyu ürünü bilmeyen ayrı bir Claude'a kendisi sorar. Çıkış 0 olmadan görsel üretme; KALDI olan karenin fikrini değiştir, kelimesini değil. "KÖR SORU" basılırsa soruyu bir alt ajana aynen ver ve cevabını `--cevap` ile gir.
+`musteri/<marka>/foto.plan.json` yaz: 5 galeri + 3 sayfa karesi (boş örnek: `python3 araclar/on-test/foto.py --ornek`). `gorunen` alanına yalnız gözle görüleni yaz. Sonra `python3 araclar/on-test/foto.py musteri/<marka>/foto.plan.json`. Betik soruyu ürünü bilmeyen ayrı bir Claude'a kendisi sorar; ayrıca yüzü görünen en az 3 kare arar ve aynı pozun tekrarını sayar. Çıkış 0 olmadan görsel üretme; KALDI olan karenin fikrini değiştir, kelimesini değil. "KÖR SORU" basılırsa soruyu bir alt ajana aynen ver ve cevabını `--cevap` ile gir.
 
 ## 1. ChatGPT'yi aç
 Chrome'da yeni sekmede `chatgpt.com`. Oturum kapalıysa danışmana: "ChatGPT'ye giriş yap, sonra 'tamam' yaz." Görsel seti için tek sohbet kullan (ürün tutarlılığı); referans fotoğrafı ilk mesajda yükle.
@@ -59,5 +59,5 @@ Başlamadan önce bir kez: `bash araclar/indirme-izni.sh --kontrol` (Windows: `i
 3. Dosyayı aç, ilgili KURAL.md kontrol listesine bak. Geçmeyeni aynı sohbette düzeltme notuyla yeniden üret ("The product color changed; keep it exactly as reference." gibi). En fazla 3 deneme.
 
 ## 6. Bitiş
-8 kare inince `python3 araclar/on-test/foto.py musteri/<marka>/foto.plan.json --bitti`: boyut, tekrar eden kare, üründe değişen parça ve imkânsız ayrıntı ölçülür. Çıkış 0 olmadan mağazaya yükleme; kalan kareyi yeniden üret (kare başına en fazla 3 deneme, sonra "zayıf: <neden>" diye danışmana söyle). Danışmanın kendi çektiği kareye planda `"gercek": true` yaz.
+8 kare inince `python3 araclar/on-test/foto.py musteri/<marka>/foto.plan.json --bitti`: boyut, büyütülmüş dosya, tekrar eden ya da kırpılıp çoğaltılmış kare, üründe değişen parça ve imkânsız ayrıntı ölçülür. Çıkış 0 olmadan mağazaya yükleme; kalan kareyi yeniden üret (kare başına en fazla 3 deneme, sonra "zayıf: <neden>" diye danışmana söyle). Danışmanın kendi çektiği kareye planda `"gercek": true` yaz.
 Tüm görselleri tek panoda birleştir (`pano.png`: üstte 5 foto, altında 3 sayfa karesi, ortada 4 banner, altta logo + favicon), danışmana göster. Raporda her dosya: ad · çözünürlük · geçti / zayıf + neden. Banner başlıklarını ve marka renklerini `musteri/<marka>/DURUM.md`'ye yaz; tema bunları kullanır.

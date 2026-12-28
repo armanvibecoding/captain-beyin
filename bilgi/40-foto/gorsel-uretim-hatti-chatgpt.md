@@ -7,7 +7,7 @@
 - Üretim: her görsel ayrı sohbet, aralarda >=4 sn, aynı anda en çok 4 (ChatGPT'de 2-3 sekmeden fazla paralel yapılırsa ~60 görselden sonra hız sınırı). Sıra: logo -> G1 -> onay -> G0 -> G2-G8 -> bannerlar.
 - İndirme: üretim bitmeden indirirsen önceki kare iner, yüklediğin eki indirme riski var; görsel sayısının arttığını ve dosya boyutu/benzerliğini doğrula; sıra garanti değil, her görseli açıp başlığına göre istemle eşleştir.
 - Ret durumunda istemi 'geçirmek' için ürünü başka şey gibi anlatma, parça parça tarif etme, hile deneme; en çok 3 dürüst deneme, sonra ürünsüz boş kart istemi + gerçek fotoğrafı sonradan yerleştir.
-- Ham dosyaya AI büyütücü (Real-ESRGAN vb.) uygulama: yazıyı bozar (çift çizgili harf); Lanczos ölçekle.
+- Görsel hiçbir yolla büyütülmez (AI büyütücü, Lanczos, tuvali büyütme): ayrıntı gelmez, yazı bozulur. Boyut yalnız küçültülür; küçük kalan kaynak yeniden üretilir ya da çekilir. `on-test/foto.py --bitti` büyütülmüş dosyayı yakalar.
 - Kabul kapıları: K1 ürün sadakati, K2 yazım (OCR + gözle, Türkçe harf için Tesseract `tur`), K3 teknik tuval (köşe HEX, kenar payı, oran 1:1/1920x800/1080x1350), K4 yasak/uydurma öğe; tek kırmızı = kapı kapalı.
 - Otomatik düzeltilebilen: zemini hedef HEX'e boya, kenar payını ayarla (ürün kenardaysa yeniden üret); set tutarlılığı tek temas sayfasında (başlık ailesi, zemin, ürün, vurgu, anlatı) 0-10 puanlanır.
 - Mobil okunurluk: 390 px ve 96 px küçültmede en küçük yazı okunuyor mu, ürün seçiliyor mu bak. Kör pano: bizim görsel + 3 referans, adsız ve rastgele sırada, eşleme dosyası eleştirmene verilmez.

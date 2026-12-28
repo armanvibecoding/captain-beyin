@@ -19,6 +19,6 @@ Görünüş, renk, font ve bölüm sırası `zevk/YON.md` ile yazılan `musteri/
 - Geri sayım, stok çubuğu, canlı ziyaretçi, uydurma yorum ya da puan. Gerçek yorum yoksa yorum bölümü açılmaz.
 - Kesik çizgili çerçeve, kayan yazı şeridi, tek kalan ızgara kutusu, iki farklı fiyat biçimi.
 - Başlık üstünde küçük etiket yazısı, başlıkta tek kelimeyi italik ya da renkli yapmak, her bölümde aynı ikon + başlık + yazı kartları.
-- Varsayılan menü, footer ve mağaza adı.
+- Telefonda her bölümün aynı foto + başlık + yazı kutusu olması (2026-12-28 reddi): art arda iki bölüm aynı biçimde durmaz.
 
 Geçmişte ne neden reddedildi: `arsiv/site-gecmis-notlar.md`.

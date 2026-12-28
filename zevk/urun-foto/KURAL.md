@@ -6,6 +6,7 @@
 - Fotoğrafta yazı, harf, logo, filigran yok; ambalaj baskısız. İstisna: ürünün kendi ekranı ve kendi baskısı gerçekte nasılsa öyle görünür.
 - Ürün referanstakinin kendisidir: şekil, renk, parça sayısı, desen, düğme yeri değişmez.
 - Gerçek çekim gibi durur; stok fotoğraf ya da 3B görünüm yok.
+- Yalnız kesik ellerden kurulan set ve tekrar eden poz reddedildi (2026-12-28): 8 karenin en az 3'ünde yüz görünür, aynı poz iki kez geçmez.
 - Tek düzen (kurucu kararı): 5 kare tek mekân, tek ışık, aynı model. Tek mekân aynı kare demek değildir: kadraj, mesafe ve olan biten her karede değişir.
 - Süs aksesuar yok. Karede duran her nesnenin orada olma nedeni alıcının hayatıdır; limon, keten ve ot dalı gibi "güzel dursun" nesneleri konmaz.
 
@@ -23,7 +24,6 @@
 ## Kontrol (her kare)
 1. Büyüt: el 5 parmak, yüz doğal, uydurma yazı yok, ürün referansla aynı.
 2. 5 kareyi panoda yan yana koy: tek çekim gibi, ama beş ayrı bilgi.
-Bir kare 3 denemede geçmezse "zayıf: <neden>" diye işaretle, danışmana söyle.
 
 ## Fotoğraf üstüne yazı
 Yazıyı yapay zekâya yazdırma; HTML ile bas. Fotoğrafın boş alanına gelir, altına beyaz ya da krem panel konmaz. Yazı bilgi verir (rakam, ölçü, adım).

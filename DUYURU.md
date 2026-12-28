@@ -2,6 +2,10 @@
 
 Yeni duyuru en üste eklenir. Biçim: `## <kimlik> · <başlık>` ve altında 1-3 satır. Nabız her bilgisayarda yeni duyuruyu bir kez gösterir.
 
+## 2026-12-28-foto-olcum · Kopya fotoğraf ve kesik el artık geçmiyor
+Captain büyütülmüş fotoğrafı, aynı karenin kırpılmışını ve yalnız ellerden kurulan seti yakalıyor. Mağaza denetimi Sepete ekle düğmesinin telefonda ilk ekranda olup olmadığını ve elle yazılmış yıldızlı yorumu da ölçüyor.
+Mağazan varsa Captain'a "mağazamı yeniden denetle, fotoğraflarıma bak" de.
+
 ## 2026-12-26-formuller · Her işin formülü geldi
 Milyonluk 102 videodan çıkan video formülleri ile ürün, fiyat, paket, sayfa, metin, reklam ve mesaj formülleri Captain'ın içinde. Captain artık organik Reels için sözsüz, tek çekim video da planlıyor.
 "Bu ürüne formülle 10 video fikri çıkar" demen yeterli.

@@ -55,6 +55,7 @@ with tempfile.TemporaryDirectory() as gt:
     sina("Video planı: ne işe yaradığı anlaşılmayan plan kalıyor", VP, "video/belirsiz.plan.json", 1, "KOR")
     sina("Fotoğraf planı: iyi plan geçiyor", FP, "on-test/iyi/foto.plan.json", 0)
     sina("Fotoğraf planı: güzel ama boş kareler kalıyor", FP, "on-test/kotu/foto.plan.json", 1, "KOR")
+    sina("Fotoğraf planı: yalnız kesik el ve aynı poz kalıyor", FP, "on-test/eller/foto.plan.json", 1, "YUZ", "POZ")
     sina("Tasarım planı: iyi plan geçiyor", TP, "on-test/iyi/tasarim.plan.json", 0)
     sina("Tasarım planı: her ürüne uyan plan kalıyor", TP, "on-test/kotu/tasarim.plan.json", 1, "ILK", "GENEL")
     def boz(kaynak, yeni, f):
@@ -148,6 +149,89 @@ ts = lambda u, k: denetim.k_teslim({"urun": u, "kargo": k}, None)[0]
 bak("Denetim çelişen teslim süresini yakalıyor", ts("<p>Delivery in 2-3 weeks</p>", "<p>Shipping takes 3 to 5 business days</p>") is False
     and ts("<p>Teslim süresi 7-14 iş günü</p><p>30 gün içinde iade</p>", "<p>2 iş günü içinde kargoya verilir</p><p>Teslimat 10–15 gün sürer</p>") is True
     and ts("<p>x</p>", "") is None)
+# Fotoğraf ölçüleri: gerçek fotoğraf depoya girmez, dokular burada üretilir.
+import base64, random
+import foto_olcu
+
+
+def doku(tohum, n):
+    """n×n bulutsu doku: iri şekilden tek piksele kadar her boyda ayrıntı (gerçek fotoğraf gibi)."""
+    r, g, k = random.Random(tohum), [128.0] * (n * n), n // 4
+    while k:
+        m = n // k + 2
+        u = [[r.uniform(-1, 1) for _ in range(m)] for _ in range(m)]
+        for y in range(n):
+            j, fy = y // k, y % k / k
+            for x in range(n):
+                i, fx = x // k, x % k / k
+                g[y * n + x] += 70 * (k / n * 4) ** .6 * ((u[j][i] * (1 - fx) + u[j][i + 1] * fx) * (1 - fy) + (u[j + 1][i] * (1 - fx) + u[j + 1][i + 1] * fx) * fy)
+        k //= 2
+    return bytes(max(0, min(255, int(v))) for v in g)
+
+
+def boyla(g, n, x, y, k, m):
+    """g'nin (x, y) köşeli k'lik karesini m×m yapar: küçültürken ortalar, büyütürken yumuşak geçiş kurar."""
+    if m < k:
+        kr = foto_olcu.Kare(g, n, n); s = k / m
+        s_ = [int(i * s) for i in range(m + 1)]
+        return bytes((kr.t[y + s_[j + 1]][x + s_[i + 1]] - kr.t[y + s_[j]][x + s_[i + 1]] - kr.t[y + s_[j + 1]][x + s_[i]] + kr.t[y + s_[j]][x + s_[i]])
+                     // ((s_[j + 1] - s_[j]) * (s_[i + 1] - s_[i])) for j in range(m) for i in range(m))
+    out = bytearray()
+    for j in range(m):
+        b = min(max((j + .5) * k / m - .5, 0), k - 1.001); b0 = int(b); fb = b - b0
+        for i in range(m):
+            a = min(max((i + .5) * k / m - .5, 0), k - 1.001); a0 = int(a); fa = a - a0; o = (y + b0) * n + x + a0
+            out.append(int((g[o] * (1 - fa) + g[o + 1] * fa) * (1 - fb) + (g[o + n] * (1 - fa) + g[o + n + 1] * fa) * fb))
+    return bytes(out)
+
+
+N = 384
+asil, baska = doku(1, N), doku(2, N)
+sisme = boyla(boyla(asil, N, 0, 0, N, 64), 64, 0, 0, 64, N)
+yumusat = lambda g: boyla(boyla(g, N, 0, 0, N, N // 2), N // 2, 0, 0, N // 2, N)
+p1, p2 = foto_olcu.ayrinti(asil, yumusat(asil), N, N), foto_olcu.ayrinti(sisme, yumusat(sisme), N, N)
+bak("Fotoğraf: büyütülmüş dosya yakalanıyor, özgün dosya geçiyor", p2 < foto_olcu.BUYUK_ESIK < p1, f"özgün {p1:.2f}, büyütülmüş {p2:.2f}")
+bak("Fotoğraf: dokusuz karede hüküm verilmiyor", foto_olcu.ayrinti(bytes(N * N), bytes(N * N), N, N) is None)
+kr = lambda g: foto_olcu.Kare(g, 192, 192)
+tam, kirpik, ayri = kr(boyla(asil, N, 0, 0, N, 192)), kr(boyla(asil, N, 150, 90, 200, 192)), kr(boyla(baska, N, 0, 0, N, 192))
+renkli = kr(bytes(min(255, v + 40) for v in boyla(asil, N, 0, 0, N, 192)))
+_g = boyla(asil, N, 0, 0, N, 192)
+b1, b2, b3 = foto_olcu.benzerlik(tam, kirpik), foto_olcu.benzerlik(tam, ayri), max(foto_olcu.benzerlik(tam, renkli),
+    foto_olcu.benzerlik(foto_olcu.Kare(_g, 192, 192, [bytes([128]) * 36864]), foto_olcu.Kare(_g, 192, 192, [bytes([150]) * 36864])))
+bak("Fotoğraf: adı değişmiş kırpıntı yakalanıyor; ayrı kare ve renk seçeneği geçiyor", b1 >= foto_olcu.AYNI_ESIK > max(b2, b3), f"{b1:.2f} {b2:.2f} {b3:.2f}")
+bak("Fotoğraf: ince şerit görsel ölçümü çökertmiyor", foto_olcu.benzerlik(tam, foto_olcu.Kare(asil[:192 * 12], 192, 12)) == 0)
+_kr = lambda h, f: denetim.k_kirpinti({"ham": [h], "fotolar": f}, None)[0]
+_ks = {"a.jpg": tam, "b.jpg": kirpik, "c.jpg": ayri}
+bak("Denetim kırpılmış tekrarı içerikten buluyor", _kr(_b("ust", _f("a")) + _b("alt", _f("b")), _ks) is False and _kr(_b("main", _f("a") + _f("b") + "/cart/add"), _ks) is False
+    and _kr(_b("ust", _f("a")) + _b("alt", _f("c")), _ks) is True and _kr(_b("ust", _f("a") + _f("b")), _ks) is True and _kr(_b("ust", _f("a")), {}) is None)
+_yo = lambda ic, ek="": denetim.k_yorum({"ham": [_b("yorum", ic) + ek]}, None)[0]
+bak("Denetim elle yazılmış yıldızlı yorumu yakalıyor", _yo("<p>⭐⭐⭐⭐⭐ Ad S.</p><p>Çok iyi</p>") is False and _yo("<p>★★★★★</p>") is False and _yo("<p>Çok iyi ★ yeni</p>") is True
+    and _yo("<p>★★★★★ Ad S.</p>", '<script type="application/ld+json">{"@type":"Product","aggregateRating":{"ratingValue":"4.7"}}</script>') is True
+    and _yo("<p>★★★★★ Ad S.</p>", '<div class="jdgm-widget"></div>') is True)
+_kl = lambda zemin, dugme, font: denetim.k_kilik({"ham": ["<style>:root{--color-background: %s; --color-primary-button-background: %s; --font-heading--family: \"%s\", sans-serif;}</style>" % (zemin, dugme, font)]}, None)[0]
+bak("Denetim krem + kiremit + dar font kılığını tanıyor", _kl("#FAF1E6", "#BF4F30", "Barlow Condensed") is False and _kl("250 241 230", "191, 79, 48", "Oswald") is False
+    and _kl("#FFFFFF", "#BF4F30", "Barlow Condensed") is True and _kl("#FAF1E6", "#1F5FBF", "Barlow Condensed") is True and _kl("#FAF1E6", "#BF4F30", "Nunito") is True)
+_ie = lambda d: denetim.k_ilk_ekran({"urun": "x", "dugme": d}, None)[0]
+bak("Denetim telefonda ilk ekranı ölçemezse geçti demiyor", _ie(None) is None and _ie({"neden": "x"}) is None and _ie({"hepsi": [{"ust": 700, "alt": 760, "sabit": False}], "en": 980}) is None)
+if denetim.chrome_bul():
+    _pgm = lambda y: '<html><head><meta name="viewport" content="width=device-width"></head><body style="margin:0"><div style="height:%dpx"></div><form action="/cart/add"><button name="add" style="width:300px;height:50px">Sepete ekle</button></form></body></html>' % y
+    svg = "data:image/svg+xml;base64," + base64.b64encode(b'<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"><rect width="400" height="200" fill="#808080"/></svg>').decode()
+    iyi, kotu, yok = (denetim.tarayici_olc(h, "https://example.invalid/", [["a.jpg", svg]]) or {} for h in (_pgm(700), _pgm(900), "<html><head></head><body>x</body></html>"))
+    bak("Chrome 390x844'te düğmenin yerini ölçüyor", _ie(iyi.get("dugme")) is True and _ie(kotu.get("dugme")) is False and _ie(yok.get("dugme")) is None, str([x.get("dugme") for x in (iyi, kotu, yok)]))
+    bak("Chrome fotoğrafı küçük griye çeviriyor", (iyi.get("foto", {}).get("a.jpg") or [0])[:2] == [192, 96] and base64.b64decode(iyi["foto"]["a.jpg"][2])[:1] == b"\x80")
+else:
+    print("ATLANDI  Chrome yok: telefon ölçümü bu bilgisayarda sınanmadı")
+if shutil.which("ffmpeg") and shutil.which("ffprobe"):
+    sys.path.insert(0, str(K / "araclar/on-test"))
+    import foto
+    with tempfile.TemporaryDirectory() as fd:
+        for ad, g in (("asil", asil), ("sisme", sisme)):
+            (Path(fd) / f"{ad}.pgm").write_bytes(b"P5 %d %d 255\n" % (N, N) + g)
+        o1, o2 = (foto.ayrinti(Path(fd) / f"{ad}.pgm", N, N) for ad in ("asil", "sisme"))
+        ka = foto.kare(Path(fd) / "asil.pgm", N, N)
+    bak("ffmpeg yolu aynı hükmü veriyor", o2 < foto_olcu.BUYUK_ESIK < o1 and (ka.en, ka.boy) == (192, 192) and foto_olcu.benzerlik(ka, kirpik) >= foto_olcu.AYNI_ESIK, f"{o1:.2f} {o2:.2f}")
+else:
+    print("ATLANDI  ffmpeg yok: dosyadan okuma bu bilgisayarda sınanmadı")
 ANAHTAR = re.compile(r"sk-[A-Za-z0-9_-]{24,}|shp(?:at|ss|ca|pa)_[0-9a-fA-F]{20,}|AIza[\w-]{30,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}"
                      r"|AKIA[0-9A-Z]{16}|xox[bap]-[\w-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----")
 sizinti = []

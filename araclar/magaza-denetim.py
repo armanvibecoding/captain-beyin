@@ -3,13 +3,17 @@
 
 Kullanım:
   python3 araclar/magaza-denetim.py https://<magaza>.myshopify.com [--sifre <vitrin-sifresi>] [--tema <taslak-tema-no>]
-  python3 araclar/magaza-denetim.py --dosya anasayfa.html [--urun-dosya urun.html]
+  python3 araclar/magaza-denetim.py --dosya anasayfa.html [--urun-dosya urun.html] [--taban https://<magaza>]
+Chrome varsa ürün sayfasını 390x844 telefonda açıp ölçer ve fotoğrafları içeriğinden karşılaştırır; yoksa "ölçülemedi" yazar.
 
 Çıkış kodu: 0 hepsi geçti · 1 en az bir KALDI · 2 denetlenemedi (şifreli mağaza, ağ hatası).
 """
 import argparse
+import base64
+import colorsys
 import html
 import http.cookiejar
+import http.server
 import json
 import os
 import re
@@ -17,11 +21,15 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import foto_olcu
 
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
@@ -33,13 +41,17 @@ class Denetlenemedi(Exception):
 
 
 # ---------- ağ ----------
-def chrome_oku(url):
-    """Sayfayı görünmez Chrome ile okur; Chrome yoksa ya da açılmazsa boş döner."""
+def chrome_bul():
     adaylar = ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
                os.path.expandvars(r"%ProgramFiles%\Google\Chrome\Application\chrome.exe"),
                os.path.expandvars(r"%LocalAppData%\Google\Chrome\Application\chrome.exe"),
                shutil.which("google-chrome") or ""]
-    chrome = next((x for x in adaylar if x and os.path.exists(x)), None)
+    return next((x for x in adaylar if x and os.path.exists(x)), None)
+
+
+def chrome_oku(url):
+    """Sayfayı görünmez Chrome ile okur; Chrome yoksa ya da açılmazsa boş döner."""
+    chrome = chrome_bul()
     if not chrome:
         return ""
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) if sys.version_info >= (3, 10) else tempfile.TemporaryDirectory() as d:
@@ -105,6 +117,112 @@ class Istemci:
                 alanlar[ad.group(1)] = html.unescape(deg.group(1)) if deg else ""
         alanlar["password"] = sifre
         self.al(eylem, urllib.parse.urlencode(alanlar).encode())
+
+
+OLCUM = r"""<!doctype html><meta charset="utf-8"><body style="margin:0"><script>
+const F = __FOTO__, S = {foto: {}, dugme: null}, bekle = ms => new Promise(r => setTimeout(r, ms));
+async function foto([ad, url]) {
+  try {
+    const i = new Image(); i.crossOrigin = "anonymous"; i.src = url; await Promise.race([i.decode(), bekle(9000).then(() => { throw 0; })]);
+    const o = Math.min(1, __UZUN__ / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement("canvas");
+    c.width = Math.round(i.naturalWidth * o); c.height = Math.round(i.naturalHeight * o);
+    const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+    x.imageSmoothingQuality = "high"; x.drawImage(i, 0, 0, c.width, c.height);
+    const p = x.getImageData(0, 0, c.width, c.height).data, d = v => Math.max(0, Math.min(255, 128 + v));
+    const duzlem = f => { let s = ""; for (let k = 0; k < p.length; k += 4) s += String.fromCharCode(f(p[k], p[k + 1], p[k + 2])); return btoa(s); };
+    S.foto[ad] = [c.width, c.height, duzlem((r, g, b) => (r * 299 + g * 587 + b * 114) / 1000), duzlem((r, g) => d(r - g)), duzlem((r, g, b) => d(b - g))];
+  } catch (e) {}
+}
+async function dugme() {
+  if (!__URUN__) return;
+  const f = document.createElement("iframe");
+  f.style = "width:390px;height:844px;border:0"; f.sandbox = "allow-scripts allow-same-origin"; f.src = "/urun";
+  await Promise.race([new Promise(r => { f.onload = r; document.body.append(f); }), bekle(15000)]);
+  await bekle(2500);
+  const d = f.contentDocument, w = f.contentWindow;
+  if ([...d.querySelectorAll('link[rel="stylesheet"]')].some(l => !l.sheet && (!l.media || w.matchMedia(l.media).matches))) { S.dugme = {neden: "sayfanın stil dosyası yüklenmedi"}; return; }
+  const sabit = e => { for (; e && e !== d.body; e = e.parentElement) if (["fixed", "sticky"].includes(w.getComputedStyle(e).position)) return true; return false; };
+  const B = [...d.querySelectorAll('form[action*="/cart/add"] button, form[action*="/cart/add"] input[type=submit], button[name=add], [class*="add-to-cart"] button')]
+    .filter(e => /sepete|satın al|hemen al|add to (cart|bag|basket)|buy now|kaufen|warenkorb/i.test(e.innerText || e.value || "") || e.name === "add")
+    .filter(e => !e.closest('[class*="recommend"], [class*="quick-add"], [id*="recommend"], dialog, product-card'))
+    .map(e => [e, e.getBoundingClientRect(), w.getComputedStyle(e)])
+    .filter(([e, r, c]) => r.width > 60 && r.height > 20 && c.visibility !== "hidden" && +c.opacity > .1)
+    .map(([e, r]) => ({ust: Math.round(r.top + w.scrollY), alt: Math.round(r.bottom + w.scrollY), sabit: sabit(e)}));
+  S.dugme = B.length ? {hepsi: B, en: d.documentElement.scrollWidth} : {neden: "sayfada görünen Sepete ekle düğmesi bulunamadı"};
+}
+(async () => {
+  try { await dugme(); } catch (e) { S.dugme = {neden: String(e).slice(0, 90)}; }
+  for (let i = 0; i < F.length; i += 6) await Promise.all(F.slice(i, i + 6).map(foto));
+  await fetch("/sonuc", {method: "POST", body: JSON.stringify(S)});
+})();
+</script>"""
+
+
+def tarayici_olc(urun, urun_adresi, fotolar, sure=75):
+    """Ürün sayfasını 390x844 çerçevede açar, düğmenin yerini ve fotoğrafların küçük gri hâlini döndürür; Chrome yoksa None.
+
+    Sayfanın elimizdeki kopyası yalnız bu bilgisayarın göreceği geçici adresten açılır; şifreli ve taslak mağazada da çalışır."""
+    chrome = chrome_bul()
+    if not chrome:
+        return None
+    sayfa = re.sub(r"(<head\b[^>]*>)", lambda m: m.group(1) + '<base href="%s">' % html.escape(urun_adresi), urun or "", count=1, flags=re.I)
+    ana = (OLCUM.replace("__FOTO__", json.dumps(fotolar).replace("<", "\\u003c")).replace("__UZUN__", str(foto_olcu.UZUN))
+           .replace("__URUN__", "true" if urun else "false"))
+    sonuc, bitti = {}, threading.Event()
+
+    class Yanit(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            govde = {"/": ana, "/urun": sayfa}.get(self.path)
+            self.send_response(200 if govde is not None else 404)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.end_headers()
+            self.wfile.write((govde or "").encode("utf-8"))
+
+        def do_POST(self):
+            veri = self.rfile.read(int(self.headers.get("Content-Length") or 0))
+            self.send_response(204)
+            self.end_headers()
+            if self.path == "/sonuc":
+                sonuc.update(json.loads(veri))
+                bitti.set()
+
+        def log_message(self, *a):
+            pass
+
+    sunucu = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Yanit)
+    threading.Thread(target=sunucu.serve_forever, daemon=True).start()
+    d = tempfile.mkdtemp()
+    p = None
+    try:
+        p = subprocess.Popen([chrome, "--headless=new", "--disable-gpu", "--no-first-run", "--hide-scrollbars", "--mute-audio", "--window-size=900,1000",
+                              "--user-data-dir=" + d, "--user-agent=" + UA, "http://127.0.0.1:%d/" % sunucu.server_address[1]],
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        bitti.wait(sure)
+    except OSError:
+        pass
+    finally:
+        if p:
+            p.kill()
+            p.wait()
+        sunucu.shutdown()
+        sunucu.server_close()
+        shutil.rmtree(d, ignore_errors=True)
+    return dict(sonuc) or None
+
+
+def foto_adresleri(sayfalar, taban):
+    """Sayfalarda geçen her fotoğrafın 400 px'lik adresi; {dosya adı: adres}."""
+    out = {}
+    for h in sayfalar:
+        for bolum, b in bolumler(h):
+            if re.search(r"recommend|recently", bolum):
+                continue
+            for src in re.findall(r'<img[^>]*?\bsrc="([^"]*?/files/[^"]+)', b):
+                u = urllib.parse.urljoin(taban, html.unescape(src))
+                ad = urllib.parse.urlsplit(u).path.rsplit("/", 1)[-1]
+                if not re.search(r"\.(svg|gif)$|logo|icon|ikon|badge|payment", ad, re.I):
+                    out.setdefault(ad, u.split("?")[0] + "?width=400")
+    return dict(list(out.items())[:24])
 
 
 def sifreli_mi(url, h):
@@ -360,6 +478,36 @@ def k_tekrar_foto(ev, _):
     return (not sorun), ("aynı fotoğraf bir sayfada birden çok bölümde: " + "; ".join(sorun))[:170] if sorun else "tekrar eden fotoğraf yok"
 
 
+def k_kirpinti(ev, _):
+    """Üç fotoğraftan dokuz kare: kırpılıp yeni adla yüklenen kopya dosya adından anlaşılmaz, içeriğinden ölçülür."""
+    olcu = ev.get("fotolar")
+    if not olcu:
+        return None, "ölçülemedi (Chrome yok ya da fotoğraflar açılmadı); fotoğrafları yan yana koyup gözle bak"
+    sorun, bakilan, onbellek = [], set(), {}
+    for h in ev["ham"]:
+        yer = {}
+        for ad, b in bolumler(h):
+            if re.search(r"recommend|recently", ad):
+                continue
+            for f in re.findall(r'<img[^>]*?\bsrc="[^"]*?/files/([^"?]+)', b):
+                yer.setdefault(f, set()).add((ad, "/cart/add" in b))
+        adlar = [f for f in yer if f in olcu]
+        bakilan |= set(adlar)
+        for i, a in enumerate(adlar):
+            for b in adlar[i + 1:]:
+                ortak = yer[a] & yer[b]
+                if ortak and not any(kutu for _, kutu in ortak):
+                    continue   # aynı bölümün telefon ve masaüstü kesimi
+                if (a, b) not in onbellek:
+                    onbellek[a, b] = foto_olcu.benzerlik(olcu[a], olcu[b])
+                if onbellek[a, b] >= foto_olcu.AYNI_ESIK:
+                    sorun.append("%s = %s" % (a, b))
+    sorun = list(dict.fromkeys(sorun))
+    if sorun:
+        return False, "adı farklı, fotoğraf aynı (%d çift): %s; kırpma yerine yeni kare üret" % (len(sorun), "; ".join(sorun[:4]))
+    return True, "%d fotoğraf içeriğinden karşılaştırıldı, kırpılmış tekrar yok" % len(bakilan)
+
+
 def k_tekrar_bolum(ev, _):
     if not ev["urun"]:
         return False, "ürün sayfası alınamadı"
@@ -447,6 +595,37 @@ KILIKLAR = {  # temanın hazır niş stilleri: başlık fontu + renkleri (eski n
 }
 
 
+DAR_FONT = re.compile(r"condensed|oswald|\banton\b|bebas|league gothic|fjalla|archivo narrow|pathway gothic|antonio|big shoulders", re.I)
+
+
+def _renk(s):
+    m = re.fullmatch(r"#([0-9a-f]{6})", s.strip(), re.I)
+    if m:
+        return tuple(int(m.group(1)[i:i + 2], 16) for i in (0, 2, 4))
+    m = re.fullmatch(r"(?:rgba?\()?\s*(\d{1,3})[\s,]+(\d{1,3})[\s,]+(\d{1,3})\s*(?:[,/]\s*(?:1|1\.0|100%)\s*)?\)?", s.strip())
+    return tuple(int(x) for x in m.groups()) if m else None
+
+
+def krem_kiremit(h):
+    """Üçü birden: sayfanın ilk zemini krem, düğme ya da vurgu kiremit, başlık fontu dar. Kanıt metni ya da boş döner."""
+    stil = " ".join(re.findall(r"<style\b[^>]*>(.*?)</style>", h, re.S | re.I))
+    deg = [(a.lower(), v.strip()) for a, v in re.findall(r"(--[\w-]+)\s*:\s*([^;{}]+)", stil)]
+    zemin = next((r for r in (_renk(v) for a, v in deg if re.fullmatch(r"--(color|gradient)-background(-rgb)?|--color-bg|--bg-color", a)) if r), None)
+    baslik = next((v for a, v in deg if re.search(r"font-?(heading|header|h1|title)[\w-]*family|(heading|header)-?font[\w-]*family", a) and "var(" not in v), "")
+    if not zemin or not DAR_FONT.search(baslik):
+        return ""
+    r, g, b = zemin
+    if min(zemin) < 205 or r - b < 10 or not r >= g >= b:
+        return ""
+    for a, v in deg:
+        c = _renk(v) if re.search(r"button|accent|primary|badge|color-background", a) else None
+        if c:
+            t, l, s = colorsys.rgb_to_hls(*(x / 255 for x in c))
+            if 5 <= t * 360 <= 28 and s > .4 and .22 < l < .62:
+                return "#%02X%02X%02X, #%02X%02X%02X, %s" % (zemin + c + (re.sub(r"[\"']", "", baslik).split(",")[0],))
+    return ""
+
+
 def k_kilik(ev, _):
     """Hazır niş stili olduğu gibi duruyorsa mağaza aynı nişteki diğerlerinin kopyasıdır."""
     for h in ev["ham"]:
@@ -455,6 +634,9 @@ def k_kilik(ev, _):
             var = [r for r in rgb if re.search(r"#%s\b|\b%s\b" % (r, rgb[r]), h, re.I)]
             if len(var) >= 3 and re.search(re.escape(font).replace(r"\ ", "[ _+-]?"), h, re.I):
                 return False, "hazır '%s' stili duruyor (%s, #%s); renk ve fontu zevk/YON.md ile markaya göre seç" % (nis, font, ", #".join(var))
+        b = krem_kiremit(h)
+        if b:
+            return False, "krem zemin + kiremit + sıkışık başlık fontu (%s): hazır kılık; renk ve fontu zevk/YON.md ile üründen seç" % b
     return True, "hazır niş stili yok"
 
 
@@ -481,6 +663,36 @@ def k_satis(ev, _):
     if "/cart/add" not in ev["urun"]:
         return False, "ürün sayfasında sepete ekleme formu yok"
     return True, "ürün sayfası açılıyor, sepete ekleme formu var"
+
+
+PUAN_VERISI = re.compile(r"judge\.?me|jdgm|loox|yotpo|stamped-|okendo|\boke-|spr-review|shopify-product-reviews|trustoo|ali-?reviews|rivyo|junip|reviews\.io|"
+                         r"\bfera-|vitals-(?:widget|reviews)|appsolve|trustpilot|kudosi|opinew|bazaarvoice|powerreviews|growave|ryviu|lai-?reviews|product_reviews", re.I)
+
+
+def k_yorum(ev, _):
+    """Yorum uygulaması olmadan metne yazılmış yıldız, alıcıya uydurma görünür (zevk/site/KURAL.md)."""
+    for h in ev["ham"]:
+        if any(x.get("aggregateRating") or x.get("review") or x.get("@type") in ("Review", "AggregateRating") for x in jsonld(h)) or PUAN_VERISI.search(h):
+            return True, "sayfada yorum uygulaması ya da puan verisi var"
+    yildiz = re.compile(r"(?:[★⭐✭🌟]\ufe0f?\s?){4,}[^★⭐✭🌟]{0,30}")
+    bulunan = list(dict.fromkeys(x.strip() for h in ev["ham"] for _, b in bolumler(h) for x in yildiz.findall(metin_temiz(b))))
+    return (not bulunan), ("elle yazılmış yıldızlı yorum, arkasında puan verisi yok (%d): %s" % (len(bulunan), "; ".join(bulunan[:3]))) if bulunan else "elle yazılmış yıldız yok"
+
+
+def k_ilk_ekran(ev, _):
+    """Reklamdan gelen telefonda önce bunu görür: fotoğraf, ad, fiyat ve düğme kaydırmadan görünmeli."""
+    d = ev.get("dugme")
+    if not ev["urun"] or not d or not d.get("hepsi"):
+        return None, "ölçülemedi (%s); telefonda gözle bak" % ((d or {}).get("neden") or "Chrome yok ya da ürün sayfası açılmadı")
+    if d.get("en", 390) > 500:
+        return None, "ölçülemedi (sayfa telefon genişliğine inmedi: %d px); telefonda gözle bak" % d["en"]
+    gorunen = [x for x in d["hepsi"] if x["ust"] >= 0 and x["alt"] <= 844]
+    if gorunen:
+        x = min(gorunen, key=lambda x: (x["sabit"], x["ust"]))
+        return True, "Sepete ekle %d. pikselde bitiyor (ekran 844)%s" % (x["alt"], ", yapışkan çubukta" if x["sabit"] else "")
+    akis = [x for x in d["hepsi"] if not x["sabit"]] or d["hepsi"]
+    x = min(akis, key=lambda x: x["ust"])
+    return False, "Sepete ekle telefonda %d-%d. pikselde, ilk ekran 844'te bitiyor; adı, açıklamayı ve paket kutularını kısalt" % (x["ust"], x["alt"])
 
 
 GUN = re.compile(r"(\d{1,2})(?:\s*(?:[-–—]|to|ile|ila)\s*(\d{1,2}))?\s*(?:(?:business|working)\s+|iş\s+)?(days?|weeks?|gün|hafta)", re.I)
@@ -517,9 +729,10 @@ KONTROLLER = [("Satın alınabilir", k_satis), ("Hazır kılık", k_kilik), ("Me
               ("Kesik çizgi", k_kesik), ("Metin uzunluğu", k_metin),
               ("Yer tutucu", k_yertutucu), ("Galeri ilk görsel", k_gorsel),
               ("Mağaza adı", k_ad), ("Dil karışması", k_dil), ("Karşılaştırma", k_karsilastirma),
-              ("Tekrar eden fotoğraf", k_tekrar_foto), ("Tekrar eden bölüm", k_tekrar_bolum),
+              ("Tekrar eden fotoğraf", k_tekrar_foto), ("Kırpılmış tekrar", k_kirpinti), ("Tekrar eden bölüm", k_tekrar_bolum),
               ("Logo", k_logo), ("Kayan şerit", k_serit), ("Dolu ana sayfa", k_dolu_ana), ("Dolu ürün sayfası", k_dolu_urun),
-              ("Temadan kalan söz", k_hazir_soz), ("Politikalar", k_politika), ("Teslim süresi", k_teslim)]
+              ("Temadan kalan söz", k_hazir_soz), ("Politikalar", k_politika), ("Teslim süresi", k_teslim),
+              ("Elle yazılmış yorum", k_yorum), ("Telefonda ilk ekran", k_ilk_ekran)]
 
 
 def linkle(h):
@@ -528,10 +741,12 @@ def linkle(h):
     return p.liste
 
 
-def denetle(ana, urun, logo=None, ek=(), politika=None, urun_yok="", kargo=""):
+def denetle(ana, urun, logo=None, ek=(), politika=None, urun_yok="", kargo="", tarayici=None):
     ham = [ana] + ([urun] if urun else [])
     ev = {"links": linkle(ana), "sayfalar": [metin_temiz(x) for x in ham], "ham": ham, "urun": urun,
-          "logo": logo, "ek": list(ek), "politika": politika, "urun_yok": urun_yok, "kargo": kargo}
+          "logo": logo, "ek": list(ek), "politika": politika, "urun_yok": urun_yok, "kargo": kargo,
+          "dugme": (tarayici or {}).get("dugme"),
+          "fotolar": {ad: foto_olcu.Kare(base64.b64decode(g[0]), en, boy, [base64.b64decode(r) for r in g[1:]]) for ad, (en, boy, *g) in (tarayici or {}).get("foto", {}).items()}}
     sonuc = []
     for ad, fn in KONTROLLER:
         d, kanit = fn(ev, None)
@@ -549,8 +764,9 @@ def main():
     ap.add_argument("--ek-dosya", action="append", default=[], help="iletişim gibi ek sayfa HTML dosyası")
     ap.add_argument("--kargo-dosya", help="kargo politikası HTML dosyası (ağsız sınama)")
     ap.add_argument("--urun-dosya", help="ürün sayfası HTML dosyası")
+    ap.add_argument("--taban", help="--dosya ile: mağazanın adresi; verilirse telefon ve fotoğraf ölçümü de yapılır")
     a = ap.parse_args()
-    logo, ek, politika, urun_yok, kargo = None, [], None, "", ""
+    logo, ek, politika, urun_yok, kargo, u, taban = None, [], None, "", "", "", a.taban
     try:
         if a.dosya:
             ana = open(a.dosya, encoding="utf-8", errors="replace").read()
@@ -614,7 +830,11 @@ def main():
         sys.exit(2)
     if not urun:
         print("UYARI: ürün sayfası yok (--urun-dosya verilmedi ya da /products/ linki bulunamadı); ürün kontrolleri eksik kalır.", file=sys.stderr)
-    sonuc = denetle(ana, urun, logo, ek, politika, urun_yok, kargo)
+    tarayici = None
+    if taban:
+        print("Telefon görünümü ve fotoğraflar ölçülüyor, 1-2 dakika sürebilir...", file=sys.stderr)
+        tarayici = tarayici_olc(urun, u or taban, list(foto_adresleri([ana, urun], taban).items()))
+    sonuc = denetle(ana, urun, logo, ek, politika, urun_yok, kargo, tarayici)
     print("| Kontrol | Sonuç | Kanıt |")
     print("|---|---|---|")
     for ad, d, k in sonuc:

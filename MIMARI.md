@@ -31,6 +31,7 @@ Bu depo Captain'ın beynidir: karakter, kurallar, akışlar ve zevk. Kod değil,
 | `bilgi/` | kanıtlı bilgi: kancalar, video, web, foto, ürün avı, reklam dersleri | merkez |
 | `politikalar/<tr,us,eu>/` | iade, kargo, kullanım şartları şablonları; yalnız `{{…}}` yer tutucuları doldurulur | merkez |
 | `araclar/banner.py` | Yazısız banner arka planına marka tipografisiyle başlık basar (Chrome ile, her işletim sisteminde) | merkez |
+| `araclar/foto_olcu.py` | büyütülmüş dosyayı ve kırpılıp adı değiştirilmiş kareyi ölçer; `on-test/foto.py` ve `magaza-denetim.py` kullanır | merkez |
 | `.mcp.json` | Context7 + Shopify Dev MCP (sürüm sabit); `enableAllProjectMcpServers` ile sorusuz açılır | merkez |
 | `.claude/skills/kurulum` | gerekli araç listesi; eksikleri Captain kendisi kurar | merkez |
 | `.claude/skills/i-have-adhd` | DEHB dostu cevap biçimi (MIT, ayghri/i-have-adhd); output style her zaman açık tutar | merkez |
