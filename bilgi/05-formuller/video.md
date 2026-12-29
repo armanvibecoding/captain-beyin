@@ -109,5 +109,12 @@ Eşikler ABD ağırlıklı veriden; Türkiye için ilk partiden sonra kendi orta
 - Yazısız videonun sessiz olması: hareketin kendi sesi olmalı, yalnız stok müzik olmaz.
 - Fiyat yazısı: videoya konmaz.
 
+## 8. Kanıtlı biçimden başla, düşen yeri düzelt (ÖNERİ: dış kaynak, kendimiz ölçmedik)
+- **Önce kaynak.** Tutmuş bir video bul: bağlantı, izlenme, tarih ve aynı hesabın sıradan videosunun izlenmesi. Aynı hesabın sıradanının birkaç katıysa biçim çalışıyor demektir. Yapıyı al, konuyu ve bir şeyi değiştir; görüntüsünü ve cümlesini alma.
+- **Kanca bir soru sordurur, son an aynı soruyu cevaplar.** Cevap erken gelirse izlemek için neden kalmaz. Ürün cevapla aynı planda görünür.
+- **İzlenme eğrisi:** ilk saniyelerde uçurum → kanca. Yavaş iniş → orta kısım. Sona doğru düşüş → final. Yalnız kırılan parça değişir.
+- **Kazananı parça parça çoğalt.** Önce 10 yeni kanca, en iyisiyle 5 ayrı kişi, sonra 2 final: 100 değil 17 video, neyin işe yaradığı da belli olur. Kelime değiştirmek yeni kanca değildir; almak için yeni bir neden gerekir.
+- **Tekrar:** tutan video yaklaşık bir ay sonra 1-2 parçası değişmiş hâliyle yeniden konur. Tutmayan yeniden konmaz.
+
 ## Reklam mı, organik mi?
 Reklam `reklam-videosu` akışıyla konuşmalı yapılır. Organik video planında `"tur": "organik"` yazılır; `plan_kontrol.py` o zaman tek çekime ve sessizliğe izin verir, ama motoru, yazıyı ve gönderilecek kişiyi ister.

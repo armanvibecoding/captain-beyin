@@ -22,6 +22,7 @@ ORNEK = {
     "tur": "reklam (konuşmalı) | organik (tek çekim ve sessiz olabilir; motor, yazi, kime zorunlu: bilgi/05-formuller/video.md)",
     "motor": "donusum | yanlis-yer | canli | sorun-cozum | islev | deney", "yazi": "itiraz | yok | iddia | hediye | kimlik | kart | pov",
     "kime": "bunu kime gönderirler: horlayan kocasına",
+    "kaynak": "bu biçimin tuttuğunu gösteren video: bağlantı, izlenme, tarih (organikte)",
     "urun": "ürünün adı",
     "is": "ürünün yaptığı iş, tek cümle",
     "sahneler": [{"bas": 0, "son": 1.5, "gorev": "kanca | dert | urun | kanit | tepki | kapanis", "kadraj": "kısa ad: yan yakın",
@@ -38,6 +39,9 @@ def formul(p, B, kanit):
         B.append(("KIME", "gönderilecek kişi dar değil; 'horlayan kocasına' gibi yaz"))
     if y == "yok" and kanit and kanit[0]["bas"] > 3:
         B.append(("KANIT", f"yazısız videoda değişim {kanit[0]['bas']:g}. sn'de başlıyor; en geç 3. sn olmalı, yoksa yazı koy"))
+    k = str(p.get("kaynak") or "")
+    if "http" not in k or not any(c.isdigit() for c in k.split("http", 1)[1]):
+        kor.UYARI.append("kaynak yok: bu biçimin tuttuğunu gösteren videonun bağlantısını, izlenmesini ve tarihini yaz; biçim kanıtlı, konu bizim olur")
     if m == "islev" and y == "kimlik":
         kor.UYARI.append("islev + kimlik ölçülen en zayıf eşleşme (9 videoda 10 milyonu geçen yok); ürünü yanlış yere koy ya da itiraz yazısı dene")
     if m == "sorun-cozum":

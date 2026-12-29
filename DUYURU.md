@@ -2,6 +2,10 @@
 
 Yeni duyuru en üste eklenir. Biçim: `## <kimlik> · <başlık>` ve altında 1-3 satır. Nabız her bilgisayarda yeni duyuruyu bir kez gösterir.
 
+## 2026-12-29-kanitli-bicim · Video fikri artık tutmuş bir örnekten başlıyor
+Captain organik video planında örnek aldığın videonun bağlantısını, izlenmesini ve tarihini soruyor. Tutan videoyu 100 yerine 17 denemeyle çoğaltmayı ve izlenme eğrisinde hangi parçanın düştüğünü okumayı da biliyor.
+"Şu videoyu örnek al, benim ürünüme uyarla" deyip bağlantı atman yeterli.
+
 ## 2026-12-28-foto-olcum · Kopya fotoğraf ve kesik el artık geçmiyor
 Captain büyütülmüş fotoğrafı, aynı karenin kırpılmışını ve yalnız ellerden kurulan seti yakalıyor. Mağaza denetimi Sepete ekle düğmesinin telefonda ilk ekranda olup olmadığını ve elle yazılmış yıldızlı yorumu da ölçüyor.
 Mağazan varsa Captain'a "mağazamı yeniden denetle, fotoğraflarıma bak" de.

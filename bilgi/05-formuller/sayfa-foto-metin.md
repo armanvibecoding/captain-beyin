@@ -49,6 +49,9 @@ Sınama (26 Ara 2026, kör): 4 üründe 4 kez formüllü metin seçildi (küçü
 | Son çağrı | [açılıştaki an, çözülmüş hâliyle] + düğme | "Bu gece deliksiz uyuyun." |
 
 **Üç sınama:** Sesli okuyunca biri böyle konuşur mu? Marka adını silince başka ürüne uyuyor mu? Rakamın kaynağı var mı?
+**Kanıt iddianın yanında durur.** Hız diyorsan süreyi, sağlamlık diyorsan denemeyi aynı bölümde göster; kanıt yoksa iddiayı küçült.
+**"Pahalı" beş ayrı şeydir:** parası yok, değerini görmedi, sana güvenmedi, ucuzu aynı işi yapar sanıyor, acelesi yok. Hangisi olduğunu müşterinin kendi sözünden bul; güven sorununu indirim çözmez.
+**Düğme ne olacağını söyler:** "Devam" yerine "Sepete ekle, yarın kargoda" gibi, yalnız doğruysa.
 Uzunluklar: `magaza-metni` becerisi.
 
 ## Öldürenler

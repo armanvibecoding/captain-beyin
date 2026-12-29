@@ -16,6 +16,10 @@
 Gerçek örnek: 328 sayfa ziyareti, 0 form açılışı → sorun reklamda değil sayfada.
 Hook rate = 3 sn izleyen ÷ gösterim. Hold rate = 15 sn ya da sonuna kadar izleyen ÷ gösterim. Kanıtlı ortak eşiğimiz yok; kendi reklamlarını birbiriyle kıyasla.
 
+**Ne zaman kapatılır (HESAP):** siparişler rastgele geliyorsa hedef sipariş tutarı kadar harcayıp hiç satmamak %37 olasılık, iki katında %14, üç katında %5. Yani ilk hedef tutarda satışsız kalmak kanıt değildir; üç katı güçlü işarettir. Bütçe buna yetmiyorsa ürün başına reklam sayısını azalt.
+**Yeni kitle = ilk 2 saniyede başka dert.** Aynı videoya on ayrı yazı, on ayrı reklam değildir (ÖNERİ).
+**Yorumlar reklamın parçasıdır.** Üstte duran cevapsız "dolandırıcı mı?" sorusu satışı keser; her gün bak, cevapla (ÖNERİ).
+
 ### Büyütme (KURUCU)
 **Haftada yeni kreatif + bütçeye %15-20.** Yürüyen ve yeni açılanlarla toplam artış en çok %30-40. Reklam seti başına 7 günde yaklaşık 50 sipariş öğrenmeyi bitirir.
 
